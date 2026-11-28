@@ -61,17 +61,20 @@ export const Navbar: React.FC = () => {
       className="fixed top-3 sm:top-5 inset-x-0 z-50 flex justify-center px-3 sm:px-6 pointer-events-none"
     >
       <div 
+        id="glass-navbar"
         className={`pointer-events-auto w-full max-w-6xl rounded-full border transition-all duration-300 px-4 py-2 sm:px-6 sm:py-2.5 flex items-center justify-between gap-3 backdrop-blur-xl ${
           isNeon
             ? 'bg-white/95 border-[#E6E8E1] shadow-[0_12px_32px_-12px_rgba(0,0,0,0.08)] text-[#10110F]'
-            : 'bg-white/75 border-white/90 shadow-[0_14px_35px_-12px_rgba(165,138,242,0.18),0_1px_3px_rgba(0,0,0,0.03)] text-[#171725]'
+            : 'apple-glass-nav text-[#172B4D]'
         } ${scrolled ? 'py-1.5 sm:py-2 shadow-lg' : ''}`}
       >
         {/* Left: Brand Identity (Monogram Badge + Name) */}
         <Link 
           to="/"
           id="navbar-brand-logo"
-          className="flex items-center gap-2.5 sm:gap-3 group min-w-0 flex-1 md:flex-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B7F32B] rounded-full"
+          className={`flex items-center gap-2.5 sm:gap-3 group min-w-0 flex-1 md:flex-none focus-visible:outline-none focus-visible:ring-2 rounded-full ${
+            isNeon ? 'focus-visible:ring-[#B7F32B]' : 'focus-visible:ring-[#3B82F6]'
+          }`}
         >
           {isNeon ? (
             /* Theme 2: Black rounded logo container matching reference */
@@ -79,20 +82,20 @@ export const Navbar: React.FC = () => {
               {initials}
             </div>
           ) : (
-            /* Theme 1: Soft rounded badge */
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl sm:rounded-2xl bg-[#171725] text-white flex items-center justify-center font-bold text-sm shadow-sm transition-transform duration-300 group-hover:scale-105 shrink-0">
+            /* Theme 1: Apple Liquid Glass monogram badge (Blue-to-Purple) */
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl sm:rounded-2xl apple-glass-btn-primary text-white flex items-center justify-center font-bold text-sm transition-transform duration-300 group-hover:scale-105 shrink-0">
               {initials}
             </div>
           )}
 
           <div className="flex flex-col leading-tight min-w-0">
             <span className={`font-display font-bold text-xs sm:text-[13px] tracking-tight truncate ${
-              isNeon ? 'text-[#10110F] uppercase' : 'text-[#171725]'
+              isNeon ? 'text-[#10110F] uppercase' : 'text-[#172B4D]'
             }`}>
               {fullName}
             </span>
             <span className={`text-[9px] sm:text-[10px] font-medium tracking-tight truncate ${
-              isNeon ? 'text-[#686B65]' : 'text-[#777787]'
+              isNeon ? 'text-[#686B65]' : 'text-[#657B98]'
             }`}>
               {primaryTitle}
             </span>
@@ -117,8 +120,8 @@ export const Navbar: React.FC = () => {
                       ? 'text-[#10110F] font-bold'
                       : 'text-[#686B65] hover:text-[#10110F]'
                     : active 
-                      ? 'text-[#171725] font-semibold'
-                      : 'text-[#777787] hover:text-[#171725]'
+                      ? 'text-[#172B4D] font-semibold'
+                      : 'text-[#657B98] hover:text-[#172B4D]'
                 }`}
               >
                 {active && (
@@ -127,7 +130,7 @@ export const Navbar: React.FC = () => {
                     className={`absolute inset-0 rounded-full ${
                       isNeon
                         ? 'bg-[#F7F8F5] border border-[#E6E8E1] shadow-xs'
-                        : 'bg-white/90 border border-white/80 shadow-[0_2px_8px_rgba(0,0,0,0.04)]'
+                        : 'apple-glass-pill border'
                     }`}
                     transition={{ type: 'spring', stiffness: 400, damping: 30, duration: shouldReduceMotion ? 0 : 0.25 }}
                   />
@@ -150,7 +153,7 @@ export const Navbar: React.FC = () => {
             STRICT REQUIREMENT 1 & 2:
             Replaces old Moon button!
             Clicking this button toggles directly between:
-            - Theme 1: Lavender / Purple / White (Default)
+            - Theme 1: Lavender / Blue / White Liquid Glass (Default)
             - Theme 2: White / Black / Neon Lime Green
             The previous black/dark mode is completely removed.
           */}
@@ -165,7 +168,7 @@ export const Navbar: React.FC = () => {
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-all duration-200 cursor-pointer shadow-xs active:scale-95 focus-visible:outline-none focus-visible:ring-2 ${
               isNeon
                 ? 'bg-[#10110F] text-[#B7F32B] border-[#10110F] hover:bg-black'
-                : 'bg-white hover:bg-slate-50 text-violet-700 border-violet-200 hover:border-violet-300'
+                : 'apple-glass-btn-blue text-[#172B4D]'
             }`}
           >
             {isNeon ? (
@@ -175,7 +178,7 @@ export const Navbar: React.FC = () => {
               </>
             ) : (
               <>
-                <Zap className="w-3.5 h-3.5 text-violet-600" />
+                <Zap className="w-3.5 h-3.5 text-[#493A70]" />
                 <span className="hidden sm:inline">Lavender Theme</span>
               </>
             )}
@@ -188,11 +191,11 @@ export const Navbar: React.FC = () => {
             className={`hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 sm:px-5 sm:py-2 rounded-full text-xs font-bold border transition duration-200 active:scale-95 shadow-xs ${
               isNeon
                 ? 'bg-[#10110F] text-white border-[#10110F] hover:bg-black'
-                : 'bg-white/90 hover:bg-white border-slate-200/80 text-[#171725] hover:shadow-sm'
+                : 'apple-glass-btn-primary text-white'
             }`}
           >
             <span>Let's Talk</span>
-            <ArrowUpRight className={`w-3.5 h-3.5 ${isNeon ? 'text-[#B7F32B]' : 'text-[#8B5CF6]'}`} />
+            <ArrowUpRight className={`w-3.5 h-3.5 ${isNeon ? 'text-[#B7F32B]' : 'text-[#EAF5FF]'}`} />
           </Link>
 
           {/* Mobile Hamburger Toggle Button */}
@@ -203,7 +206,7 @@ export const Navbar: React.FC = () => {
             className={`md:hidden w-8 h-8 rounded-full border flex items-center justify-center transition ${
               isNeon
                 ? 'border-[#E6E8E1] bg-white text-[#10110F]'
-                : 'border-slate-200/80 bg-white/80 text-[#171725]'
+                : 'apple-glass-btn-white text-[#172B4D]'
             }`}
           >
             {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -222,7 +225,7 @@ export const Navbar: React.FC = () => {
             className={`pointer-events-auto absolute top-14 sm:top-16 inset-x-4 max-w-lg mx-auto rounded-3xl border p-4 backdrop-blur-2xl shadow-2xl ${
               isNeon
                 ? 'bg-white/98 border-[#E6E8E1] text-[#10110F]'
-                : 'bg-white/95 border-white/90 text-[#171725]'
+                : 'apple-glass-modal text-[#172B4D]'
             }`}
           >
             <div className="flex flex-col gap-1">
@@ -236,21 +239,21 @@ export const Navbar: React.FC = () => {
                       active
                         ? isNeon
                           ? 'bg-[#F7F8F5] text-[#10110F] font-bold'
-                          : 'bg-[#F7F7FB] text-violet-700 font-bold'
+                          : 'apple-glass-pill border text-[#172B4D] font-bold'
                         : isNeon
                           ? 'text-[#686B65] hover:bg-slate-50'
-                          : 'text-[#777787] hover:bg-slate-50'
+                          : 'text-[#657B98] hover:bg-white/60 hover:text-[#172B4D]'
                     }`}
                   >
                     <span>{item.name}</span>
                     {active && (
-                      <span className={`w-2 h-2 rounded-full ${isNeon ? 'bg-[#B7F32B]' : 'bg-[#A58AF2]'}`} />
+                      <span className={`w-2 h-2 rounded-full ${isNeon ? 'bg-[#B7F32B]' : 'bg-[#3B82F6]'}`} />
                     )}
                   </Link>
                 );
               })}
 
-              <div className="pt-3 mt-2 border-t border-slate-200/70 flex flex-col gap-2">
+              <div className={`pt-3 mt-2 border-t flex flex-col gap-2 ${isNeon ? 'border-slate-200/70' : 'border-[#82B9FF]/35'}`}>
                 {/* Theme Switcher in Mobile Drawer */}
                 <button
                   type="button"
@@ -258,11 +261,11 @@ export const Navbar: React.FC = () => {
                   className={`w-full py-2.5 px-4 rounded-2xl text-xs font-bold flex items-center justify-between border cursor-pointer ${
                     isNeon
                       ? 'bg-[#10110F] text-[#B7F32B] border-[#10110F]'
-                      : 'bg-violet-50 text-violet-700 border-violet-200'
+                      : 'apple-glass-btn-blue text-[#172B4D]'
                   }`}
                 >
                   <span className="flex items-center gap-2">
-                    {isNeon ? <Sparkles className="w-4 h-4 text-[#B7F32B]" /> : <Zap className="w-4 h-4 text-violet-600" />}
+                    {isNeon ? <Sparkles className="w-4 h-4 text-[#B7F32B]" /> : <Zap className="w-4 h-4 text-[#493A70]" />}
                     <span>Visual Theme:</span>
                   </span>
                   <span className="font-mono">
@@ -275,7 +278,7 @@ export const Navbar: React.FC = () => {
                   className={`w-full py-2.5 rounded-2xl text-xs font-bold text-center flex items-center justify-center gap-1.5 ${
                     isNeon
                       ? 'bg-[#10110F] text-white'
-                      : 'bg-[#171725] text-white'
+                      : 'apple-glass-btn-primary text-white'
                   }`}
                 >
                   <span>Let's Talk</span>

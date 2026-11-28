@@ -44,83 +44,69 @@ export const LuxuryBackground: React.FC = () => {
     );
   }
 
-  // Theme 1: Lavender Glassmorphism Background
+  // Theme 1: Airy Light Sky-Blue, Frosted White & Subtle Lavender Liquid Glass Background
   return (
     <div 
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none transition-colors duration-500"
+      className="luxury-background fixed inset-0 pointer-events-none z-0 overflow-hidden select-none transition-colors duration-500"
     >
-      {/* Base Canvas */}
+      {/* Soft Sky-Blue Base Gradient (#EAF5FF -> #DCEEFF -> #F0ECFF) */}
       <div 
-        className={`absolute inset-0 transition-colors duration-500 ${
-          isDark ? 'bg-[#0F111A]' : 'bg-[#F7F7FB]'
-        }`} 
+        className="absolute inset-0 transition-colors duration-500"
+        style={{
+          background:
+            'radial-gradient(ellipse 80% 55% at 16% 12%, rgba(255, 255, 255, 0.85) 0%, transparent 60%), radial-gradient(ellipse 75% 58% at 84% 16%, rgba(105, 175, 255, 0.26) 0%, transparent 62%), radial-gradient(ellipse 70% 56% at 22% 84%, rgba(205, 190, 255, 0.28) 0%, transparent 64%), radial-gradient(ellipse 75% 55% at 86% 86%, rgba(155, 125, 255, 0.16) 0%, transparent 62%), linear-gradient(155deg, #EAF5FF 0%, #DCEEFF 46%, #E7F1FF 76%, #F0ECFF 100%)',
+        }}
       />
 
-      {/* Primary Lavender & Light Blue Fluid Ambiance */}
-      {!isDark ? (
-        <>
-          {/* Ethereal Silk Lavender Glow - Top Center / Right */}
-          <div 
-            className="absolute -top-32 right-[-5%] w-[680px] h-[680px] rounded-full bg-[radial-gradient(circle_at_40%_40%,rgba(196,180,250,0.45)_0%,rgba(165,138,242,0.22)_45%,rgba(185,213,255,0.15)_70%,transparent_85%)] blur-[80px] pointer-events-none transform-gpu"
-            style={{ transform: 'translate3d(0,0,0)' }}
-          />
-
-          {/* Soft Sky Blue Gradient - Top Left */}
-          <div 
-            className="absolute -top-20 -left-24 w-[540px] h-[540px] rounded-full bg-[radial-gradient(circle,rgba(185,213,255,0.40)_0%,rgba(215,227,255,0.20)_50%,transparent_75%)] blur-[75px] pointer-events-none transform-gpu"
-            style={{ transform: 'translate3d(0,0,0)' }}
-          />
-
-          {/* Central Lavender Wave Glow */}
-          <div 
-            className="absolute top-[38%] -left-32 w-[620px] h-[620px] rounded-full bg-[radial-gradient(circle,rgba(196,180,250,0.30)_0%,rgba(165,138,242,0.12)_50%,transparent_80%)] blur-[95px] pointer-events-none transform-gpu"
-            style={{ transform: 'translate3d(0,0,0)' }}
-          />
-
-          {/* Bottom Right Crystal Violet Ambient */}
-          <div 
-            className="absolute bottom-[-10%] -right-20 w-[720px] h-[720px] rounded-full bg-[radial-gradient(circle,rgba(196,180,250,0.35)_0%,rgba(185,213,255,0.25)_45%,transparent_80%)] blur-[100px] pointer-events-none transform-gpu"
-            style={{ transform: 'translate3d(0,0,0)' }}
-          />
-
-          {/* Decorative Translucent 3D Glass Spheres */}
-          <div 
-            className="hidden lg:block absolute top-[52%] -right-16 w-44 h-44 rounded-full opacity-65 pointer-events-none"
-            style={{
-              background: 'radial-gradient(circle at 35% 35%, rgba(255,255,255,0.95), rgba(220,214,254,0.6) 40%, rgba(165,138,242,0.35) 75%, rgba(185,213,255,0.2) 100%)',
-              boxShadow: 'inset -10px -10px 25px rgba(165,138,242,0.3), 0 20px 40px -10px rgba(165,138,242,0.25)',
-              filter: 'blur(1px)',
-              backdropFilter: 'blur(12px)',
-            }}
-          />
-
-          <div 
-            className="hidden lg:block absolute bottom-[8%] right-8 w-28 h-28 rounded-full opacity-60 pointer-events-none"
-            style={{
-              background: 'radial-gradient(circle at 30% 30%, rgba(255,255,255,0.95), rgba(210,230,255,0.6) 45%, rgba(196,180,250,0.35) 80%)',
-              boxShadow: 'inset -6px -6px 18px rgba(185,213,255,0.4), 0 15px 30px -8px rgba(165,138,242,0.2)',
-              filter: 'blur(0.5px)',
-            }}
-          />
-        </>
-      ) : (
-        <>
-          <div 
-            className="absolute -top-32 right-[-5%] w-[680px] h-[680px] rounded-full bg-[radial-gradient(circle,rgba(165,138,242,0.18)_0%,rgba(124,58,237,0.08)_50%,transparent_75%)] blur-[90px] pointer-events-none transform-gpu"
-          />
-          <div 
-            className="absolute top-[40%] -left-32 w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle,rgba(185,213,255,0.12)_0%,rgba(165,138,242,0.06)_50%,transparent_75%)] blur-[90px] pointer-events-none transform-gpu"
-          />
-        </>
-      )}
-
-      {/* Gentle Subtle Ethereal Noise / Grid */}
+      {/* Top Right Soft Sky-Blue & White Radial Highlight */}
       <div 
-        className={`absolute inset-0 ${isDark ? 'opacity-[0.02]' : 'opacity-[0.015]'}`}
+        className="absolute -top-36 right-[-6%] w-[680px] h-[680px] rounded-full bg-[radial-gradient(circle_at_45%_45%,rgba(255,255,255,0.88)_0%,rgba(220,238,255,0.68)_42%,rgba(105,175,255,0.22)_72%,transparent_88%)] blur-[85px] pointer-events-none transform-gpu"
+        style={{ transform: 'translate3d(0,0,0)' }}
+      />
+
+      {/* Top Left Pure White & Ice-Blue Ambient Lighting */}
+      <div 
+        className="absolute -top-24 -left-24 w-[580px] h-[580px] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.80)_0%,rgba(166,212,255,0.28)_52%,transparent_78%)] blur-[90px] pointer-events-none transform-gpu"
+        style={{ transform: 'translate3d(0,0,0)' }}
+      />
+
+      {/* Mid-Left Gentle Lavender Light Reflection */}
+      <div 
+        className="absolute top-[42%] -left-28 w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle,rgba(205,190,255,0.34)_0%,rgba(155,125,255,0.14)_50%,transparent_80%)] blur-[95px] pointer-events-none transform-gpu"
+        style={{ transform: 'translate3d(0,0,0)' }}
+      />
+
+      {/* Bottom Right Light Blue & Soft Lavender Aura */}
+      <div 
+        className="absolute bottom-[-12%] -right-24 w-[660px] h-[660px] rounded-full bg-[radial-gradient(circle,rgba(105,175,255,0.24)_0%,rgba(205,190,255,0.24)_48%,transparent_80%)] blur-[100px] pointer-events-none transform-gpu"
+        style={{ transform: 'translate3d(0,0,0)' }}
+      />
+
+      {/* Subtle Apple Liquid Glass Specular Orbs (Crystal White, Sky Blue & Lavender Reflection) */}
+      <div 
+        className="hidden lg:block absolute top-[46%] -right-14 w-44 h-44 rounded-full opacity-75 pointer-events-none"
         style={{
-          backgroundImage: 'radial-gradient(#A58AF2 1px, transparent 1px)',
-          backgroundSize: '40px 40px',
+          background: 'radial-gradient(circle at 32% 30%, rgba(255,255,255,0.92), rgba(220,238,255,0.62) 48%, rgba(105,175,255,0.30) 80%, transparent 100%)',
+          boxShadow: 'inset 0 1.5px 14px rgba(255,255,255,0.95), inset -10px -10px 24px rgba(105,175,255,0.28), 0 22px 44px -14px rgba(23,43,77,0.12)',
+          backdropFilter: 'blur(12px)',
+        }}
+      />
+
+      <div 
+        className="hidden lg:block absolute bottom-[12%] right-10 w-28 h-28 rounded-full opacity-70 pointer-events-none"
+        style={{
+          background: 'radial-gradient(circle at 30% 30%, rgba(255,255,255,0.90), rgba(240,236,255,0.64) 50%, rgba(155,125,255,0.28) 84%)',
+          boxShadow: 'inset 0 1px 10px rgba(255,255,255,0.92), inset -6px -6px 16px rgba(155,125,255,0.24), 0 14px 28px -8px rgba(73,58,112,0.12)',
+        }}
+      />
+
+      {/* Delicate Atmospheric Dot Texture */}
+      <div 
+        className="absolute inset-0 opacity-[0.03]"
+        style={{
+          backgroundImage: 'radial-gradient(#172B4D 1px, transparent 1px)',
+          backgroundSize: '42px 42px',
         }}
       />
     </div>

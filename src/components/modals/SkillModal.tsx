@@ -21,7 +21,7 @@ interface SkillModalProps {
 }
 
 export const SkillModal: React.FC<SkillModalProps> = ({ skill, onClose }) => {
-  const { isDark } = useTheme();
+  const { isNeon } = useTheme();
 
   React.useEffect(() => {
     if (!skill) return;
@@ -59,7 +59,7 @@ export const SkillModal: React.FC<SkillModalProps> = ({ skill, onClose }) => {
           exit={{ opacity: 0 }}
           onClick={onClose}
           className={`fixed inset-0 backdrop-blur-md transition-opacity cursor-pointer ${
-            isDark ? 'bg-black/75' : 'bg-black/40'
+            isNeon ? 'bg-black/45' : 'bg-[#172B4D]/25'
           }`}
         />
 
@@ -70,16 +70,18 @@ export const SkillModal: React.FC<SkillModalProps> = ({ skill, onClose }) => {
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
           transition={{ type: 'spring', damping: 26, stiffness: 320 }}
           id="skill-modal-content"
-          className={`relative w-full max-w-xl p-6 sm:p-8 rounded-2xl border backdrop-blur-2xl shadow-2xl z-10 overflow-hidden ${
-            isDark
-              ? 'bg-[#111722]/95 border-white/10 text-[#F8FAFC] shadow-[0_16px_50px_rgba(0,0,0,0.8)]'
-              : 'bg-white/95 border-slate-200 shadow-2xl text-slate-800'
+          className={`relative w-full max-w-xl p-6 sm:p-8 rounded-2xl border shadow-2xl z-10 overflow-hidden ${
+            isNeon
+              ? 'bg-white/95 border-[#E6E8E1] text-[#10110F] backdrop-blur-xl'
+              : 'apple-glass-modal text-[#172B4D]'
           }`}
         >
           {/* Subtle Ambient Glow */}
           <div 
             aria-hidden="true"
-            className="absolute -top-24 -right-24 w-52 h-52 rounded-full blur-3xl opacity-20 pointer-events-none bg-gradient-to-tr from-[#22D3EE] to-[#8B5CF6]" 
+            className={`absolute -top-24 -right-24 w-52 h-52 rounded-full blur-3xl opacity-25 pointer-events-none ${
+              isNeon ? 'bg-[#B7F32B]' : 'bg-gradient-to-tr from-[#93C5FD]/40 to-[#C4B4FA]/40'
+            }`} 
           />
 
           {/* Close Button */}
@@ -87,10 +89,10 @@ export const SkillModal: React.FC<SkillModalProps> = ({ skill, onClose }) => {
             onClick={onClose}
             id="skill-modal-close-btn"
             aria-label="Close skill details"
-            className={`absolute top-4 right-4 z-20 p-2 rounded-xl border transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[#22D3EE] focus-visible:outline-none ${
-              isDark
-                ? 'border-white/10 bg-[#080B12]/80 text-[#A1AAB8] hover:text-white hover:border-[#22D3EE]/40'
-                : 'border-slate-200 bg-white/90 text-slate-600 hover:text-slate-900 hover:border-[#0891B2]/40'
+            className={`absolute top-4 right-4 z-20 p-2 rounded-xl border transition-colors cursor-pointer focus-visible:ring-2 focus-visible:outline-none ${
+              isNeon
+                ? 'border-[#E6E8E1] bg-white/90 text-[#10110F] hover:border-[#10110F] focus-visible:ring-[#B7F32B]'
+                : 'apple-glass-btn-white text-[#0F172A] focus-visible:ring-[#3B82F6]'
             }`}
           >
             <X className="w-4 h-4" />
@@ -101,7 +103,7 @@ export const SkillModal: React.FC<SkillModalProps> = ({ skill, onClose }) => {
             {/* Tech Logo Frame */}
             <div 
               className={`w-14 h-14 rounded-xl flex items-center justify-center shrink-0 border shadow-xs ${
-                isDark ? 'bg-white/[0.04] border-white/10' : 'bg-slate-50 border-slate-200'
+                isNeon ? 'bg-[#F7F8F5] border-[#E6E8E1]' : 'apple-glass-subtle-blue'
               }`}
             >
               <TechLogo logo={skill.logo || skill.id} size={32} className="w-8 h-8" />
@@ -110,23 +112,23 @@ export const SkillModal: React.FC<SkillModalProps> = ({ skill, onClose }) => {
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-1.5">
                 <span className={`text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md border ${
-                  isDark
-                    ? 'bg-[#22D3EE]/10 text-[#22D3EE] border-[#22D3EE]/25'
-                    : 'bg-cyan-50 text-[#0891B2] border-cyan-200'
+                  isNeon
+                    ? 'bg-[#ECF9D3] text-[#10110F] border-[#B7F32B]/40'
+                    : 'apple-glass-pill text-[#0F172A]'
                 }`}>
                   {skill.category}
                 </span>
                 
                 <span className={`text-xs font-mono flex items-center gap-1 ${
-                  isDark ? 'text-[#A1AAB8]' : 'text-slate-500'
+                  isNeon ? 'text-[#686B65]' : 'text-[#657B98]'
                 }`}>
-                  <Clock className="w-3.5 h-3.5 text-[#22D3EE]" />
+                  <Clock className={`w-3.5 h-3.5 ${isNeon ? 'text-[#65A30D]' : 'text-[#2563EB]'}`} />
                   <span>{experienceValue}</span>
                 </span>
               </div>
               
               <h3 className={`text-2xl font-black tracking-tight ${
-                isDark ? 'text-white' : 'text-slate-900'
+                isNeon ? 'text-[#10110F]' : 'text-[#172B4D]'
               }`}>
                 {skill.name}
               </h3>
@@ -136,33 +138,35 @@ export const SkillModal: React.FC<SkillModalProps> = ({ skill, onClose }) => {
           {/* Proficiency Mastery Bar */}
           <div 
             className={`mb-6 p-4 rounded-xl border ${
-              isDark
-                ? 'bg-white/[0.02] border-white/[0.07]'
-                : 'bg-slate-50 border-slate-200'
+              isNeon
+                ? 'bg-[#F7F8F5] border-[#E6E8E1]'
+                : 'apple-glass-subtle-blue'
             }`}
           >
             <div className="flex justify-between items-center mb-2">
               <span className={`text-xs font-mono font-semibold uppercase tracking-wider flex items-center gap-1.5 ${
-                isDark ? 'text-[#22D3EE]' : 'text-[#0891B2]'
+                isNeon ? 'text-[#4D6B00]' : 'text-[#1E40AF]'
               }`}>
                 <BarChart3 className="w-4 h-4" />
                 Technical Mastery
               </span>
               <span className={`text-sm font-mono font-bold tabular-nums ${
-                isDark ? 'text-white' : 'text-slate-900'
+                isNeon ? 'text-[#10110F]' : 'text-[#0F172A]'
               }`}>
                 {skill.level}%
               </span>
             </div>
             
             <div className={`w-full h-2 rounded-full overflow-hidden border ${
-              isDark ? 'bg-[#080B12] border-white/10' : 'bg-slate-200 border-slate-300'
+              isNeon ? 'bg-slate-200 border-slate-300' : 'bg-blue-100/80 border-blue-200/70'
             }`}>
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: `${skill.level}%` }}
                 transition={{ duration: 0.8, ease: 'easeOut' }}
-                className="h-full rounded-full bg-gradient-to-r from-[#22D3EE] to-[#8B5CF6]"
+                className={`h-full rounded-full ${
+                  isNeon ? 'bg-[#B7F32B]' : 'bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#7C3AED]'
+                }`}
               />
             </div>
           </div>
@@ -170,13 +174,13 @@ export const SkillModal: React.FC<SkillModalProps> = ({ skill, onClose }) => {
           {/* Detailed Description */}
           <div className="mb-6">
             <h4 className={`text-xs font-mono font-semibold uppercase tracking-wider mb-2 flex items-center gap-1.5 ${
-              isDark ? 'text-[#22D3EE]' : 'text-[#0891B2]'
+              isNeon ? 'text-[#4D6B00]' : 'text-[#1E40AF]'
             }`}>
               <Layers className="w-3.5 h-3.5" />
               Architectural Overview
             </h4>
             <p className={`text-xs sm:text-sm leading-relaxed ${
-              isDark ? 'text-[#A1AAB8]' : 'text-slate-600'
+              isNeon ? 'text-[#686B65]' : 'text-[#657B98]'
             }`}>
               {skill.description}
             </p>
@@ -186,7 +190,7 @@ export const SkillModal: React.FC<SkillModalProps> = ({ skill, onClose }) => {
           {highlights.length > 0 && (
             <div className="mb-6">
               <h4 className={`text-xs font-mono font-semibold uppercase tracking-wider mb-2.5 ${
-                isDark ? 'text-[#22D3EE]' : 'text-[#0891B2]'
+                isNeon ? 'text-[#4D6B00]' : 'text-[#6D28D9]'
               }`}>
                 Core Strengths &amp; Implementations
               </h4>
@@ -195,12 +199,12 @@ export const SkillModal: React.FC<SkillModalProps> = ({ skill, onClose }) => {
                   <div 
                     key={idx}
                     className={`flex items-center gap-2 text-xs p-2.5 rounded-lg border ${
-                      isDark
-                        ? 'text-[#F8FAFC] bg-white/[0.02] border-white/[0.06]'
-                        : 'text-slate-700 bg-slate-50 border-slate-200'
+                      isNeon
+                        ? 'text-[#10110F] bg-[#F7F8F5] border-[#E6E8E1]'
+                        : 'apple-glass-subtle text-[#0F172A]'
                     }`}
                   >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#22D3EE] shrink-0" />
+                    <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 ${isNeon ? 'text-[#65A30D]' : 'text-[#2563EB]'}`} />
                     <span>{highlight}</span>
                   </div>
                 ))}
@@ -212,7 +216,7 @@ export const SkillModal: React.FC<SkillModalProps> = ({ skill, onClose }) => {
           {projectsList.length > 0 && (
             <div className="mb-6">
               <h4 className={`text-xs font-mono font-semibold uppercase tracking-wider mb-2.5 flex items-center gap-1.5 ${
-                isDark ? 'text-[#22D3EE]' : 'text-[#0891B2]'
+                isNeon ? 'text-[#4D6B00]' : 'text-[#6D28D9]'
               }`}>
                 <FolderGit2 className="w-3.5 h-3.5" />
                 Featured In Projects
@@ -222,9 +226,9 @@ export const SkillModal: React.FC<SkillModalProps> = ({ skill, onClose }) => {
                   <span
                     key={idx}
                     className={`inline-flex items-center gap-1 text-xs font-mono px-2.5 py-1 rounded-md border ${
-                      isDark
-                        ? 'bg-white/[0.04] border-white/10 text-white'
-                        : 'bg-slate-100 border-slate-200 text-slate-800'
+                      isNeon
+                        ? 'bg-[#F7F8F5] border-[#E6E8E1] text-[#10110F]'
+                        : 'apple-glass-subtle-lavender text-[#151238]'
                     }`}
                   >
                     <span>{proj}</span>
@@ -236,12 +240,16 @@ export const SkillModal: React.FC<SkillModalProps> = ({ skill, onClose }) => {
 
           {/* Bottom Action */}
           <div className={`pt-4 border-t flex justify-end ${
-            isDark ? 'border-white/[0.08]' : 'border-slate-200'
+            isNeon ? 'border-[#E6E8E1]' : 'border-[#82B9FF]/35'
           }`}>
             <button
               onClick={onClose}
               id="skill-modal-done-btn"
-              className="px-5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer bg-gradient-to-r from-[#22D3EE] to-[#8B5CF6] text-black font-extrabold hover:opacity-95 shadow-xs focus-visible:ring-2 focus-visible:ring-[#22D3EE] focus-visible:outline-none"
+              className={`px-5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer shadow-xs focus-visible:ring-2 focus-visible:outline-none ${
+                isNeon
+                  ? 'bg-[#B7F32B] text-[#10110F] hover:bg-[#C4FF32] focus-visible:ring-[#B7F32B]'
+                  : 'apple-glass-btn-primary text-white focus-visible:ring-[#3B82F6]'
+              }`}
             >
               Done
             </button>

@@ -66,7 +66,7 @@ export const Home: React.FC = () => {
       {isNeon ? <NeonHero /> : <Hero />}
 
       {/* =========================================================================
-          2. SHORT PROFESSIONAL SUMMARY
+          2. SHORT PROFESSIONAL SUMMARY (Frosted White Liquid Glass)
           ========================================================================= */}
       <section 
         id="home-summary"
@@ -81,13 +81,13 @@ export const Home: React.FC = () => {
           className={`p-6 sm:p-10 lg:p-12 rounded-[32px] border transition-all duration-300 ${
             isNeon
               ? 'bg-white border-[#E6E8E1] shadow-xs'
-              : 'bg-white/80 border-white/90 shadow-[0_16px_40px_-15px_rgba(165,138,242,0.12)] backdrop-blur-xl'
+              : 'apple-glass-blue text-[#172B4D]'
           }`}
         >
           <div className="flex items-center gap-2 mb-3">
-            <span className={`w-2 h-2 rounded-full ${isNeon ? 'bg-[#B7F32B]' : 'bg-[#A58AF2]'}`} />
+            <span className={`w-2 h-2 rounded-full ${isNeon ? 'bg-[#B7F32B]' : 'bg-[#2563EB]'}`} />
             <span className={`text-[11px] font-mono font-bold uppercase tracking-[0.2em] ${
-              isNeon ? 'text-[#10110F]' : 'text-[#8B5CF6]'
+              isNeon ? 'text-[#10110F]' : 'text-[#2563EB]'
             }`}>
               PROFESSIONAL SUMMARY
             </span>
@@ -96,20 +96,20 @@ export const Home: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8">
               <h2 className={`font-display font-bold text-2xl sm:text-3xl lg:text-4xl tracking-tight mb-4 ${
-                isNeon ? 'text-[#10110F]' : 'text-[#171725]'
+                isNeon ? 'text-[#10110F]' : 'text-[#172B4D]'
               }`}>
                 Designing with Empathy.<br />
                 <span className={
                   isNeon 
                     ? 'italic font-normal underline decoration-[#B7F32B] decoration-4 underline-offset-4' 
-                    : 'text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-indigo-600'
+                    : 'text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] via-[#4F46E5] to-[#6D28D9]'
                 }>
                   Engineering with Purpose.
                 </span>
               </h2>
 
               <p className={`text-sm sm:text-base leading-relaxed ${
-                isNeon ? 'text-[#686B65]' : 'text-[#777787]'
+                isNeon ? 'text-[#686B65]' : 'text-[#657B98]'
               }`}>
                 {bio} I believe in user-centered design, clean modular architectures, and thoughtful micro-details that balance human usability with robust, scalable engineering.
               </p>
@@ -122,11 +122,11 @@ export const Home: React.FC = () => {
                 className={`inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold transition duration-200 active:scale-95 ${
                   isNeon
                     ? 'bg-[#10110F] text-white hover:bg-black shadow-xs'
-                    : 'bg-[#171725] text-white hover:bg-black shadow-sm'
+                    : 'apple-glass-btn-primary text-white'
                 }`}
               >
                 <span>Read Full Bio &amp; Journey</span>
-                <ArrowUpRight className={`w-4 h-4 ${isNeon ? 'text-[#B7F32B]' : 'text-violet-300'}`} />
+                <ArrowUpRight className={`w-4 h-4 ${isNeon ? 'text-[#B7F32B]' : 'text-[#E0F2FE]'}`} />
               </Link>
             </div>
           </div>
@@ -134,7 +134,7 @@ export const Home: React.FC = () => {
       </section>
 
       {/* =========================================================================
-          3. SELECTED FEATURED PROJECTS
+          3. SELECTED FEATURED PROJECTS (White, Ice Blue, Soft Lavender Variety)
           ========================================================================= */}
       <section 
         id="home-projects"
@@ -144,22 +144,22 @@ export const Home: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className={`w-2 h-2 rounded-full ${isNeon ? 'bg-[#B7F32B]' : 'bg-[#A58AF2]'}`} />
+              <span className={`w-2 h-2 rounded-full ${isNeon ? 'bg-[#B7F32B]' : 'bg-[#3B82F6]'}`} />
               <span className={`text-[11px] font-mono font-bold uppercase tracking-[0.2em] ${
-                isNeon ? 'text-[#10110F]' : 'text-[#8B5CF6]'
+                isNeon ? 'text-[#10110F]' : 'text-[#2563EB]'
               }`}>
                 SELECTED WORK
               </span>
             </div>
 
             <h2 className={`font-display font-bold text-2xl sm:text-4xl tracking-tight ${
-              isNeon ? 'text-[#10110F]' : 'text-[#171725]'
+              isNeon ? 'text-[#10110F]' : 'text-[#172B4D]'
             }`}>
               Featured{' '}
               <span className={
                 isNeon 
                   ? 'italic font-normal underline decoration-[#B7F32B] decoration-4 underline-offset-4' 
-                  : 'text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-indigo-600'
+                  : 'text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] via-[#4F46E5] to-[#6D28D9]'
               }>
                 Projects
               </span>
@@ -172,115 +172,140 @@ export const Home: React.FC = () => {
             className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold border transition duration-200 active:scale-95 ${
               isNeon
                 ? 'bg-white border-[#E6E8E1] text-[#10110F] hover:border-[#10110F]'
-                : 'bg-white/80 border-slate-200 text-[#171725] hover:bg-white'
+                : 'apple-glass-btn-white text-[#172B4D]'
             }`}
           >
             <span>View All Projects</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
+            <ArrowUpRight className={`w-3.5 h-3.5 ${isNeon ? '' : 'text-[#2563EB]'}`} />
           </Link>
         </div>
 
         {/* 3 Featured Project Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {featuredProjects.map((project, idx) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.08 }}
-              className={`rounded-3xl border overflow-hidden flex flex-col justify-between transition-all duration-300 group ${
-                isNeon
-                  ? 'bg-[#11130F] text-white border-white/10 hover:border-[#B7F32B]/50 shadow-md'
-                  : 'bg-white/80 border-white/90 hover:border-violet-300 shadow-[0_12px_32px_-12px_rgba(165,138,242,0.12)] backdrop-blur-xl'
-              }`}
-            >
-              <div>
-                {/* Thumbnail */}
-                <div className="aspect-[16/10] overflow-hidden relative bg-slate-900">
-                  <SafeImage
-                    src={project.image}
-                    alt={project.title}
-                    fallbackType="project"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute top-3 left-3">
-                    <span className={`text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${
-                      isNeon
-                        ? 'bg-[#10110F]/80 text-[#B7F32B] border border-white/10'
-                        : 'bg-white/90 text-violet-700 shadow-xs'
-                    }`}>
-                      {project.category}
-                    </span>
-                  </div>
-                </div>
+          {featuredProjects.map((project, idx) => {
+            const glassCardClass = idx % 3 === 0
+              ? 'apple-glass-blue text-[#172B4D]'
+              : idx % 3 === 1
+                ? 'apple-glass-white text-[#172B4D]'
+                : 'apple-glass-lavender text-[#493A70]';
 
-                {/* Body */}
-                <div className="p-5 sm:p-6">
-                  <h3 className={`font-display font-bold text-lg mb-1.5 transition-colors ${
-                    isNeon ? 'text-white group-hover:text-[#B7F32B]' : 'text-[#171725] group-hover:text-violet-700'
-                  }`}>
-                    {project.title}
-                  </h3>
-                  <p className={`text-xs line-clamp-2 leading-relaxed mb-4 ${
-                    isNeon ? 'text-slate-300' : 'text-[#777787]'
-                  }`}>
-                    {project.description}
-                  </p>
+            const subtleTagClass = idx % 3 === 0
+              ? 'apple-glass-subtle'
+              : idx % 3 === 1
+                ? 'apple-glass-subtle-blue'
+                : 'apple-glass-subtle-lavender';
 
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.techStack.slice(0, 3).map((tech, i) => (
-                      <span
-                        key={i}
-                        className={`text-[10px] font-mono px-2 py-0.5 rounded-md border ${
-                          isNeon
-                            ? 'bg-white/5 border-white/10 text-slate-300'
-                            : 'bg-slate-100 border-slate-200 text-slate-700'
-                        }`}
-                      >
-                        {tech}
+            return (
+              <motion.div
+                key={project.id}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: idx * 0.08 }}
+                className={`rounded-3xl border overflow-hidden flex flex-col justify-between transition-all duration-300 group ${
+                  isNeon
+                    ? 'bg-[#11130F] text-white border-white/10 hover:border-[#B7F32B]/50 shadow-md'
+                    : glassCardClass
+                }`}
+              >
+                <div>
+                  {/* Thumbnail */}
+                  <div className={`aspect-[16/10] overflow-hidden relative ${isNeon ? 'bg-[#0F172A]' : 'bg-[#EAF5FF]'}`}>
+                    <SafeImage
+                      src={project.image}
+                      alt={project.title}
+                      fallbackType="project"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    {!isNeon && (
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#172B4D]/20 via-transparent to-transparent pointer-events-none" />
+                    )}
+                    <div className="absolute top-3 left-3">
+                      <span className={`text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md ${
+                        isNeon
+                          ? 'bg-[#10110F]/80 text-[#B7F32B] border border-white/10'
+                          : 'apple-glass-pill border text-[#172B4D]'
+                      }`}>
+                        {project.category}
                       </span>
-                    ))}
+                    </div>
+                  </div>
+
+                  {/* Body */}
+                  <div className="p-5 sm:p-6">
+                    <h3 className={`font-display font-bold text-lg mb-1.5 transition-colors ${
+                      isNeon
+                        ? 'text-white group-hover:text-[#B7F32B]'
+                        : idx % 3 === 2
+                          ? 'text-[#493A70] group-hover:text-[#6D28D9]'
+                          : 'text-[#172B4D] group-hover:text-[#2563EB]'
+                    }`}>
+                      {project.title}
+                    </h3>
+                    <p className={`text-xs line-clamp-2 leading-relaxed mb-4 ${
+                      isNeon ? 'text-slate-300' : 'text-[#657B98]'
+                    }`}>
+                      {project.description}
+                    </p>
+
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.techStack.slice(0, 3).map((tech, i) => (
+                        <span
+                          key={i}
+                          className={`text-[10px] font-mono px-2 py-0.5 rounded-md border ${
+                            isNeon
+                              ? 'bg-white/5 border-white/10 text-slate-300'
+                              : subtleTagClass
+                          }`}
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Card Footer Link */}
-              <div className={`p-5 sm:p-6 pt-0 flex items-center justify-between border-t ${
-                isNeon ? 'border-white/10 pt-4' : 'border-slate-100 pt-4'
-              }`}>
-                <Link
-                  to="/projects"
-                  className={`text-xs font-bold inline-flex items-center gap-1.5 ${
-                    isNeon ? 'text-[#B7F32B] hover:underline' : 'text-violet-700 hover:underline'
-                  }`}
-                >
-                  <span>Explore details</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </Link>
-
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`w-8 h-8 rounded-full flex items-center justify-center border transition ${
+                {/* Card Footer Link */}
+                <div className={`p-5 sm:p-6 pt-0 flex items-center justify-between border-t ${
+                  isNeon ? 'border-white/10 pt-4' : 'border-[#82B9FF]/30 pt-4'
+                }`}>
+                  <Link
+                    to="/projects"
+                    className={`text-xs font-bold inline-flex items-center gap-1.5 ${
                       isNeon
-                        ? 'border-white/15 bg-white/5 text-slate-300 hover:text-white hover:bg-white/10'
-                        : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                        ? 'text-[#B7F32B] hover:underline'
+                        : idx % 3 === 2
+                          ? 'text-[#493A70] hover:text-[#6D28D9] hover:underline'
+                          : 'text-[#2563EB] hover:text-[#172B4D] hover:underline'
                     }`}
                   >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                )}
-              </div>
-            </motion.div>
-          ))}
+                    <span>Explore details</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </Link>
+
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`w-8 h-8 rounded-full flex items-center justify-center border transition ${
+                        isNeon
+                          ? 'border-white/15 bg-white/5 text-slate-300 hover:text-white hover:bg-white/10'
+                          : 'apple-glass-btn-white text-[#172B4D]'
+                      }`}
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </section>
 
       {/* =========================================================================
-          4. KEY STATISTICS
+          4. KEY STATISTICS (Balanced White, Ice Blue & Soft Lavender Cards)
           ========================================================================= */}
       <section 
         id="home-statistics"
@@ -290,6 +315,22 @@ export const Home: React.FC = () => {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {stats.map((item, idx) => {
             const Icon = item.icon;
+            const statGlassClass = idx === 0
+              ? 'apple-glass-blue text-[#172B4D]'
+              : idx === 1
+                ? 'apple-glass-white text-[#172B4D]'
+                : idx === 2
+                  ? 'apple-glass-lavender text-[#493A70]'
+                  : 'apple-glass-blue text-[#172B4D]';
+
+            const statIconClass = idx === 0
+              ? 'apple-glass-subtle border text-[#2563EB]'
+              : idx === 1
+                ? 'apple-glass-subtle-blue border text-[#172B4D]'
+                : idx === 2
+                  ? 'apple-glass-subtle-lavender border text-[#493A70]'
+                  : 'apple-glass-subtle border text-[#2563EB]';
+
             return (
               <motion.div
                 key={idx}
@@ -297,15 +338,15 @@ export const Home: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.35, delay: idx * 0.06 }}
-                className={`p-5 sm:p-6 rounded-2xl border flex flex-col justify-between ${
+                className={`p-5 sm:p-6 rounded-2xl border flex flex-col justify-between transition-all duration-300 ${
                   isNeon
                     ? 'bg-white border-[#E6E8E1] shadow-xs'
-                    : 'bg-white/80 border-white/90 shadow-[0_12px_30px_-12px_rgba(165,138,242,0.1)] backdrop-blur-xl'
+                    : statGlassClass
                 }`}
               >
                 <div className="flex items-center justify-between mb-3">
                   <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${
-                    isNeon ? 'bg-[#ECF9D3] text-[#10110F]' : 'bg-violet-100 text-violet-700'
+                    isNeon ? 'bg-[#ECF9D3] text-[#10110F]' : statIconClass
                   }`}>
                     <Icon className="w-4 h-4" />
                   </div>
@@ -313,19 +354,19 @@ export const Home: React.FC = () => {
 
                 <div>
                   <div className={`font-display font-black text-2xl sm:text-4xl tracking-tight mb-1 ${
-                    isNeon ? 'text-[#10110F]' : 'text-[#171725]'
+                    isNeon ? 'text-[#10110F]' : idx === 2 ? 'text-[#493A70]' : 'text-[#172B4D]'
                   }`}>
                     {typeof item.value === 'string' && /^\d+(\.\d+)?\+?$/.test(item.value)
                       ? <AnimatedCounter value={Number(item.value.replace('+', ''))} suffix={item.value.endsWith('+') ? '+' : ''} />
                       : item.value}
                   </div>
                   <div className={`font-bold text-xs sm:text-sm mb-0.5 ${
-                    isNeon ? 'text-[#10110F]' : 'text-[#171725]'
+                    isNeon ? 'text-[#10110F]' : idx === 2 ? 'text-[#493A70]' : 'text-[#172B4D]'
                   }`}>
                     {item.label}
                   </div>
                   <div className={`text-[11px] ${
-                    isNeon ? 'text-[#686B65]' : 'text-[#777787]'
+                    isNeon ? 'text-[#686B65]' : 'text-[#657B98]'
                   }`}>
                     {item.sublabel}
                   </div>
@@ -337,7 +378,7 @@ export const Home: React.FC = () => {
       </section>
 
       {/* =========================================================================
-          5. SHORT CONTACT CTA
+          5. SHORT CONTACT CTA (Luminous Sky-Blue + White + Lavender Liquid Glass)
           ========================================================================= */}
       <section 
         id="home-contact-cta"
@@ -352,27 +393,27 @@ export const Home: React.FC = () => {
           className={`relative rounded-[32px] p-8 sm:p-12 lg:p-14 overflow-hidden border ${
             isNeon
               ? 'bg-[#B7F32B] text-[#10110F] border-[#C4FF32] shadow-[0_16px_40px_rgba(183,243,43,0.3)]'
-              : 'bg-gradient-to-br from-violet-600 via-indigo-600 to-purple-700 text-white border-violet-400 shadow-[0_20px_45px_-12px_rgba(124,58,237,0.35)]'
+              : 'apple-glass-cta-banner text-[#172B4D]'
           }`}
         >
           <div className="max-w-2xl">
             <div className="flex items-center gap-2 mb-3">
-              <span className={`w-2 h-2 rounded-full ${isNeon ? 'bg-[#10110F]' : 'bg-white'}`} />
+              <span className={`w-2 h-2 rounded-full ${isNeon ? 'bg-[#10110F]' : 'bg-[#7C3AED]'}`} />
               <span className={`text-[11px] font-mono font-bold uppercase tracking-[0.2em] ${
-                isNeon ? 'text-[#10110F]' : 'text-violet-200'
+                isNeon ? 'text-[#10110F]' : 'text-[#493A70]'
               }`}>
                 LET'S COLLABORATE
               </span>
             </div>
 
             <h2 className={`font-display font-bold text-2xl sm:text-4xl lg:text-5xl tracking-tight leading-tight mb-4 ${
-              isNeon ? 'text-[#10110F]' : 'text-white'
+              isNeon ? 'text-[#10110F]' : 'text-[#172B4D]'
             }`}>
               Have something extraordinary in mind?
             </h2>
 
             <p className={`text-sm sm:text-base leading-relaxed mb-8 ${
-              isNeon ? 'text-[#10110F]/80' : 'text-white/80'
+              isNeon ? 'text-[#10110F]/80' : 'text-[#657B98]'
             }`}>
               I'm open to exciting projects, full-time engineering roles, creative collaborations and consulting opportunities.
             </p>
@@ -383,11 +424,11 @@ export const Home: React.FC = () => {
               className={`inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold transition duration-200 active:scale-95 shadow-md ${
                 isNeon
                   ? 'bg-[#10110F] text-white hover:bg-black'
-                  : 'bg-white text-violet-900 hover:bg-slate-100'
+                  : 'apple-glass-btn-primary text-white'
               }`}
             >
               <span>Let's Make It Happen</span>
-              <ArrowUpRight className={`w-4 h-4 ${isNeon ? 'text-[#B7F32B]' : 'text-violet-700'}`} />
+              <ArrowUpRight className={`w-4 h-4 ${isNeon ? 'text-[#B7F32B]' : 'text-white'}`} />
             </Link>
           </div>
         </motion.div>

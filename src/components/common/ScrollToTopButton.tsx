@@ -42,7 +42,7 @@ export const ScrollToTopButton: React.FC = () => {
           transition={{ duration: 0.22, ease: 'easeOut' }}
           whileHover={shouldReduceMotion ? undefined : { y: -2 }}
           whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
-          className={`fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-4 sm:right-6 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center cursor-pointer shadow-lg border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${isNeon ? 'bg-[#B7F32B] hover:bg-[#C4FF32] text-[#10110F] border-[#10110F]/10 focus-visible:ring-[#B7F32B]' : 'bg-[#A58AF2] hover:bg-[#906FE8] text-white border-white/40 focus-visible:ring-[#A58AF2]'}`}
+          className={`fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-4 sm:right-6 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center cursor-pointer shadow-lg border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${isNeon ? 'bg-[#B7F32B] hover:bg-[#C4FF32] text-[#10110F] border-[#10110F]/10 focus-visible:ring-[#B7F32B]' : 'apple-glass-btn-primary text-white focus-visible:ring-[#3B82F6] focus-visible:ring-offset-[#DCEEFF]'}`}
         >
           <ArrowUp className="w-5 h-5 stroke-[2.5]" />
         </motion.button>

@@ -21,7 +21,7 @@ export const SafeImage: React.FC<SafeImageProps> = ({
   glowColor,
   ...props
 }) => {
-  const { isDark } = useTheme();
+  const { isNeon } = useTheme();
   const [hasError, setHasError] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -68,10 +68,10 @@ export const SafeImage: React.FC<SafeImageProps> = ({
         />
         {isLoading && (
           <div className={`absolute inset-0 flex items-center justify-center backdrop-blur-md animate-pulse ${
-            isDark ? 'bg-[#050505]/70' : 'bg-white/70'
+            isNeon ? 'bg-white/75' : 'bg-[#EAF5FF]/80'
           }`}>
             <div className={`w-8 h-8 rounded-full border-2 animate-spin ${
-              isDark ? 'border-amber-500/30 border-t-amber-400' : 'border-emerald-500/30 border-t-emerald-500'
+              isNeon ? 'border-[#B7F32B]/40 border-t-[#10110F]' : 'border-[#82B9FF]/45 border-t-[#2563EB]'
             }`} />
           </div>
         )}
@@ -79,41 +79,41 @@ export const SafeImage: React.FC<SafeImageProps> = ({
     );
   }
 
-  // Graceful Luxury Fallback based on type
+  // Graceful Fallback based on type
   if (fallbackType === 'profile') {
     return (
       <div className={`relative overflow-hidden flex flex-col items-center justify-center ${className} ${
-        isDark 
-          ? 'bg-gradient-to-br from-[#050505] via-[#0D0D0D] to-[#050505] text-[#F8FAFC] border border-[#D4AF37]/30 shadow-[0_0_40px_rgba(124,58,237,0.25)]'
-          : 'bg-gradient-to-br from-white via-slate-50 to-emerald-50/30 text-slate-900 border border-[#00C896]/30 shadow-[0_4px_30px_rgba(0,200,150,0.15)]'
+        isNeon
+          ? 'bg-gradient-to-br from-white via-slate-50 to-lime-50/40 text-[#10110F] border border-[#E6E8E1] shadow-[0_4px_30px_rgba(0,0,0,0.06)]'
+          : 'apple-glass-white text-[#172B4D] border border-white/80'
       }`}>
         {/* Ambient Grid overlay */}
-        <div className={`absolute inset-0 opacity-[0.07] ${
-          isDark 
-            ? 'bg-[radial-gradient(#D4AF37_1px,transparent_1px)]' 
-            : 'bg-[radial-gradient(#00C896_1px,transparent_1px)]'
+        <div className={`absolute inset-0 opacity-[0.09] ${
+          isNeon
+            ? 'bg-[radial-gradient(#7BB800_1px,transparent_1px)]'
+            : 'bg-[radial-gradient(#3B82F6_1px,transparent_1px)]'
         } [background-size:16px_16px]`} />
         
-        {/* Silhouette / Luxury Avatar Vector */}
+        {/* Silhouette / Avatar Vector */}
         <div className="relative z-10 flex flex-col items-center justify-center text-center p-6">
           <div className={`relative w-28 h-28 rounded-full flex items-center justify-center mb-4 transition-transform duration-500 hover:scale-105 p-[2px] shadow-lg ${
-            isDark
-              ? 'bg-gradient-to-tr from-[#7C3AED] to-[#D4AF37] shadow-[#7C3AED]/40'
-              : 'bg-gradient-to-tr from-[#00C896] to-[#34D399] shadow-[#00C896]/30'
+            isNeon
+              ? 'bg-gradient-to-tr from-[#B7F32B] to-[#7BB800] shadow-[#B7F32B]/30'
+              : 'bg-gradient-to-tr from-[#3B82F6] to-[#9B7DFF] shadow-[#69AFFF]/30'
           }`}>
             <div className={`w-full h-full rounded-full flex items-center justify-center overflow-hidden ${
-              isDark ? 'bg-[#050505]' : 'bg-white'
+              isNeon ? 'bg-white' : 'bg-white/95'
             }`}>
               <span className={`text-3xl font-black tracking-tighter text-transparent bg-clip-text ${
-                isDark 
-                  ? 'bg-gradient-to-r from-[#D4AF37] to-[#FFD700]' 
-                  : 'bg-gradient-to-r from-[#00A57A] to-[#00C896]'
+                isNeon
+                  ? 'bg-gradient-to-r from-[#10110F] to-[#4A5045]'
+                  : 'bg-gradient-to-r from-[#172B4D] via-[#2563EB] to-[#493A70]'
               }`}>
                 MR
               </span>
             </div>
             <div className={`absolute -bottom-1 -right-1 w-7 h-7 rounded-full border-2 flex items-center justify-center shadow-md ${
-              isDark ? 'bg-[#D4AF37] border-black text-black' : 'bg-[#00C896] border-white text-white'
+              isNeon ? 'bg-[#B7F32B] border-white text-[#10110F]' : 'bg-gradient-to-r from-[#3B82F6] to-[#7C3AED] border-white text-white'
             }`}>
               <Sparkles className="w-3.5 h-3.5" />
             </div>
@@ -121,7 +121,7 @@ export const SafeImage: React.FC<SafeImageProps> = ({
           
           <span className="font-bold text-lg tracking-tight mb-0.5">MD. Moshiur Rahman</span>
           <span className={`text-xs font-semibold uppercase tracking-widest ${
-            isDark ? 'text-[#D4AF37]' : 'text-[#00A57A]'
+            isNeon ? 'text-[#4A5045]' : 'text-[#2563EB]'
           }`}>
             Full Stack &amp; UI/UX
           </span>
@@ -133,15 +133,15 @@ export const SafeImage: React.FC<SafeImageProps> = ({
   if (fallbackType === 'project') {
     return (
       <div className={`relative overflow-hidden flex flex-col items-center justify-between p-6 ${className} ${
-        isDark 
-          ? 'bg-gradient-to-br from-[#050505] via-[#0D0D0D] to-[#050505] border border-[#D4AF37]/25 text-[#F8FAFC] shadow-xl'
-          : 'bg-gradient-to-br from-white via-slate-50 to-white border border-slate-200 text-slate-900 shadow-md'
+        isNeon
+          ? 'bg-gradient-to-br from-white via-slate-50 to-white border border-[#E6E8E1] text-[#10110F] shadow-md'
+          : 'apple-glass-blue text-[#172B4D] border'
       }`}>
         <div className={`absolute -right-10 -top-10 w-36 h-36 rounded-full blur-2xl ${
-          isDark ? 'opacity-30 bg-[#7C3AED]' : 'opacity-20 bg-[#00C896]'
+          isNeon ? 'opacity-25 bg-[#B7F32B]' : 'opacity-35 bg-[#69AFFF]'
         }`} />
         <div className={`absolute -left-10 -bottom-10 w-36 h-36 rounded-full blur-2xl ${
-          isDark ? 'opacity-20 bg-[#D4AF37]' : 'opacity-15 bg-[#34D399]'
+          isNeon ? 'opacity-15 bg-[#9AE01E]' : 'opacity-30 bg-[#CDBEFF]'
         }`} />
 
         {/* Top Header */}
@@ -153,9 +153,9 @@ export const SafeImage: React.FC<SafeImageProps> = ({
           </div>
           {badge && (
             <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${
-              isDark 
-                ? 'bg-[#D4AF37]/15 text-[#FFD700] border-[#D4AF37]/30' 
-                : 'bg-emerald-50 text-[#00A57A] border-emerald-200'
+              isNeon
+                ? 'bg-[#B7F32B]/25 text-[#10110F] border-[#B7F32B]/50'
+                : 'apple-glass-pill text-[#172B4D]'
             }`}>
               {badge}
             </span>
@@ -164,22 +164,22 @@ export const SafeImage: React.FC<SafeImageProps> = ({
 
         {/* Center UI Blueprint representation */}
         <div className="my-auto z-10 flex flex-col items-center text-center py-4">
-          <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-3 shadow-md ${
-            isDark 
-              ? 'bg-[#0B0B0F] border border-[#D4AF37]/30 text-[#D4AF37]' 
-              : 'bg-emerald-50 border border-[#00C896]/30 text-[#00A57A]'
+          <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-3 shadow-md border ${
+            isNeon
+              ? 'bg-[#F7F8F5] border-[#E6E8E1] text-[#10110F]'
+              : 'apple-glass-subtle-blue text-[#2563EB]'
           }`}>
             {CustomIcon ? <CustomIcon className="w-7 h-7" /> : <Layers className="w-7 h-7" />}
           </div>
           <p className="font-bold text-sm tracking-tight line-clamp-1">{fallbackText || alt}</p>
-          <p className={`text-[11px] mt-1 ${isDark ? 'text-[#A1A1AA]' : 'text-slate-500'}`}>
+          <p className={`text-[11px] mt-1 ${isNeon ? 'text-[#4A5045]' : 'text-[#657B98]'}`}>
             High Performance System
           </p>
         </div>
 
         {/* Bottom indicator */}
         <div className={`w-full z-10 flex items-center justify-between text-[11px] font-mono ${
-          isDark ? 'text-[#A1A1AA]' : 'text-slate-400'
+          isNeon ? 'text-[#4A5045]' : 'text-[#657B98]'
         }`}>
           <span>&lt;Architect /&gt;</span>
           <span className="text-[10px] opacity-75">Click for details</span>
@@ -191,18 +191,18 @@ export const SafeImage: React.FC<SafeImageProps> = ({
   if (fallbackType === 'certificate') {
     return (
       <div className={`relative overflow-hidden flex flex-col items-center justify-between p-6 ${className} ${
-        isDark 
-          ? 'bg-gradient-to-br from-[#050505] via-[#0D0D0D] to-[#050505] border border-[#D4AF37]/25 text-[#F8FAFC]'
-          : 'bg-gradient-to-br from-white via-slate-50 to-white border border-slate-200 text-slate-900'
+        isNeon
+          ? 'bg-gradient-to-br from-white via-slate-50 to-white border border-[#E6E8E1] text-[#10110F]'
+          : 'apple-glass-lavender text-[#493A70] border'
       }`}>
         <div className="w-full flex items-center justify-between">
-          <Award className={`w-6 h-6 ${isDark ? 'text-[#D4AF37]' : 'text-[#00A57A]'}`} />
-          <ShieldCheck className={`w-5 h-5 ${isDark ? 'text-[#FFD700]' : 'text-[#00C896]'}`} />
+          <Award className={`w-6 h-6 ${isNeon ? 'text-[#10110F]' : 'text-[#493A70]'}`} />
+          <ShieldCheck className={`w-5 h-5 ${isNeon ? 'text-[#7BB800]' : 'text-[#2563EB]'}`} />
         </div>
         
         <div className="text-center my-3">
           <div className={`text-xs uppercase tracking-widest font-mono mb-1 ${
-            isDark ? 'text-[#FFD700]' : 'text-[#00A57A]'
+            isNeon ? 'text-[#4A5045]' : 'text-[#493A70]'
           }`}>
             Official Certification
           </div>
@@ -212,12 +212,12 @@ export const SafeImage: React.FC<SafeImageProps> = ({
         </div>
 
         <div className={`w-full pt-3 border-t flex items-center justify-between text-[10px] font-mono ${
-          isDark 
-            ? 'border-[rgba(212,175,55,0.2)] text-[#A1A1AA]' 
-            : 'border-slate-200 text-slate-500'
+          isNeon
+            ? 'border-[#E6E8E1] text-[#4A5045]'
+            : 'border-[#B49BFF]/35 text-[#657B98]'
         }`}>
           <span>VERIFIED ID</span>
-          <span className={isDark ? 'text-[#D4AF37]' : 'text-[#00A57A]'}>AUTHENTIC</span>
+          <span className={isNeon ? 'text-[#10110F] font-semibold' : 'text-[#2563EB] font-semibold'}>AUTHENTIC</span>
         </div>
       </div>
     );
@@ -226,7 +226,7 @@ export const SafeImage: React.FC<SafeImageProps> = ({
   if (fallbackType === 'logo') {
     return (
       <div className={`relative overflow-hidden flex items-center justify-center ${className} ${
-        isDark ? 'bg-[#050505] text-[#D4AF37]' : 'bg-white text-[#00A57A]'
+        isNeon ? 'bg-white text-[#10110F]' : 'apple-glass-subtle-blue text-[#172B4D]'
       }`}>
         <span className="font-black text-sm tracking-tighter">MR</span>
       </div>
@@ -236,11 +236,11 @@ export const SafeImage: React.FC<SafeImageProps> = ({
   // Generic fallback
   return (
     <div className={`flex items-center justify-center p-4 ${className} ${
-      isDark 
-        ? 'bg-[#0B0B0F] border border-[rgba(212,175,55,0.25)] text-[#F8FAFC]' 
-        : 'bg-white border border-slate-200 text-slate-700'
+      isNeon
+        ? 'bg-white border border-[#E6E8E1] text-[#10110F]'
+        : 'apple-glass-subtle text-[#172B4D] border'
     }`}>
-      <Code className="w-6 h-6 mr-2 opacity-60" />
+      <Code className="w-6 h-6 mr-2 opacity-70 text-[#2563EB]" />
       <span className="text-xs font-medium">{fallbackText || alt}</span>
     </div>
   );

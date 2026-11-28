@@ -19,7 +19,7 @@ interface ProjectModalProps {
 }
 
 export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
-  const { isDark } = useTheme();
+  const { isNeon } = useTheme();
 
   React.useEffect(() => {
     if (!project) return;
@@ -53,7 +53,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           exit={{ opacity: 0 }}
           onClick={onClose}
           className={`fixed inset-0 backdrop-blur-none sm:backdrop-blur-md transition-opacity cursor-pointer transform-gpu ${
-            isDark ? 'bg-black/75' : 'bg-black/40'
+            isNeon ? 'bg-black/45' : 'bg-[#172B4D]/25'
           }`}
         />
 
@@ -64,10 +64,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
           transition={{ type: 'spring', damping: 26, stiffness: 300 }}
           id="project-modal-container"
-          className={`relative w-full max-w-4xl max-h-[90vh] rounded-2xl glass-accelerated backdrop-blur-xl sm:backdrop-blur-2xl border shadow-2xl z-10 overflow-hidden flex flex-col ${
-            isDark
-              ? 'bg-[#111722]/95 border-white/10 text-[#F8FAFC] shadow-[0_16px_50px_rgba(0,0,0,0.8)]'
-              : 'bg-white/95 border-slate-200 shadow-2xl text-slate-800'
+          className={`relative w-full max-w-4xl max-h-[90vh] rounded-2xl glass-accelerated border shadow-2xl z-10 overflow-hidden flex flex-col ${
+            isNeon
+              ? 'bg-white/95 border-[#E6E8E1] text-[#10110F] backdrop-blur-xl'
+              : 'apple-glass-modal text-[#172B4D]'
           }`}
         >
           {/* Close Button Top Right */}
@@ -75,10 +75,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             onClick={onClose}
             id="project-modal-close-btn"
             aria-label="Close project modal"
-            className={`absolute top-4 right-4 z-30 p-2 rounded-xl border transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[#22D3EE] focus-visible:outline-none ${
-              isDark
-                ? 'border-white/10 bg-[#080B12]/80 text-[#A1AAB8] hover:text-white hover:border-[#22D3EE]/40'
-                : 'border-slate-200 bg-white/90 text-slate-600 hover:text-slate-900 hover:border-[#0891B2]/40'
+            className={`absolute top-4 right-4 z-30 p-2 rounded-xl border transition-colors cursor-pointer focus-visible:ring-2 focus-visible:outline-none ${
+              isNeon
+                ? 'border-[#E6E8E1] bg-white/90 text-[#10110F] hover:border-[#10110F] focus-visible:ring-[#B7F32B]'
+                : 'apple-glass-btn-white text-[#0F172A] focus-visible:ring-[#3B82F6]'
             }`}
           >
             <X className="w-4 h-4" />
@@ -89,7 +89,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             
             {/* Top Project Banner / Hero Preview */}
             <div className={`relative w-full h-56 sm:h-80 rounded-xl overflow-hidden mb-8 border ${
-              isDark ? 'border-white/10' : 'border-slate-200'
+              isNeon ? 'border-[#E6E8E1]' : 'border-white/70 bg-[#0F172A]'
             }`}>
               <SafeImage
                 src={project.image}
@@ -99,7 +99,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                 className="w-full h-full object-cover"
               />
               <div className="absolute top-3.5 left-3.5 z-10">
-                <span className="px-2.5 py-0.5 rounded-md text-[10px] font-mono font-semibold uppercase tracking-wider backdrop-blur-md bg-black/60 text-[#22D3EE] border border-white/10">
+                <span className={`px-2.5 py-0.5 rounded-md text-[10px] font-mono font-semibold uppercase tracking-wider backdrop-blur-md border ${
+                  isNeon
+                    ? 'bg-[#10110F]/85 text-[#B7F32B] border-white/10'
+                    : 'apple-glass-pill text-[#0F172A]'
+                }`}>
                   {project.category}
                 </span>
               </div>
@@ -108,12 +112,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             {/* Title & Tagline */}
             <div className="mb-6">
               <h2 className={`text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight mb-2 ${
-                isDark ? 'text-white' : 'text-slate-900'
+                isNeon ? 'text-[#10110F]' : 'text-[#172B4D]'
               }`}>
                 {project.title}
               </h2>
               <p className={`text-sm sm:text-base font-medium ${
-                isDark ? 'text-[#22D3EE]' : 'text-[#0891B2]'
+                isNeon ? 'text-[#4D6B00]' : 'text-[#2563EB]'
               }`}>
                 {project.tagline}
               </p>
@@ -127,9 +131,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                   target="_blank"
                   rel="noopener noreferrer"
                   id="project-modal-live-link"
-                  className="px-5 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 transition-all cursor-pointer bg-gradient-to-r from-[#22D3EE] to-[#8B5CF6] text-black font-extrabold hover:opacity-95 shadow-md shadow-cyan-500/10 focus-visible:ring-2 focus-visible:ring-[#22D3EE] focus-visible:outline-none"
+                  className={`px-5 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 transition-all cursor-pointer shadow-md focus-visible:ring-2 focus-visible:outline-none ${
+                    isNeon
+                      ? 'bg-[#B7F32B] text-[#10110F] hover:bg-[#C4FF32] focus-visible:ring-[#B7F32B]'
+                      : 'apple-glass-btn-primary text-white focus-visible:ring-[#3B82F6]'
+                  }`}
                 >
-                  <ExternalLink className="w-4 h-4 text-black" />
+                  <ExternalLink className="w-4 h-4" />
                   <span>Launch Live Platform</span>
                 </a>
               )}
@@ -140,13 +148,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                   target="_blank"
                   rel="noopener noreferrer"
                   id="project-modal-github-link"
-                  className={`px-5 py-2.5 rounded-xl font-semibold text-xs flex items-center gap-2 border transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-[#22D3EE] focus-visible:outline-none ${
-                    isDark
-                      ? 'bg-white/[0.04] border-white/10 text-white hover:bg-white/[0.08] hover:border-white/20'
-                      : 'bg-white border-slate-200 text-slate-800 hover:bg-slate-50 hover:border-slate-300'
+                  className={`px-5 py-2.5 rounded-xl font-semibold text-xs flex items-center gap-2 border transition-all cursor-pointer focus-visible:ring-2 focus-visible:outline-none ${
+                    isNeon
+                      ? 'bg-white border-[#E6E8E1] text-[#10110F] hover:border-[#10110F] focus-visible:ring-[#10110F]'
+                      : 'apple-glass-btn-white text-[#0F172A] focus-visible:ring-[#3B82F6]'
                   }`}
                 >
-                  <Github className="w-4 h-4 text-[#8B5CF6]" />
+                  <Github className={`w-4 h-4 ${isNeon ? 'text-[#10110F]' : 'text-[#2563EB]'}`} />
                   <span>Source Repository</span>
                 </a>
               )}
@@ -155,12 +163,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             {/* In-depth Description */}
             <div className="mb-8">
               <h4 className={`text-xs font-mono font-semibold uppercase tracking-wider mb-2.5 ${
-                isDark ? 'text-[#22D3EE]' : 'text-[#0891B2]'
+                isNeon ? 'text-[#4D6B00]' : 'text-[#1E40AF]'
               }`}>
                 Overview &amp; Problem Solved
               </h4>
               <p className={`text-sm sm:text-base leading-relaxed ${
-                isDark ? 'text-[#A1AAB8]' : 'text-slate-600'
+                isNeon ? 'text-[#686B65]' : 'text-[#657B98]'
               }`}>
                 {project.description}
               </p>
@@ -170,7 +178,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             {project.features && project.features.length > 0 && (
               <div className="mb-8">
                 <h4 className={`text-xs font-mono font-semibold uppercase tracking-wider mb-3 flex items-center gap-2 ${
-                  isDark ? 'text-[#22D3EE]' : 'text-[#0891B2]'
+                  isNeon ? 'text-[#4D6B00]' : 'text-[#1E40AF]'
                 }`}>
                   <Sparkles className="w-3.5 h-3.5" />
                   Key Architectural Features
@@ -180,12 +188,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                     <div
                       key={idx}
                       className={`p-3.5 rounded-xl border flex items-start gap-3 ${
-                        isDark
-                          ? 'bg-white/[0.03] border-white/[0.07] text-[#F8FAFC]'
-                          : 'bg-slate-50 border-slate-200 text-slate-800'
+                        isNeon
+                          ? 'bg-[#F7F8F5] border-[#E6E8E1] text-[#10110F]'
+                          : 'apple-glass-subtle-blue text-[#0F172A]'
                       }`}
                     >
-                      <CheckCircle2 className="w-4 h-4 text-[#22D3EE] shrink-0 mt-0.5" />
+                      <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${isNeon ? 'text-[#65A30D]' : 'text-[#2563EB]'}`} />
                       <span className="text-xs sm:text-sm font-medium leading-snug">{feature}</span>
                     </div>
                   ))}
@@ -197,7 +205,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             {project.architecture && project.architecture.length > 0 && (
               <div className="mb-8">
                 <h4 className={`text-xs font-mono font-semibold uppercase tracking-wider mb-3 flex items-center gap-2 ${
-                  isDark ? 'text-[#22D3EE]' : 'text-[#0891B2]'
+                  isNeon ? 'text-[#4D6B00]' : 'text-[#6D28D9]'
                 }`}>
                   <Workflow className="w-3.5 h-3.5" />
                   System Architecture Highlights
@@ -207,9 +215,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                     <div
                       key={idx}
                       className={`p-3 rounded-xl border font-mono text-xs ${
-                        isDark
-                          ? 'bg-white/[0.02] border-white/[0.06] text-[#A1AAB8]'
-                          : 'bg-slate-50 border-slate-200 text-slate-700'
+                        isNeon
+                          ? 'bg-[#F7F8F5] border-[#E6E8E1] text-[#10110F]'
+                          : 'apple-glass-subtle-lavender text-[#151238]'
                       }`}
                     >
                       &gt; {arch}
@@ -222,7 +230,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             {/* Tech Stack */}
             <div>
               <h4 className={`text-xs font-mono font-semibold uppercase tracking-wider mb-3 ${
-                isDark ? 'text-[#22D3EE]' : 'text-[#0891B2]'
+                isNeon ? 'text-[#4D6B00]' : 'text-[#1E40AF]'
               }`}>
                 Technologies &amp; Libraries
               </h4>
@@ -231,9 +239,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                   <span
                     key={idx}
                     className={`text-xs font-mono px-3 py-1 rounded-lg border ${
-                      isDark
-                        ? 'bg-white/[0.04] border-white/[0.07] text-slate-300'
-                        : 'bg-slate-100 border-slate-200 text-slate-700'
+                      isNeon
+                        ? 'bg-[#F7F8F5] border-[#E6E8E1] text-[#10110F]'
+                        : 'apple-glass-subtle-blue text-[#0F172A]'
                     }`}
                   >
                     {tech}
@@ -246,9 +254,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
           {/* Modal Footer */}
           <div className={`p-4 sm:p-5 border-t flex items-center justify-between text-xs font-mono ${
-            isDark
-              ? 'border-white/[0.08] bg-[#0E1420]/80 text-[#A1AAB8]'
-              : 'border-slate-200 bg-slate-50 text-slate-500'
+            isNeon
+              ? 'border-[#E6E8E1] bg-[#F7F8F5] text-[#686B65]'
+              : 'border-[#82B9FF]/35 bg-[#EAF5FF]/70 text-[#657B98]'
           }`}>
             <span>
               Engineered by MD. Moshiur Rahman
@@ -257,9 +265,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               onClick={onClose}
               id="project-modal-footer-close-btn"
               className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border ${
-                isDark
-                  ? 'bg-white/[0.04] border-white/10 text-white hover:bg-white/[0.08]'
-                  : 'bg-white border-slate-200 text-slate-800 hover:bg-slate-100'
+                isNeon
+                  ? 'bg-white border-[#E6E8E1] text-[#10110F] hover:border-[#10110F]'
+                  : 'apple-glass-btn-white text-[#0F172A]'
               }`}
             >
               Close

@@ -51,12 +51,12 @@ export const ContactPage: React.FC = () => {
         <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-3 border ${
           isNeon
             ? 'bg-white text-[#10110F] border-[#E6E8E1]'
-            : 'bg-white/80 text-[#8B5CF6] border-slate-200/80 shadow-xs'
+            : 'apple-glass-pill-lavender text-[#493A70]'
         }`}>
           {isNeon ? (
             <span className="w-2 h-2 rounded-full bg-[#B7F32B]" />
           ) : (
-            <MessageSquare className="w-3.5 h-3.5" />
+            <MessageSquare className="w-3.5 h-3.5 text-[#6D28D9]" />
           )}
           <span className="font-mono uppercase tracking-wider text-[11px]">
             LET'S CONNECT
@@ -64,20 +64,20 @@ export const ContactPage: React.FC = () => {
         </div>
 
         <h1 className={`font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight mb-4 ${
-          isNeon ? 'text-[#10110F]' : 'text-[#171725]'
+          isNeon ? 'text-[#10110F]' : 'text-[#172B4D]'
         }`}>
           Have a Project in Mind?<br />
           <span className={
             isNeon 
               ? 'italic font-normal underline decoration-[#B7F32B] decoration-4 underline-offset-4' 
-              : 'text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-indigo-600 to-purple-700'
+              : 'text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] via-[#4F46E5] to-[#6D28D9]'
           }>
             Let's Talk.
           </span>
         </h1>
 
         <p className={`text-sm sm:text-base leading-relaxed ${
-          isNeon ? 'text-[#686B65]' : 'text-slate-600'
+          isNeon ? 'text-[#686B65]' : 'text-[#657B98]'
         }`}>
           Whether you're looking to build an AI product, redesign an application, or discuss technical opportunities, I'm just a message away.
         </p>
@@ -88,12 +88,13 @@ export const ContactPage: React.FC = () => {
         {/* Left Column: Direct Contact Info Cards */}
         <div className="lg:col-span-5 space-y-4">
           
+          {/* Contact Information (Ice Blue Liquid Glass Card) */}
           <div className={`p-6 sm:p-7 rounded-3xl border ${
             isNeon
               ? 'bg-white border-[#E6E8E1] shadow-xs'
-              : 'bg-white/80 border-white/90 shadow-[0_12px_32px_-12px_rgba(165,138,242,0.12)] backdrop-blur-xl'
+              : 'apple-glass-blue text-[#172B4D]'
           }`}>
-            <h2 className={`font-display font-bold text-lg mb-4 ${isNeon ? 'text-[#10110F]' : 'text-[#171725]'}`}>
+            <h2 className={`font-display font-bold text-lg mb-4 ${isNeon ? 'text-[#10110F]' : 'text-[#172B4D]'}`}>
               Contact Information
             </h2>
 
@@ -102,14 +103,16 @@ export const ContactPage: React.FC = () => {
                 href={`mailto:${email}`}
                 className="flex items-center gap-3.5 group cursor-pointer"
               >
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-                  isNeon ? 'bg-[#F7F8F5] text-[#10110F] group-hover:bg-[#B7F32B]' : 'bg-violet-100 text-violet-700 group-hover:bg-violet-200'
+                <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors border ${
+                  isNeon
+                    ? 'bg-[#F7F8F5] border-transparent text-[#10110F] group-hover:bg-[#B7F32B]'
+                    : 'apple-glass-subtle text-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white'
                 }`}>
                   <Mail className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-[11px] font-mono text-[#686B65]">Email Address</div>
-                  <div className={`text-xs sm:text-sm font-semibold truncate ${isNeon ? 'text-[#10110F]' : 'text-[#171725]'}`}>
+                  <div className={`text-[11px] font-mono ${isNeon ? 'text-[#686B65]' : 'text-[#657B98]'}`}>Email Address</div>
+                  <div className={`text-xs sm:text-sm font-semibold truncate ${isNeon ? 'text-[#10110F]' : 'text-[#172B4D]'}`}>
                     {email}
                   </div>
                 </div>
@@ -119,28 +122,32 @@ export const ContactPage: React.FC = () => {
                 href={`tel:${phone.replace(/\s+/g, '')}`}
                 className="flex items-center gap-3.5 group cursor-pointer"
               >
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-                  isNeon ? 'bg-[#F7F8F5] text-[#10110F] group-hover:bg-[#B7F32B]' : 'bg-violet-100 text-violet-700 group-hover:bg-violet-200'
+                <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors border ${
+                  isNeon
+                    ? 'bg-[#F7F8F5] border-transparent text-[#10110F] group-hover:bg-[#B7F32B]'
+                    : 'apple-glass-subtle text-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white'
                 }`}>
                   <Phone className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-[11px] font-mono text-[#686B65]">Phone / WhatsApp</div>
-                  <div className={`text-xs sm:text-sm font-semibold truncate ${isNeon ? 'text-[#10110F]' : 'text-[#171725]'}`}>
+                  <div className={`text-[11px] font-mono ${isNeon ? 'text-[#686B65]' : 'text-[#657B98]'}`}>Phone / WhatsApp</div>
+                  <div className={`text-xs sm:text-sm font-semibold truncate ${isNeon ? 'text-[#10110F]' : 'text-[#172B4D]'}`}>
                     {phone}
                   </div>
                 </div>
               </a>
 
               <div className="flex items-center gap-3.5">
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-                  isNeon ? 'bg-[#F7F8F5] text-[#10110F]' : 'bg-violet-100 text-violet-700'
+                <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border ${
+                  isNeon
+                    ? 'bg-[#F7F8F5] border-transparent text-[#10110F]'
+                    : 'apple-glass-subtle-lavender text-[#493A70]'
                 }`}>
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-[11px] font-mono text-[#686B65]">Location</div>
-                  <div className={`text-xs sm:text-sm font-semibold ${isNeon ? 'text-[#10110F]' : 'text-[#171725]'}`}>
+                  <div className={`text-[11px] font-mono ${isNeon ? 'text-[#686B65]' : 'text-[#657B98]'}`}>Location</div>
+                  <div className={`text-xs sm:text-sm font-semibold ${isNeon ? 'text-[#10110F]' : 'text-[#172B4D]'}`}>
                     {location}
                   </div>
                 </div>
@@ -148,50 +155,50 @@ export const ContactPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Availability Card */}
+          {/* Availability Card (Lavender Liquid Glass) */}
           <div className={`p-6 rounded-3xl border ${
             isNeon
               ? 'bg-[#11130F] text-white border-white/10 shadow-lg'
-              : 'bg-[#171725] text-white border-[#171725] shadow-lg'
+              : 'apple-glass-lavender text-[#493A70]'
           }`}>
             <div className="flex items-center gap-2 mb-2">
-              <span className={`w-2.5 h-2.5 rounded-full animate-pulse ${isNeon ? 'bg-[#B7F32B]' : 'bg-emerald-400'}`} />
-              <span className={`text-xs font-bold uppercase tracking-wider ${isNeon ? 'text-[#B7F32B]' : 'text-emerald-400'}`}>
+              <span className={`w-2.5 h-2.5 rounded-full animate-pulse ${isNeon ? 'bg-[#B7F32B]' : 'bg-[#7C3AED]'}`} />
+              <span className={`text-xs font-bold uppercase tracking-wider ${isNeon ? 'text-[#B7F32B]' : 'text-[#493A70]'}`}>
                 Current Availability
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <p className={`text-xs sm:text-sm leading-relaxed ${isNeon ? 'text-slate-200' : 'text-[#172B4D]/85'}`}>
               Open to full-time engineering roles, high-impact freelance products, and AI technical consulting.
             </p>
           </div>
 
         </div>
 
-        {/* Right Column: Interactive Form */}
+        {/* Right Column: Interactive Form (Frosted Milky White Liquid Glass Panel) */}
         <div className="lg:col-span-7">
           <div className={`p-6 sm:p-10 rounded-3xl border ${
             isNeon
               ? 'bg-white border-[#E6E8E1] shadow-lg'
-              : 'bg-white/85 border-white/90 shadow-[0_16px_40px_-15px_rgba(165,138,242,0.14)] backdrop-blur-xl'
+              : 'apple-glass-white text-[#172B4D]'
           }`}>
             {submitted ? (
               <div className="text-center py-10 space-y-4">
-                <div className={`w-14 h-14 rounded-full flex items-center justify-center mx-auto ${
-                  isNeon ? 'bg-[#B7F32B]/20 text-[#10110F]' : 'bg-violet-100 text-violet-700'
+                <div className={`w-14 h-14 rounded-full flex items-center justify-center mx-auto border ${
+                  isNeon ? 'bg-[#B7F32B]/20 border-transparent text-[#10110F]' : 'apple-glass-subtle-blue text-[#2563EB]'
                 }`}>
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h3 className={`font-display font-bold text-2xl ${isNeon ? 'text-[#10110F]' : 'text-[#171725]'}`}>
+                <h3 className={`font-display font-bold text-2xl ${isNeon ? 'text-[#10110F]' : 'text-[#172B4D]'}`}>
                   Message Received!
                 </h3>
-                <p className="text-xs sm:text-sm text-[#686B65] max-w-sm mx-auto">
+                <p className={`text-xs sm:text-sm max-w-sm mx-auto ${isNeon ? 'text-[#686B65]' : 'text-[#657B98]'}`}>
                   Thank you for reaching out. I usually reply within 24 hours.
                 </p>
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
                   className={`px-5 py-2.5 rounded-full text-xs font-bold transition active:scale-95 ${
-                    isNeon ? 'bg-[#10110F] text-white hover:bg-black' : 'bg-[#171725] text-white hover:bg-black'
+                    isNeon ? 'bg-[#10110F] text-white hover:bg-black' : 'apple-glass-btn-primary text-white'
                   }`}
                 >
                   Send Another Message
@@ -201,7 +208,7 @@ export const ContactPage: React.FC = () => {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold mb-1.5 text-[#10110F]">
+                    <label className={`block text-xs font-bold mb-1.5 ${isNeon ? 'text-[#10110F]' : 'text-[#172B4D]'}`}>
                       Your Name *
                     </label>
                     <input
@@ -213,13 +220,13 @@ export const ContactPage: React.FC = () => {
                       className={`w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm border outline-none transition ${
                         isNeon
                           ? 'bg-[#F7F8F5] border-[#E6E8E1] focus:border-[#10110F]'
-                          : 'bg-slate-50 border-slate-200 focus:border-violet-500'
+                          : 'apple-glass-input'
                       }`}
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold mb-1.5 text-[#10110F]">
+                    <label className={`block text-xs font-bold mb-1.5 ${isNeon ? 'text-[#10110F]' : 'text-[#172B4D]'}`}>
                       Your Email *
                     </label>
                     <input
@@ -231,14 +238,14 @@ export const ContactPage: React.FC = () => {
                       className={`w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm border outline-none transition ${
                         isNeon
                           ? 'bg-[#F7F8F5] border-[#E6E8E1] focus:border-[#10110F]'
-                          : 'bg-slate-50 border-slate-200 focus:border-violet-500'
+                          : 'apple-glass-input'
                       }`}
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold mb-1.5 text-[#10110F]">
+                  <label className={`block text-xs font-bold mb-1.5 ${isNeon ? 'text-[#10110F]' : 'text-[#172B4D]'}`}>
                     Subject / Project Type
                   </label>
                   <input
@@ -249,13 +256,13 @@ export const ContactPage: React.FC = () => {
                     className={`w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm border outline-none transition ${
                       isNeon
                         ? 'bg-[#F7F8F5] border-[#E6E8E1] focus:border-[#10110F]'
-                        : 'bg-slate-50 border-slate-200 focus:border-violet-500'
+                        : 'apple-glass-input'
                     }`}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold mb-1.5 text-[#10110F]">
+                  <label className={`block text-xs font-bold mb-1.5 ${isNeon ? 'text-[#10110F]' : 'text-[#172B4D]'}`}>
                     Message *
                   </label>
                   <textarea
@@ -267,7 +274,7 @@ export const ContactPage: React.FC = () => {
                     className={`w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm border outline-none transition resize-none ${
                       isNeon
                         ? 'bg-[#F7F8F5] border-[#E6E8E1] focus:border-[#10110F]'
-                        : 'bg-slate-50 border-slate-200 focus:border-violet-500'
+                        : 'apple-glass-input'
                     }`}
                   />
                 </div>
@@ -278,7 +285,7 @@ export const ContactPage: React.FC = () => {
                   className={`w-full py-3.5 px-6 rounded-full text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition duration-200 active:scale-95 shadow-md ${
                     isNeon
                       ? 'bg-[#B7F32B] text-[#10110F] hover:bg-[#C4FF32]'
-                      : 'bg-[#171725] text-white hover:bg-black'
+                      : 'apple-glass-btn-primary text-white'
                   }`}
                 >
                   <span>{submitting ? 'Sending Message...' : 'Send Message'}</span>

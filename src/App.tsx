@@ -90,7 +90,7 @@ function AppContent() {
     <div className={`min-h-screen relative font-sans transition-colors duration-300 flex flex-col justify-between ${
       isNeon 
         ? 'bg-[#F7F8F5] text-[#10110F] selection:bg-[#B7F32B]/35' 
-        : 'bg-[#F7F7FB] text-[#171725] selection:bg-[#A58AF2]/25'
+        : 'bg-[#DCEEFF] text-[#172B4D] selection:bg-[#69AFFF]/35'
     }`}>
       {/* Ambient Animated Glows */}
       <LuxuryBackground />

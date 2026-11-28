@@ -94,6 +94,35 @@
   }
 
   /* =========================================================================
+     THEME 01 — APPLE LIQUID GLASS PURPLE + BLUE + WHITE THEME TOKENS
+     ========================================================================= */
+  .theme-lavender {
+    --theme-mode: 'lavender';
+    --bg-primary: #DCEEFF;
+    --bg-secondary: #EAF5FF;
+    --surface-primary: rgba(255, 255, 255, 0.68);
+    --surface-glass: rgba(255, 255, 255, 0.58);
+    --primary: #3B82F6;
+    --primary-hover: #69AFFF;
+    --primary-dark: #493A70;
+    --secondary: #9B7DFF;
+    --secondary-hover: #CDBEFF;
+    --accent: #9B7DFF;
+    --card: rgba(255, 255, 255, 0.58);
+    --card-border: rgba(255, 255, 255, 0.75);
+    --text-primary: #172B4D;
+    --text-secondary: #657B98;
+    --text: #172B4D;
+    --text-heading: #172B4D;
+    --muted: #657B98;
+    --border-subtle: rgba(130, 185, 255, 0.35);
+    --border: rgba(255, 255, 255, 0.75);
+    --glow: rgba(105, 175, 255, 0.28);
+    --glow-secondary: rgba(155, 125, 255, 0.22);
+    --highlight: rgba(255, 255, 255, 0.65);
+  }
+
+  /* =========================================================================
      THEME 02 — ABDULLAH TARIQ INSPIRED NEON LIME DEVELOPER PORTFOLIO TOKENS
      ========================================================================= */
   .theme-neon {
@@ -123,12 +152,33 @@
   }
 
   html {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans", system-ui, sans-serif;
     color: var(--text-primary);
     background-color: var(--bg-primary);
     color-scheme: light;
     transition: background-color 0.3s ease, color 0.3s ease;
     scroll-behavior: smooth;
+  }
+
+  html.theme-lavender {
+    color-scheme: light;
+    background-color: #DCEEFF;
+    color: #172B4D;
+  }
+
+  .theme-lavender body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Plus Jakarta Sans", system-ui, sans-serif;
+    background-color: #DCEEFF;
+    color: #172B4D;
+  }
+
+  .theme-lavender h1,
+  .theme-lavender h2,
+  .theme-lavender h3,
+  .theme-lavender h4,
+  .theme-lavender .font-display {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", system-ui, sans-serif;
+    letter-spacing: -0.025em;
   }
 
   .theme-neon body {
@@ -559,13 +609,14 @@ main {
     background: rgba(255, 255, 255, 0.92);
   }
 
-  #glass-navbar {
-    backdrop-filter: blur(8px) !important;
-    -webkit-backdrop-filter: blur(8px) !important;
-    background-color: rgba(11, 16, 32, 0.94) !important;
+  .theme-lavender #glass-navbar {
+    backdrop-filter: blur(12px) saturate(175%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(175%) !important;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(234, 245, 255, 0.78)) !important;
   }
 
-  .light #glass-navbar {
+  .theme-neon #glass-navbar,
+  .light:not(.theme-lavender) #glass-navbar {
     background-color: rgba(255, 255, 255, 0.95) !important;
   }
 }
@@ -598,13 +649,14 @@ html.low-power-mode .glass-panel-light {
   -webkit-backdrop-filter: none !important;
 }
 
-html.low-power-mode #glass-navbar {
+html.low-power-mode.theme-lavender #glass-navbar {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  background-color: #0B1020 !important;
+  background: #F4F9FF !important;
 }
 
-html.low-power-mode.light #glass-navbar {
+html.low-power-mode.theme-neon #glass-navbar,
+html.low-power-mode.light:not(.theme-lavender) #glass-navbar {
   background-color: #FFFFFF !important;
 }
 
@@ -648,13 +700,14 @@ html.low-power-mode .backdrop-blur {
     -webkit-backdrop-filter: none !important;
   }
 
-  #glass-navbar {
+  .theme-lavender #glass-navbar {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    background-color: #0B1020 !important;
+    background: #F4F9FF !important;
   }
 
-  .light #glass-navbar {
+  .theme-neon #glass-navbar,
+  .light:not(.theme-lavender) #glass-navbar {
     background-color: #FFFFFF !important;
   }
 
@@ -692,11 +745,12 @@ html.low-power-mode .backdrop-blur {
     background: rgba(255, 255, 255, 0.96) !important;
   }
 
-  #glass-navbar {
-    background-color: rgba(11, 16, 32, 0.97) !important;
+  .theme-lavender #glass-navbar {
+    background: rgba(244, 249, 255, 0.95) !important;
   }
 
-  .light #glass-navbar {
+  .theme-neon #glass-navbar,
+  .light:not(.theme-lavender) #glass-navbar {
     background-color: rgba(255, 255, 255, 0.98) !important;
   }
 }
@@ -771,8 +825,6 @@ html.low-power-mode .backdrop-blur {
   }
 }
 
-
-
 /* S7 interaction polish: hover effects stay on hover-capable pointers; touch gets a pressed state. */
 .portfolio-interactive {
   -webkit-tap-highlight-color: transparent;
@@ -800,3 +852,506 @@ html.low-power-mode .backdrop-blur {
     filter: none !important;
   }
 }
+
+/* =========================================================================
+   APPLE iOS LIQUID GLASS MATERIAL SYSTEM — SKY BLUE + WHITE + PURPLE
+   45% Light Blue Tones · 30% Frosted White · 25% Purple / Lavender
+   Scoped strictly to Main Theme (.theme-lavender / !isNeon)
+   ========================================================================= */
+
+/* Frosted White & Sky-Blue Navigation Bar */
+.theme-lavender .apple-glass-nav {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(234, 245, 255, 0.64) 55%,
+    rgba(240, 236, 255, 0.58) 100%
+  );
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  border-color: rgba(255, 255, 255, 0.80) !important;
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 0 rgba(130, 185, 255, 0.30),
+    0 16px 38px -12px rgba(23, 43, 77, 0.14),
+    0 4px 12px -4px rgba(105, 175, 255, 0.14);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* Tier 1 — Frosted White Liquid Glass (30% Visual Weight) */
+.theme-lavender .apple-glass-white,
+.theme-lavender .apple-glass-primary {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.76) 0%,
+    rgba(255, 255, 255, 0.58) 54%,
+    rgba(234, 245, 255, 0.54) 100%
+  );
+  backdrop-filter: blur(24px) saturate(185%);
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
+  border-color: rgba(255, 255, 255, 0.82) !important;
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 0 rgba(130, 185, 255, 0.25),
+    inset 0 0 28px rgba(255, 255, 255, 0.42),
+    0 20px 44px -14px rgba(23, 43, 77, 0.12),
+    0 4px 14px -4px rgba(101, 123, 152, 0.10);
+  color: #172B4D;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.theme-lavender .apple-glass-white:hover,
+.theme-lavender .apple-glass-primary:hover {
+  border-color: rgba(255, 255, 255, 0.96) !important;
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 0 rgba(105, 175, 255, 0.36),
+    inset 0 0 32px rgba(255, 255, 255, 0.52),
+    0 24px 50px -12px rgba(23, 43, 77, 0.16),
+    0 0 24px -6px rgba(105, 175, 255, 0.28);
+}
+
+/* Tier 2 — Translucent Light Blue Liquid Glass (45% Visual Weight) */
+.theme-lavender .apple-glass-blue,
+.theme-lavender .apple-glass-secondary {
+  background: linear-gradient(
+    145deg,
+    rgba(234, 245, 255, 0.72) 0%,
+    rgba(166, 212, 255, 0.34) 52%,
+    rgba(105, 175, 255, 0.24) 100%
+  );
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border-color: rgba(255, 255, 255, 0.75) !important;
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 0 rgba(130, 185, 255, 0.38),
+    inset 0 0 24px rgba(255, 255, 255, 0.28),
+    0 20px 44px -14px rgba(23, 43, 77, 0.12),
+    0 0 0 1px rgba(130, 185, 255, 0.24);
+  color: #172B4D;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.theme-lavender .apple-glass-blue:hover {
+  border-color: rgba(255, 255, 255, 0.92) !important;
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 0 rgba(105, 175, 255, 0.48),
+    inset 0 0 28px rgba(255, 255, 255, 0.36),
+    0 24px 50px -12px rgba(37, 99, 235, 0.18),
+    0 0 0 1px rgba(130, 185, 255, 0.42);
+}
+
+/* Tier 3 — Translucent Lavender-Purple Liquid Glass (25% Visual Weight) */
+.theme-lavender .apple-glass-lavender,
+.theme-lavender .apple-glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(246, 243, 255, 0.72) 0%,
+    rgba(205, 190, 255, 0.32) 55%,
+    rgba(155, 125, 255, 0.22) 100%
+  );
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border-color: rgba(255, 255, 255, 0.75) !important;
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 0 rgba(180, 155, 255, 0.35),
+    inset 0 0 24px rgba(255, 255, 255, 0.26),
+    0 20px 44px -14px rgba(73, 58, 112, 0.13),
+    0 0 0 1px rgba(180, 155, 255, 0.24);
+  color: #493A70;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.theme-lavender .apple-glass-lavender:hover,
+.theme-lavender .apple-glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.92) !important;
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 0 rgba(155, 125, 255, 0.44),
+    inset 0 0 28px rgba(255, 255, 255, 0.36),
+    0 24px 50px -12px rgba(73, 58, 112, 0.18),
+    0 0 0 1px rgba(180, 155, 255, 0.40);
+}
+
+/* Luminous Sky-Blue + White + Lavender Liquid Glass CTA Banner */
+.theme-lavender .apple-glass-cta-banner {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.74) 0%,
+    rgba(168, 214, 255, 0.36) 50%,
+    rgba(205, 190, 255, 0.36) 100%
+  );
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  border-color: rgba(255, 255, 255, 0.82) !important;
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 0 rgba(130, 185, 255, 0.35),
+    inset 0 0 36px rgba(255, 255, 255, 0.38),
+    0 24px 54px -16px rgba(23, 43, 77, 0.14);
+  color: #172B4D;
+}
+
+/* Subtle Nested Glass Chips (Used inside White/Blue/Lavender cards) */
+.theme-lavender .apple-glass-subtle {
+  background: rgba(255, 255, 255, 0.62);
+  border-color: rgba(255, 255, 255, 0.78) !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.90),
+    0 2px 8px -4px rgba(23, 43, 77, 0.10);
+  color: #172B4D;
+}
+
+.theme-lavender .apple-glass-subtle-blue {
+  background: linear-gradient(135deg, rgba(234, 245, 255, 0.76), rgba(105, 175, 255, 0.22));
+  border-color: rgba(130, 185, 255, 0.42) !important;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.86);
+  color: #172B4D;
+}
+
+.theme-lavender .apple-glass-subtle-lavender {
+  background: linear-gradient(135deg, rgba(246, 243, 255, 0.78), rgba(205, 190, 255, 0.28));
+  border-color: rgba(180, 155, 255, 0.42) !important;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.86);
+  color: #493A70;
+}
+
+/* Glass Pills (Active Nav Pill, Card Category Pill) */
+.theme-lavender .apple-glass-pill {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(220, 238, 255, 0.76) 55%,
+    rgba(240, 236, 255, 0.74) 100%
+  );
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  border-color: rgba(255, 255, 255, 0.85) !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.96),
+    0 4px 12px -4px rgba(23, 43, 77, 0.12);
+  color: #172B4D;
+}
+
+/* Light Sky-Blue Canvas Header Badges (Blue & Lavender Glass Pills) */
+.theme-lavender .apple-glass-pill-blue {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(105, 175, 255, 0.24) 100%
+  );
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  border-color: rgba(130, 185, 255, 0.48) !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.90),
+    0 6px 16px -6px rgba(23, 43, 77, 0.10);
+  color: #172B4D;
+}
+
+.theme-lavender .apple-glass-pill-lavender {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(205, 190, 255, 0.34) 100%
+  );
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  border-color: rgba(180, 155, 255, 0.48) !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.90),
+    0 6px 16px -6px rgba(73, 58, 112, 0.12);
+  color: #493A70;
+}
+
+/* Primary Accent Button — Luminous Royal Blue to Purple Liquid Glass */
+.theme-lavender .apple-glass-btn-primary {
+  background: linear-gradient(
+    135deg,
+    rgba(59, 130, 246, 0.92) 0%,
+    rgba(99, 102, 241, 0.90) 52%,
+    rgba(139, 92, 246, 0.92) 100%
+  );
+  backdrop-filter: blur(16px) saturate(185%);
+  -webkit-backdrop-filter: blur(16px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.58),
+    inset 0 -1px 0 0 rgba(23, 43, 77, 0.18),
+    0 12px 26px -8px rgba(59, 130, 246, 0.38);
+  color: #FFFFFF;
+}
+
+.theme-lavender .apple-glass-btn-primary:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(37, 99, 235, 0.96) 0%,
+    rgba(79, 70, 229, 0.95) 52%,
+    rgba(124, 58, 237, 0.96) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.65),
+    0 16px 32px -8px rgba(79, 70, 229, 0.45);
+}
+
+/* Secondary Button — Frosted White Liquid Glass */
+.theme-lavender .apple-glass-btn-secondary,
+.theme-lavender .apple-glass-btn-white {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(234, 245, 255, 0.68) 100%
+  );
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.96),
+    0 8px 20px -8px rgba(23, 43, 77, 0.14);
+  color: #172B4D;
+}
+
+.theme-lavender .apple-glass-btn-secondary:hover,
+.theme-lavender .apple-glass-btn-white:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(220, 238, 255, 0.86) 100%
+  );
+  border-color: rgba(130, 185, 255, 0.65);
+}
+
+/* Blue Glass Button */
+.theme-lavender .apple-glass-btn-blue {
+  background: linear-gradient(
+    135deg,
+    rgba(234, 245, 255, 0.84) 0%,
+    rgba(105, 175, 255, 0.28) 100%
+  );
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  border: 1px solid rgba(130, 185, 255, 0.55);
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.90),
+    0 6px 16px -6px rgba(37, 99, 235, 0.16);
+  color: #172B4D;
+}
+
+.theme-lavender .apple-glass-btn-blue:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(220, 238, 255, 0.94) 0%,
+    rgba(105, 175, 255, 0.38) 100%
+  );
+  border-color: rgba(105, 175, 255, 0.78);
+}
+
+/* Purple-Lavender Glass Button (Used for Footer Social / Purple Accent Controls) */
+.theme-lavender .apple-glass-btn-dark-translucent,
+.theme-lavender .apple-glass-btn-purple {
+  background: linear-gradient(
+    135deg,
+    rgba(246, 243, 255, 0.80) 0%,
+    rgba(205, 190, 255, 0.34) 100%
+  );
+  backdrop-filter: blur(14px) saturate(175%);
+  -webkit-backdrop-filter: blur(14px) saturate(175%);
+  border: 1px solid rgba(180, 155, 255, 0.45);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.88),
+    0 6px 16px -6px rgba(73, 58, 112, 0.14);
+  color: #493A70;
+}
+
+.theme-lavender .apple-glass-btn-dark-translucent:hover,
+.theme-lavender .apple-glass-btn-purple:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(205, 190, 255, 0.48) 100%
+  );
+  border-color: rgba(155, 125, 255, 0.65);
+}
+
+/* Frosted White-Ice Input Field */
+.theme-lavender .apple-glass-input {
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(14px) saturate(170%);
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  border-color: rgba(130, 185, 255, 0.42) !important;
+  box-shadow:
+    inset 0 1px 2px rgba(23, 43, 77, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 4px 12px -6px rgba(23, 43, 77, 0.10);
+  color: #172B4D;
+}
+
+.theme-lavender .apple-glass-input::placeholder {
+  color: #657B98;
+}
+
+.theme-lavender .apple-glass-input:focus {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(105, 175, 255, 0.85) !important;
+  box-shadow:
+    0 0 0 3px rgba(105, 175, 255, 0.25),
+    inset 0 1px 2px rgba(23, 43, 77, 0.04);
+}
+
+/* Frosted White-Ice Liquid Glass Modal */
+.theme-lavender .apple-glass-modal {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(234, 245, 255, 0.82) 55%,
+    rgba(240, 236, 255, 0.82) 100%
+  );
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border-color: rgba(255, 255, 255, 0.88) !important;
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.98),
+    0 28px 64px -14px rgba(23, 43, 77, 0.22);
+  color: #172B4D;
+}
+
+/* Luminous Frosted Blue-White-Lavender Footer */
+.theme-lavender .apple-glass-footer {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.66) 0%,
+    rgba(220, 238, 255, 0.72) 60%,
+    rgba(240, 236, 255, 0.72) 100%
+  );
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-color: rgba(255, 255, 255, 0.78) !important;
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.92),
+    0 -12px 32px -12px rgba(23, 43, 77, 0.10);
+  color: #172B4D;
+}
+
+/* Mobile & Low-Power Reduced-Blur Fallbacks (Contrast-Paired per Surface) */
+@media (max-width: 768px), (pointer: coarse) {
+  .theme-lavender .apple-glass-nav,
+  .theme-lavender .apple-glass-cta-banner,
+  .theme-lavender .apple-glass-modal,
+  .theme-lavender .apple-glass-footer {
+    backdrop-filter: blur(10px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(160%) !important;
+  }
+
+  .theme-lavender .apple-glass-white,
+  .theme-lavender .apple-glass-primary {
+    backdrop-filter: blur(6px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(6px) saturate(150%) !important;
+    background: rgba(255, 255, 255, 0.84);
+  }
+
+  .theme-lavender .apple-glass-blue,
+  .theme-lavender .apple-glass-secondary {
+    backdrop-filter: blur(6px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(6px) saturate(150%) !important;
+    background: rgba(220, 238, 255, 0.86);
+  }
+
+  .theme-lavender .apple-glass-lavender,
+  .theme-lavender .apple-glass-card {
+    backdrop-filter: blur(6px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(6px) saturate(150%) !important;
+    background: rgba(236, 229, 255, 0.86);
+  }
+
+  .theme-lavender .apple-glass-input {
+    backdrop-filter: blur(6px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(6px) saturate(150%) !important;
+    background: rgba(255, 255, 255, 0.90);
+  }
+}
+
+html.low-power-mode.theme-lavender .apple-glass-nav,
+html.low-power-mode.theme-lavender .apple-glass-white,
+html.low-power-mode.theme-lavender .apple-glass-primary,
+html.low-power-mode.theme-lavender .apple-glass-modal,
+html.low-power-mode.theme-lavender .apple-glass-footer {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(248, 252, 255, 0.96) !important;
+}
+
+html.low-power-mode.theme-lavender .apple-glass-blue,
+html.low-power-mode.theme-lavender .apple-glass-secondary,
+html.low-power-mode.theme-lavender .apple-glass-cta-banner {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(226, 241, 255, 0.95) !important;
+}
+
+html.low-power-mode.theme-lavender .apple-glass-lavender,
+html.low-power-mode.theme-lavender .apple-glass-card {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(238, 232, 255, 0.95) !important;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .theme-lavender .apple-glass-nav,
+  .theme-lavender .apple-glass-white,
+  .theme-lavender .apple-glass-primary,
+  .theme-lavender .apple-glass-modal,
+  .theme-lavender .apple-glass-footer {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: #F8FCFF !important;
+  }
+
+  .theme-lavender .apple-glass-blue,
+  .theme-lavender .apple-glass-secondary,
+  .theme-lavender .apple-glass-cta-banner {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: #E4F2FF !important;
+  }
+
+  .theme-lavender .apple-glass-lavender,
+  .theme-lavender .apple-glass-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: #EFEAFF !important;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .theme-lavender .apple-glass-nav,
+  .theme-lavender .apple-glass-white,
+  .theme-lavender .apple-glass-primary,
+  .theme-lavender .apple-glass-modal,
+  .theme-lavender .apple-glass-footer {
+    background: rgba(248, 252, 255, 0.96) !important;
+  }
+
+  .theme-lavender .apple-glass-blue,
+  .theme-lavender .apple-glass-secondary,
+  .theme-lavender .apple-glass-cta-banner {
+    background: rgba(226, 241, 255, 0.95) !important;
+  }
+
+  .theme-lavender .apple-glass-lavender,
+  .theme-lavender .apple-glass-card {
+    background: rgba(238, 232, 255, 0.95) !important;
+  }
+}
+
