@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  Mail,
   Phone,
   MapPin,
   Send,
@@ -9,20 +8,35 @@ import {
   Check,
   AlertCircle,
 } from 'lucide-react';
+import { ChatCircleDots } from '@phosphor-icons/react';
 import { usePortfolioData } from '../context/DataContext';
 import { portfolioConfig } from '../config/portfolio';
 import { useToast } from '../context/ToastContext';
 import { messageService } from '../services/messageService';
+import { SocialIconLink } from '../components/common/SocialIcon';
 import { GlassCard, GlassPanel, GlassInput, GlassTextarea, GlassButton } from '../components/ui';
 
 export const ContactPage: React.FC = () => {
-  const { profile } = usePortfolioData();
+  const { profile, socials } = usePortfolioData();
   const { showToast } = useToast();
 
   const email = profile?.email || portfolioConfig.personal.email;
   const phone = profile?.phone || portfolioConfig.personal.phone;
   const location = profile?.location || portfolioConfig.personal.location;
   const availability = profile?.availability_status || portfolioConfig.personal.availabilityStatus;
+
+  const rawSocials = socials && socials.length > 0 ? socials : portfolioConfig.socials;
+  const socialItems = rawSocials.filter(
+    (s: any) => s.enabled !== false && s.is_active !== false && s.url
+  );
+  const hasEmail = socialItems.some((s: any) => {
+    const n = (s.name || s.platform || '').toLowerCase();
+    const u = (s.url || '').toLowerCase();
+    return n.includes('mail') || n.includes('gmail') || u.startsWith('mailto:');
+  });
+  const iconLinks = hasEmail
+    ? socialItems
+    : [...socialItems, { id: 'contact-email', name: 'Gmail', url: `mailto:${email}` }];
 
   const [formData, setFormData] = useState({
     name: '',
@@ -87,7 +101,12 @@ export const ContactPage: React.FC = () => {
   return (
     <div className="lg-container max-w-5xl py-10 sm:py-16 space-y-12">
       <div className="text-center max-w-2xl mx-auto space-y-3">
-        <p className="lg-eyebrow">Contact</p>
+        <div className="lg-section-pill mx-auto">
+          <span className="w-7 h-7 rounded-full bg-[var(--surface-primary)] text-[var(--accent-primary)] inline-flex items-center justify-center shadow-xs">
+            <ChatCircleDots weight="duotone" className="w-4 h-4" />
+          </span>
+          <span>Contact</span>
+        </div>
         <h1 className="lg-h1">Let&apos;s work together</h1>
         <p className="lg-body-lg">
           Have a project in mind, a role to discuss, or a technical question? Send a message directly.
@@ -95,83 +114,68 @@ export const ContactPage: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-        {/* Direct Info */}
+        {/* Direct Info — Icon-only social/contact platforms (no platform names shown) */}
         <div className="lg:col-span-5 space-y-4">
-          <GlassCard tier={2} className="space-y-5">
-            <h2 className="text-base font-bold text-[var(--text-primary)]">Direct Channels</h2>
-
-            <div className="flex items-center justify-between gap-3">
-              <a href={`mailto:${email}`} className="flex items-center gap-3 min-w-0 group">
-                <div className="w-10 h-10 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center shrink-0">
-                  <Mail className="w-4 h-4" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-[11px] font-medium text-[var(--text-muted)]">Email</div>
-                  <div className="text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] truncate transition-colors">
-                    {email}
+          <div
+            className="rounded-[1.75rem] p-6 text-white space-y-6 shadow-[var(--shadow-tier-1)]"
+            style={{ background: 'var(--navy-gradient)' }}
+          >
+            <div className="space-y-4">
+              <div className="flex items-center justify-between gap-3">
+                <a
+                  href={`tel:${phone.replace(/\s+/g, '')}`}
+                  className="flex items-center gap-3 min-w-0 group"
+                >
+                  <div className="w-10 h-10 rounded-full bg-white/12 text-white flex items-center justify-center shrink-0">
+                    <Phone className="w-4 h-4" />
                   </div>
-                </div>
-              </a>
-              <button
-                type="button"
-                onClick={() => handleCopy(email, 'email')}
-                aria-label="Copy email address"
-                className="p-2 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)] cursor-pointer shrink-0"
-              >
-                {copiedKey === 'email' ? (
-                  <Check className="w-4 h-4 text-[var(--status-success)]" />
-                ) : (
-                  <Copy className="w-4 h-4" />
-                )}
-              </button>
-            </div>
-
-            <div className="flex items-center justify-between gap-3">
-              <a
-                href={`tel:${phone.replace(/\s+/g, '')}`}
-                className="flex items-center gap-3 min-w-0 group"
-              >
-                <div className="w-10 h-10 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center shrink-0">
-                  <Phone className="w-4 h-4" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-[11px] font-medium text-[var(--text-muted)]">
-                    Phone / WhatsApp
-                  </div>
-                  <div className="text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] truncate transition-colors">
+                  <span className="text-sm font-semibold text-white group-hover:text-[#C7D4FF] truncate transition-colors">
                     {phone}
-                  </div>
+                  </span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => handleCopy(phone, 'phone')}
+                  aria-label="Copy phone number"
+                  title="Copy phone number"
+                  className="p-2 rounded-lg text-white/70 hover:text-white hover:bg-white/10 cursor-pointer shrink-0"
+                >
+                  {copiedKey === 'phone' ? (
+                    <Check className="w-4 h-4 text-emerald-300" />
+                  ) : (
+                    <Copy className="w-4 h-4" />
+                  )}
+                </button>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-white/12 text-white flex items-center justify-center shrink-0">
+                  <MapPin className="w-4 h-4" />
                 </div>
-              </a>
-              <button
-                type="button"
-                onClick={() => handleCopy(phone, 'phone')}
-                aria-label="Copy phone number"
-                className="p-2 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)] cursor-pointer shrink-0"
-              >
-                {copiedKey === 'phone' ? (
-                  <Check className="w-4 h-4 text-[var(--status-success)]" />
-                ) : (
-                  <Copy className="w-4 h-4" />
-                )}
-              </button>
+                <span className="text-sm font-semibold text-white">{location}</span>
+              </div>
             </div>
 
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center shrink-0">
-                <MapPin className="w-4 h-4" />
-              </div>
-              <div>
-                <div className="text-[11px] font-medium text-[var(--text-muted)]">Location</div>
-                <div className="text-sm font-semibold text-[var(--text-primary)]">{location}</div>
+            {/* Social & Email Brand Icons ONLY — zero visible platform text labels */}
+            <div className="pt-5 border-t border-white/15">
+              <div className="flex flex-wrap items-center gap-2.5">
+                {iconLinks.map((social: any, idx: number) => (
+                  <SocialIconLink
+                    key={social.id || idx}
+                    name={social.name || social.platform || 'Link'}
+                    url={social.url}
+                    size="md"
+                    variant="navy"
+                  />
+                ))}
               </div>
             </div>
-          </GlassCard>
+          </div>
 
           <GlassCard tier={2} className="space-y-2">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[var(--status-success)]" aria-hidden="true" />
-              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--navy-deep)]">
                 Availability
               </span>
             </div>
@@ -187,7 +191,7 @@ export const ContactPage: React.FC = () => {
                 <div className="w-14 h-14 rounded-full bg-[var(--status-success-bg)] text-[var(--status-success)] flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-7 h-7" />
                 </div>
-                <h2 className="text-2xl font-bold text-[var(--text-primary)]">Message received</h2>
+                <h2 className="text-2xl font-bold text-[var(--navy-deep)]">Message received</h2>
                 <p className="text-sm text-[var(--text-secondary)] max-w-sm mx-auto">
                   Thank you for reaching out. Your inquiry has been saved and I will respond shortly.
                 </p>

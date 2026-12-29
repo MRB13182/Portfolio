@@ -1,18 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { PremiumResumeA4, ResumeCustomizationOptions } from '../components/resume/PremiumResumeA4';
-import { exportResumeToPdf, exportResumeToPng, printResumeDocument } from '../utils/resumeExport';
-import { useTheme } from '../context/ThemeContext';
+import { exportResumeToPdf, exportResumeToPng } from '../utils/resumeExport';
 import { GlassPanel, GlassBadge, GlassButton } from '../components/ui';
 import {
   Download,
-  Printer,
   Image as ImageIcon,
   Sliders,
   ZoomIn,
   ZoomOut,
   Maximize2,
-  Sun,
-  Moon,
   FileText,
   Check,
   ExternalLink,
@@ -20,8 +16,6 @@ import {
 } from 'lucide-react';
 
 export const ResumePage: React.FC = () => {
-  const { isDark } = useTheme();
-  const [resumeTheme, setResumeTheme] = useState<'light' | 'dark'>(isDark ? 'dark' : 'light');
   const [zoomLevel, setZoomLevel] = useState(0.82);
   const [isExporting, setIsExporting] = useState(false);
   const [exportStage, setExportStage] = useState('');
@@ -37,7 +31,7 @@ export const ResumePage: React.FC = () => {
     showPortfolioMockup: true,
     showQrCode: true,
     selectedProjectsCount: 2,
-    selectedCertsCount: 2,
+    selectedCertsCount: 0,
   });
 
   const handleResetZoom = () => {
@@ -56,7 +50,7 @@ export const ResumePage: React.FC = () => {
       setExportStage('Preparing A4 PDF...');
       await exportResumeToPdf(
         'resume-a4-canvas',
-        `MD_Moshiur_Rahman_Resume_${resumeTheme === 'light' ? 'Light' : 'Dark'}.pdf`,
+        'MD_Moshiur_Rahman_Resume.pdf',
         (stage) => setExportStage(stage)
       );
     } catch (err) {
@@ -73,7 +67,7 @@ export const ResumePage: React.FC = () => {
       setExportStage('Rendering PNG...');
       await exportResumeToPng(
         'resume-a4-canvas',
-        `MD_Moshiur_Rahman_Resume_${resumeTheme === 'light' ? 'Light' : 'Dark'}.png`,
+        'MD_Moshiur_Rahman_Resume.png',
         (stage) => setExportStage(stage)
       );
     } catch (err) {
@@ -98,11 +92,11 @@ export const ResumePage: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-2">
           <GlassBadge tone="accent">
-            <FileText className="w-3.5 h-3.5" /> Interactive A4 CV Builder
+            <FileText className="w-3.5 h-3.5" /> Resume Builder
           </GlassBadge>
-          <h1 className="lg-h1">Curriculum Vitae</h1>
+          <h1 className="lg-h1">Resume</h1>
           <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl">
-            Customize visible sections, switch between Light Paper and Dark editions, and export as A4 PDF, PNG, or print directly.
+            Customize visible sections and export your A4 resume directly as a high-resolution PDF or PNG.
           </p>
         </div>
 
@@ -126,42 +120,17 @@ export const ResumePage: React.FC = () => {
         </div>
       </div>
 
-      {/* Toolbar */}
+      {/* Toolbar — Zoom + PDF & PNG Export ONLY (no Dark theme, no Print) */}
       <GlassPanel tier={1} padding="sm">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          {/* Paper Theme */}
-          <div className="flex items-center gap-1 p-1 rounded-full bg-[var(--surface-subtle)] border border-[var(--border-subtle)]">
-            <button
-              type="button"
-              onClick={() => setResumeTheme('light')}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-colors ${
-                resumeTheme === 'light'
-                  ? 'bg-[var(--accent-primary)] text-[var(--text-inverse)]'
-                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-              }`}
-            >
-              <Sun className="w-3.5 h-3.5" /> Light Paper
-            </button>
-            <button
-              type="button"
-              onClick={() => setResumeTheme('dark')}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-colors ${
-                resumeTheme === 'dark'
-                  ? 'bg-[var(--accent-primary)] text-[var(--text-inverse)]'
-                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-              }`}
-            >
-              <Moon className="w-3.5 h-3.5" /> Dark Edition
-            </button>
-          </div>
-
           {/* Zoom */}
           <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={() => setZoomLevel((z) => Math.max(0.4, Number((z - 0.1).toFixed(2))))}
-              className="w-8 h-8 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-subtle)] text-[var(--text-primary)] flex items-center justify-center cursor-pointer"
+              className="w-8 h-8 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-subtle)] text-[var(--text-primary)] flex items-center justify-center cursor-pointer hover:border-[var(--accent-border)] transition-colors"
               aria-label="Zoom out"
+              title="Zoom out"
             >
               <ZoomOut className="w-3.5 h-3.5" />
             </button>
@@ -171,22 +140,23 @@ export const ResumePage: React.FC = () => {
             <button
               type="button"
               onClick={() => setZoomLevel((z) => Math.min(1.25, Number((z + 0.1).toFixed(2))))}
-              className="w-8 h-8 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-subtle)] text-[var(--text-primary)] flex items-center justify-center cursor-pointer"
+              className="w-8 h-8 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-subtle)] text-[var(--text-primary)] flex items-center justify-center cursor-pointer hover:border-[var(--accent-border)] transition-colors"
               aria-label="Zoom in"
+              title="Zoom in"
             >
               <ZoomIn className="w-3.5 h-3.5" />
             </button>
             <button
               type="button"
               onClick={handleResetZoom}
-              className="px-2.5 h-8 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-subtle)] text-[var(--text-primary)] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+              className="px-2.5 h-8 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-subtle)] text-[var(--text-primary)] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer hover:border-[var(--accent-border)] transition-colors"
             >
               <Maximize2 className="w-3 h-3" /> Fit
             </button>
           </div>
 
-          {/* Export */}
-          <div className="flex items-center gap-2 flex-wrap">
+          {/* Export — ONLY PDF and PNG */}
+          <div className="flex items-center gap-2">
             <GlassButton
               size="sm"
               loading={isExporting}
@@ -204,14 +174,6 @@ export const ResumePage: React.FC = () => {
             >
               PNG
             </GlassButton>
-            <GlassButton
-              variant="secondary"
-              size="sm"
-              onClick={() => printResumeDocument('resume-a4-canvas')}
-              leftIcon={<Printer className="w-3.5 h-3.5" />}
-            >
-              Print
-            </GlassButton>
           </div>
         </div>
 
@@ -226,10 +188,10 @@ export const ResumePage: React.FC = () => {
       {/* Customization Drawer */}
       {showDrawer && (
         <GlassPanel tier={2} padding="md">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
             {[
-              { key: 'showSkills', label: 'Skills Matrix' },
-              { key: 'showProjects', label: 'Featured Projects' },
+              { key: 'showSkills', label: 'Skills' },
+              { key: 'showProjects', label: 'Projects' },
               { key: 'showEducation', label: 'Education' },
               { key: 'showExperience', label: 'Experience' },
               { key: 'showPortfolioMockup', label: 'Portfolio Preview' },
@@ -261,7 +223,7 @@ export const ResumePage: React.FC = () => {
                     selectedProjectsCount: Number(e.target.value),
                   })
                 }
-                className="bg-[var(--surface-elevated)] border border-[var(--border-subtle)] rounded-md px-1.5 py-0.5 text-xs text-[var(--text-primary)]"
+                className="bg-[var(--surface-primary)] border border-[var(--border-subtle)] rounded-md px-1.5 py-0.5 text-xs text-[var(--text-primary)]"
               >
                 <option value={1}>1</option>
                 <option value={2}>2</option>
@@ -288,7 +250,7 @@ export const ResumePage: React.FC = () => {
             height: `${1123 * zoomLevel}px`,
             transition: 'width 0.2s ease-out, height 0.2s ease-out',
           }}
-          className="relative shrink-0 shadow-2xl"
+          className="relative shrink-0 shadow-2xl rounded-sm overflow-hidden"
         >
           <div
             style={{
@@ -300,7 +262,7 @@ export const ResumePage: React.FC = () => {
             className="absolute top-0 left-0"
           >
             <PremiumResumeA4
-              theme={resumeTheme}
+              theme="light"
               containerId="resume-a4-canvas"
               customOptions={customOptions}
             />

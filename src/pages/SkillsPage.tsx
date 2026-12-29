@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Search, Cpu, X } from 'lucide-react';
+import { Stack } from '@phosphor-icons/react';
 import { usePortfolioData } from '../context/DataContext';
 import { Skill } from '../types';
 import { SkillModal } from '../components/modals/SkillModal';
@@ -96,7 +97,12 @@ export const SkillsPage: React.FC = () => {
     <div className="lg-container py-10 sm:py-16 space-y-10">
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto space-y-3">
-        <p className="lg-eyebrow">Technical Stack</p>
+        <div className="lg-section-pill mx-auto">
+          <span className="w-7 h-7 rounded-full bg-[var(--surface-primary)] text-[var(--accent-primary)] inline-flex items-center justify-center shadow-xs">
+            <Stack weight="duotone" className="w-4 h-4" />
+          </span>
+          <span>Technical Stack</span>
+        </div>
         <h1 className="lg-h1">Skills &amp; Technologies</h1>
         <p className="lg-body-lg">
           Production-tested languages, frameworks, databases, infrastructure, and design tools.

@@ -17,29 +17,6 @@ const THEME_STORAGE_KEY = 'app_portfolio_theme';
 const LEGACY_THEME_KEY = 'app_portfolio_visual_theme';
 const LOW_POWER_KEY = 'app_portfolio_low_power';
 
-function readInitialTheme(): ThemeMode {
-  if (typeof window === 'undefined') return 'light';
-  try {
-    const saved = localStorage.getItem(THEME_STORAGE_KEY);
-    if (saved === 'light' || saved === 'dark') {
-      return saved;
-    }
-    const legacy = localStorage.getItem(LEGACY_THEME_KEY);
-    if (legacy === 'dark' || legacy === 'neon') {
-      return 'dark';
-    }
-    if (legacy === 'light' || legacy === 'lavender') {
-      return 'light';
-    }
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
-    }
-  } catch {
-    // Fallback cleanly if storage is unavailable
-  }
-  return 'light';
-}
-
 function readInitialLowPower(): boolean {
   if (typeof window === 'undefined') return false;
   try {
@@ -58,11 +35,23 @@ function readInitialLowPower(): boolean {
   }
 }
 
+function readInitialTheme(): ThemeMode {
+  if (typeof window === 'undefined') return 'light';
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === 'dark' || saved === 'light') {
+      return saved;
+    }
+  } catch {
+    // Safe fallback
+  }
+  return 'light';
+}
+
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setThemeState] = useState<ThemeMode>(readInitialTheme);
-  const [isLowPowerMode, setIsLowPowerModeState] = useState<boolean>(readInitialLowPower);
-
   const isDark = theme === 'dark';
+  const [isLowPowerMode, setIsLowPowerModeState] = useState<boolean>(readInitialLowPower);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -76,7 +65,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       localStorage.setItem(THEME_STORAGE_KEY, theme);
       localStorage.removeItem(LEGACY_THEME_KEY);
     } catch {
-      // Theme still applies for this session when storage is unavailable
+      // Safe fallback
     }
   }, [theme]);
 
@@ -92,7 +81,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     try {
       localStorage.setItem(LOW_POWER_KEY, String(isLowPowerMode));
     } catch {
-      // Low-power preference still applies for this session
+      // Safe fallback
     }
   }, [isLowPowerMode]);
 

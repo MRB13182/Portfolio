@@ -1,8 +1,10 @@
 import React, { useState, useMemo } from 'react';
-import { Search, X, FolderGit2, ArrowUpRight, ExternalLink, Github } from 'lucide-react';
+import { Search, X, FolderGit2, ArrowUpRight, ExternalLink } from 'lucide-react';
+import { Code as PhosphorCode } from '@phosphor-icons/react';
 import { usePortfolioData } from '../context/DataContext';
 import { Project, ProjectCategory } from '../types';
 import { SafeImage } from '../components/common/SafeImage';
+import { SocialIcon } from '../components/common/SocialIcon';
 import { ProjectModal } from '../components/modals/ProjectModal';
 import { GlassCard, GlassBadge, GlassTabs, EmptyState } from '../components/ui';
 
@@ -38,7 +40,12 @@ export const ProjectsPage: React.FC = () => {
   return (
     <div className="lg-container py-10 sm:py-16 space-y-10">
       <div className="text-center max-w-2xl mx-auto space-y-3">
-        <p className="lg-eyebrow">Portfolio</p>
+        <div className="lg-section-pill mx-auto">
+          <span className="w-7 h-7 rounded-full bg-[var(--surface-primary)] text-[var(--accent-primary)] inline-flex items-center justify-center shadow-xs">
+            <PhosphorCode weight="bold" className="w-4 h-4" />
+          </span>
+          <span>Portfolio</span>
+        </div>
         <h1 className="lg-h1">Projects &amp; Case Studies</h1>
         <p className="lg-body-lg">
           Full-stack web applications, AI-powered SaaS products, and modern interface systems.
@@ -126,7 +133,7 @@ export const ProjectsPage: React.FC = () => {
                   onClick={() => setActiveProject(project)}
                   className="flex items-start justify-between gap-2 text-left cursor-pointer"
                 >
-                  <h2 className="text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
+                  <h2 className="text-base font-bold text-[var(--navy-deep)] group-hover:text-[var(--accent-primary)] transition-colors">
                     {project.title}
                   </h2>
                   <ArrowUpRight className="w-4 h-4 shrink-0 text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] mt-0.5" />
@@ -140,7 +147,7 @@ export const ProjectsPage: React.FC = () => {
                   {project.techStack.slice(0, 3).map((tech) => (
                     <span
                       key={tech}
-                      className="px-2 py-0.5 rounded-full text-[11px] font-mono bg-[var(--surface-subtle)] text-[var(--text-secondary)] border border-[var(--border-subtle)]"
+                      className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[var(--accent-soft)] text-[var(--accent-primary)]"
                     >
                       {tech}
                     </span>
@@ -151,20 +158,24 @@ export const ProjectsPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setActiveProject(project)}
-                    className="text-xs font-semibold text-[var(--accent-primary)] hover:underline cursor-pointer"
+                    aria-label={`View ${project.title} details`}
+                    title="View details"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-primary)] hover:underline cursor-pointer"
                   >
-                    Case Study
+                    <span>Details</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
                   </button>
-                  <div className="ml-auto flex items-center gap-2">
+                  <div className="ml-auto flex items-center gap-1.5">
                     {project.githubUrl && (
                       <a
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`${project.title} GitHub`}
-                        className="p-1.5 rounded-full text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)] transition-colors"
+                        aria-label={`${project.title} repository`}
+                        title="Repository"
+                        className="w-8 h-8 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-primary)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-border)] inline-flex items-center justify-center transition-colors"
                       >
-                        <Github className="w-4 h-4" />
+                        <SocialIcon platform="github" size={14} />
                       </a>
                     )}
                     {project.liveUrl && (
@@ -173,9 +184,10 @@ export const ProjectsPage: React.FC = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${project.title} live site`}
-                        className="p-1.5 rounded-full text-[var(--text-muted)] hover:text-[var(--accent-primary)] hover:bg-[var(--surface-hover)] transition-colors"
+                        title="Live site"
+                        className="w-8 h-8 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-primary)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-border)] inline-flex items-center justify-center transition-colors"
                       >
-                        <ExternalLink className="w-4 h-4" />
+                        <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     )}
                   </div>

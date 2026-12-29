@@ -108,15 +108,3 @@ export async function exportResumeToPng(
   document.body.removeChild(link);
 }
 
-/**
- * Triggers clean native browser printing for A4
- */
-export function printResumeDocument(elementId: string): void {
-  const element = document.getElementById(elementId);
-  if (!element) {
-    window.print();
-    return;
-  }
-
-  window.print();
-}

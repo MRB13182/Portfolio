@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Calendar, MapPin, ArrowUpRight, CheckCircle2, Briefcase } from 'lucide-react';
+import { Briefcase as PhosphorBriefcase } from '@phosphor-icons/react';
 import { usePortfolioData } from '../context/DataContext';
 import { GlassCard, GlassBadge, EmptyState } from '../components/ui';
 
@@ -10,7 +11,12 @@ export const ExperiencePage: React.FC = () => {
   return (
     <div className="lg-container max-w-4xl py-10 sm:py-16 space-y-12">
       <div className="text-center max-w-2xl mx-auto space-y-3">
-        <p className="lg-eyebrow">Career</p>
+        <div className="lg-section-pill mx-auto">
+          <span className="w-7 h-7 rounded-full bg-[var(--surface-primary)] text-[var(--accent-primary)] inline-flex items-center justify-center shadow-xs">
+            <PhosphorBriefcase weight="duotone" className="w-4 h-4" />
+          </span>
+          <span>Career</span>
+        </div>
         <h1 className="lg-h1">Professional Experience</h1>
         <p className="lg-body-lg">
           Engineering roles, product deliveries, and technical leadership across web platforms.

@@ -316,8 +316,8 @@ export const TechLogo: React.FC<TechLogoProps> = ({
     case 'dbdesign':
     case 'databasedesign':
       return (
-        <svg viewBox="0 0 24 24" width={size} height={size} className={className} fill="none" stroke="#8B5CF6" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <ellipse cx="12" cy="5" rx="8" ry="3" fill="#8B5CF6" fillOpacity="0.2" />
+        <svg viewBox="0 0 24 24" width={size} height={size} className={className} fill="none" stroke="#5865D8" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <ellipse cx="12" cy="5" rx="8" ry="3" fill="#5865D8" fillOpacity="0.2" />
           <path d="M4 5V12C4 13.66 7.58 15 12 15C16.42 15 20 13.66 20 12V5" />
           <path d="M4 12V19C4 20.66 7.58 22 12 22C16.42 22 20 20.66 20 19V12" />
         </svg>
@@ -432,10 +432,10 @@ export const TechLogo: React.FC<TechLogoProps> = ({
     case 'uxresearch':
     case 'ux':
       return (
-        <svg viewBox="0 0 24 24" width={size} height={size} className={className} fill="none" stroke="#8B5CF6" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="12" cy="12" r="9" fill="#8B5CF6" fillOpacity="0.15" />
+        <svg viewBox="0 0 24 24" width={size} height={size} className={className} fill="none" stroke="#5865D8" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="9" fill="#5865D8" fillOpacity="0.15" />
           <circle cx="12" cy="12" r="5" />
-          <circle cx="12" cy="12" r="1.5" fill="#8B5CF6" />
+          <circle cx="12" cy="12" r="1.5" fill="#5865D8" />
         </svg>
       );
 

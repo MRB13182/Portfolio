@@ -1,8 +1,10 @@
 import React from 'react';
 import { Project } from '../../types';
 import { SafeImage } from '../common/SafeImage';
+import { SocialIcon } from '../common/SocialIcon';
 import { GlassModal, GlassBadge } from '../ui';
-import { ExternalLink, Github, CheckCircle2, Workflow, Sparkles } from 'lucide-react';
+import { ExternalLink, CheckCircle2, Workflow } from 'lucide-react';
+import { Sparkle } from '@phosphor-icons/react';
 
 interface ProjectModalProps {
   project: Project | null;
@@ -53,10 +55,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen = tr
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="lg-btn-secondary"
+              aria-label={`${project.title} repository`}
+              title="Source repository"
+              className="w-11 h-11 rounded-full border border-[var(--border-strong)] bg-[var(--surface-primary)] text-[var(--text-primary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-border)] inline-flex items-center justify-center transition-colors shadow-[var(--shadow-tier-3)]"
             >
-              <Github className="w-4 h-4" />
-              <span>Source Code</span>
+              <SocialIcon platform="github" size={18} />
             </a>
           )}
         </div>
@@ -73,7 +76,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen = tr
         {project.features && project.features.length > 0 && (
           <div className="space-y-3">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
+              <Sparkle weight="fill" className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
               Key Features
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
@@ -117,7 +120,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen = tr
             {project.techStack.map((tech) => (
               <span
                 key={tech}
-                className="px-2.5 py-1 rounded-full text-xs font-mono bg-[var(--surface-subtle)] text-[var(--text-primary)] border border-[var(--border-subtle)]"
+                className="px-2.5 py-1 rounded-full text-xs font-medium bg-[var(--accent-soft)] text-[var(--accent-primary)]"
               >
                 {tech}
               </span>
