@@ -121,27 +121,27 @@ export const PremiumResumeA4: React.FC<PremiumResumeA4Props> = ({
       .catch((err) => console.error('QR code generation error:', err));
   }, [portfolioUrl, isDark]);
 
-  // Color Palette Tokens
+  // Unified Liquid Glass Palette Tokens
   const colors = {
-    canvasBg: isDark ? '#080B12' : '#FFFFFF',
-    canvasBgGrad: isDark 
-      ? 'linear-gradient(145deg, #080B12 0%, #0E1420 50%, #111722 100%)' 
-      : 'linear-gradient(145deg, #F8FAFC 0%, #FFFFFF 50%, #F1F5F9 100%)',
-    headerName: isDark ? '#FFFFFF' : '#0B1020',
-    headerTitle: isDark ? '#22D3EE' : '#5B35B5',
-    textMain: isDark ? '#F8FAFC' : '#0F172A',
-    textMuted: isDark ? '#94A3B8' : '#334155',
-    textSubtle: isDark ? '#64748B' : '#64748B',
-    capsuleBg: isDark ? '#1E293B' : '#1E1B4B',
+    canvasBg: isDark ? '#0B1020' : '#FFFFFF',
+    canvasBgGrad: isDark
+      ? 'linear-gradient(145deg, #0B1020 0%, #11182B 60%, #161F38 100%)'
+      : 'linear-gradient(145deg, #F5F7FC 0%, #FFFFFF 55%, #EEF1F8 100%)',
+    headerName: isDark ? '#F4F6FF' : '#19213A',
+    headerTitle: isDark ? '#A4B2FF' : '#5B6AD6',
+    textMain: isDark ? '#F4F6FF' : '#19213A',
+    textMuted: isDark ? '#C0CBE8' : '#4E5875',
+    textSubtle: isDark ? '#8B98BE' : '#6F7A97',
+    capsuleBg: isDark ? '#1A2440' : '#19213A',
     capsuleText: '#FFFFFF',
-    cardBg: isDark ? '#111722' : '#FFFFFF',
-    cardBorder: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(226, 232, 240, 0.9)',
-    cardShadow: isDark ? '0 4px 16px rgba(0, 0, 0, 0.5)' : '0 2px 10px rgba(0, 0, 0, 0.04)',
-    accentPrimary: isDark ? '#22D3EE' : '#5B35B5',
-    accentSecondary: isDark ? '#8B5CF6' : '#7C3AED',
-    tagBg: isDark ? 'rgba(34, 211, 238, 0.12)' : '#EDE9FE',
-    tagText: isDark ? '#22D3EE' : '#5B35B5',
-    leftColBg: isDark ? 'rgba(17, 23, 34, 0.55)' : 'rgba(248, 250, 252, 0.7)',
+    cardBg: isDark ? '#11182B' : '#FFFFFF',
+    cardBorder: isDark ? 'rgba(244, 246, 255, 0.1)' : 'rgba(25, 33, 58, 0.08)',
+    cardShadow: isDark ? '0 4px 16px rgba(0, 0, 0, 0.45)' : '0 2px 10px rgba(25, 33, 58, 0.04)',
+    accentPrimary: isDark ? '#A4B2FF' : '#5B6AD6',
+    accentSecondary: isDark ? '#8394ED' : '#8A98FA',
+    tagBg: isDark ? 'rgba(164, 178, 255, 0.12)' : 'rgba(91, 106, 214, 0.1)',
+    tagText: isDark ? '#A4B2FF' : '#5B6AD6',
+    leftColBg: isDark ? 'rgba(17, 24, 43, 0.55)' : 'rgba(245, 247, 252, 0.75)',
   };
 
   return (
@@ -153,7 +153,7 @@ export const PremiumResumeA4: React.FC<PremiumResumeA4Props> = ({
         height: '1123px',
         background: colors.canvasBgGrad,
         color: colors.textMain,
-        fontFamily: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
+        fontFamily: "'Manrope', system-ui, -apple-system, sans-serif",
       }}
       className="relative overflow-hidden box-border select-none flex flex-col justify-between"
     >
@@ -172,8 +172,8 @@ export const PremiumResumeA4: React.FC<PremiumResumeA4Props> = ({
           className="absolute -top-20 -right-20 w-[320px] h-[320px] rounded-full opacity-35 blur-2xl"
           style={{
             background: isDark
-              ? 'radial-gradient(circle, #8B5CF6 0%, #22D3EE 60%, transparent 80%)'
-              : 'radial-gradient(circle, #C4B5FD 0%, #BAE6FD 60%, transparent 80%)'
+              ? 'radial-gradient(circle, #8394ED 0%, #A4B2FF 60%, transparent 80%)'
+              : 'radial-gradient(circle, #8A98FA 0%, #C7D2FE 60%, transparent 80%)'
           }}
         />
 
@@ -244,7 +244,7 @@ export const PremiumResumeA4: React.FC<PremiumResumeA4Props> = ({
                     : '0 12px 32px -8px rgba(91, 53, 181, 0.22), 0 2px 8px rgba(0, 0, 0, 0.04)',
                   borderColor: isDark ? 'rgba(255, 255, 255, 0.15)' : '#FFFFFF',
                 }}
-                className="w-[200px] h-[225px] rounded-[30px] p-2 bg-white dark:bg-[#111722] border-[3px] overflow-hidden"
+                className="w-[200px] h-[225px] rounded-[30px] p-2 bg-white dark:bg-[#11182B] border-[3px] overflow-hidden"
               >
                 <div className="w-full h-full rounded-[24px] overflow-hidden bg-slate-900 relative">
                   <SafeImage

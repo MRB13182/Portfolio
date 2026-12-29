@@ -84,14 +84,14 @@ export const AdminSeoPage: React.FC = () => {
       {/* Header */}
       <div className={`p-6 sm:p-8 rounded-3xl border relative overflow-hidden backdrop-blur-xl ${
         isDark
-          ? 'bg-gradient-to-br from-[#0B0B0F] via-[#050505] to-[#121008] border-[rgba(212,175,55,0.25)]'
+          ? 'lg-glass-tier-2 border-[var(--border-subtle)]'
           : 'bg-gradient-to-br from-white via-slate-50 to-cyan-50/40 border-slate-200'
       }`}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-2">
               <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-widest border ${
-                isDark ? 'bg-[#00E5FF]/10 text-[#00E5FF] border-[#00E5FF]/30' : 'bg-cyan-50 text-[#0097A7] border-[#00E5FF]/30'
+                isDark ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] border-[var(--accent-border)]' : 'bg-cyan-50 text-[var(--accent-primary)] border-[var(--accent-border)]'
               }`}>
                 Search Engine Optimization
               </span>
@@ -109,9 +109,9 @@ export const AdminSeoPage: React.FC = () => {
           
           {/* SEO Input Fields */}
           <div className={`p-6 rounded-2xl border backdrop-blur-xl space-y-6 ${
-            isDark ? 'bg-[#0A0A0E]/80 border-white/10' : 'bg-white/90 border-slate-200'
+            isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--border-subtle)]' : 'bg-white/90 border-slate-200'
           }`}>
-            <h2 className="text-sm font-bold uppercase tracking-wider flex items-center gap-2 text-[#00E5FF]">
+            <h2 className="text-sm font-bold uppercase tracking-wider flex items-center gap-2 text-[var(--accent-primary)]">
               <Search className="w-4 h-4" /> Meta Tags
             </h2>
 
@@ -132,8 +132,8 @@ export const AdminSeoPage: React.FC = () => {
                 placeholder="e.g. Moshiur Rahman | Senior Full-Stack & AI Systems Architect"
                 className={`w-full px-4 py-2.5 rounded-xl border text-sm font-medium transition-all ${
                   isDark
-                    ? 'bg-black/50 border-white/10 text-white focus:border-[#00E5FF]'
-                    : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[#00E5FF]'
+                    ? 'bg-black/50 border-[var(--border-subtle)] text-white focus:border-[var(--accent-border)]'
+                    : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[var(--accent-border)]'
                 }`}
                 required
               />
@@ -156,8 +156,8 @@ export const AdminSeoPage: React.FC = () => {
                 placeholder="Brief summary of skills, experience, and accomplishments for search engines..."
                 className={`w-full px-4 py-2.5 rounded-xl border text-xs font-medium transition-all ${
                   isDark
-                    ? 'bg-black/50 border-white/10 text-white focus:border-[#00E5FF]'
-                    : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[#00E5FF]'
+                    ? 'bg-black/50 border-[var(--border-subtle)] text-white focus:border-[var(--accent-border)]'
+                    : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[var(--accent-border)]'
                 }`}
                 required
               />
@@ -175,8 +175,8 @@ export const AdminSeoPage: React.FC = () => {
                 placeholder="React, TypeScript, Cloud Engineering, Node.js, Moshiur Rahman"
                 className={`w-full px-4 py-2.5 rounded-xl border text-xs font-mono transition-all ${
                   isDark
-                    ? 'bg-black/50 border-white/10 text-white focus:border-[#00E5FF]'
-                    : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[#00E5FF]'
+                    ? 'bg-black/50 border-[var(--border-subtle)] text-white focus:border-[var(--accent-border)]'
+                    : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[var(--accent-border)]'
                 }`}
               />
             </div>
@@ -194,16 +194,16 @@ export const AdminSeoPage: React.FC = () => {
                   placeholder="/og-image.png"
                   className={`flex-1 px-4 py-2.5 rounded-xl border text-xs font-mono transition-all ${
                     isDark
-                      ? 'bg-black/50 border-white/10 text-white focus:border-[#00E5FF]'
-                      : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[#00E5FF]'
+                      ? 'bg-black/50 border-[var(--border-subtle)] text-white focus:border-[var(--accent-border)]'
+                      : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[var(--accent-border)]'
                   }`}
                 />
                 <label className={`px-3.5 py-2.5 rounded-xl border cursor-pointer text-xs font-mono flex items-center gap-1.5 transition-all ${
                   isDark
-                    ? 'bg-white/5 border-white/15 hover:border-[#00E5FF]/50 text-slate-300'
-                    : 'bg-slate-100 border-slate-200 hover:border-[#00E5FF]/60 text-slate-700'
+                    ? 'bg-white/5 border-white/15 hover:border-[var(--accent-border)] text-slate-300'
+                    : 'bg-slate-100 border-slate-200 hover:border-[var(--accent-border)] text-slate-700'
                 }`}>
-                  <Upload className="w-3.5 h-3.5 text-[#00E5FF]" />
+                  <Upload className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
                   <span>{isUploading ? 'Uploading...' : 'Upload'}</span>
                   <input
                     type="file"
@@ -222,12 +222,12 @@ export const AdminSeoPage: React.FC = () => {
             
             {/* Google Search Result Preview */}
             <div className={`p-6 rounded-2xl border backdrop-blur-xl space-y-3 ${
-              isDark ? 'bg-[#0A0A0E]/80 border-white/10' : 'bg-white/90 border-slate-200'
+              isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--border-subtle)]' : 'bg-white/90 border-slate-200'
             }`}>
               <h3 className="text-xs font-bold uppercase tracking-wider font-mono opacity-80 flex items-center gap-2">
-                <Globe className="w-3.5 h-3.5 text-[#00E5FF]" /> Google Search Result Preview
+                <Globe className="w-3.5 h-3.5 text-[var(--accent-primary)]" /> Google Search Result Preview
               </h3>
-              <div className="p-4 rounded-xl border border-white/10 bg-black/40 space-y-1 font-sans">
+              <div className="p-4 rounded-xl border border-[var(--border-subtle)] bg-black/40 space-y-1 font-sans">
                 <div className="flex items-center gap-1 text-[11px] text-zinc-400 font-mono">
                   <span>https://moshiur-rahman.portfolio</span>
                 </div>
@@ -242,12 +242,12 @@ export const AdminSeoPage: React.FC = () => {
 
             {/* Social Share Card Preview */}
             <div className={`p-6 rounded-2xl border backdrop-blur-xl space-y-3 ${
-              isDark ? 'bg-[#0A0A0E]/80 border-white/10' : 'bg-white/90 border-slate-200'
+              isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--border-subtle)]' : 'bg-white/90 border-slate-200'
             }`}>
               <h3 className="text-xs font-bold uppercase tracking-wider font-mono opacity-80 flex items-center gap-2">
-                <Share2 className="w-3.5 h-3.5 text-[#00E5FF]" /> Social Card Preview (LinkedIn / X)
+                <Share2 className="w-3.5 h-3.5 text-[var(--accent-primary)]" /> Social Card Preview (LinkedIn / X)
               </h3>
-              <div className="rounded-xl border border-white/10 overflow-hidden bg-black/40">
+              <div className="rounded-xl border border-[var(--border-subtle)] overflow-hidden bg-black/40">
                 {ogImage ? (
                   <img
                     src={ogImage}
@@ -258,7 +258,7 @@ export const AdminSeoPage: React.FC = () => {
                     }}
                   />
                 ) : (
-                  <div className="w-full h-36 bg-gradient-to-r from-[#00E5FF]/20 to-[#8B5CF6]/20 flex items-center justify-center text-xs font-mono text-zinc-400">
+                  <div className="w-full h-36 bg-gradient-to-r from-[var(--accent-primary)]/20 to-[var(--accent-secondary)]/20 flex items-center justify-center text-xs font-mono text-zinc-400">
                     No OG Image set
                   </div>
                 )}
@@ -275,14 +275,14 @@ export const AdminSeoPage: React.FC = () => {
         </div>
 
         {/* Action Button */}
-        <div className="flex items-center justify-end gap-4 pt-4 border-t border-white/10">
+        <div className="flex items-center justify-end gap-4 pt-4 border-t border-[var(--border-subtle)]">
           <button
             type="submit"
             disabled={isSaving}
             className={`px-6 py-3 rounded-xl font-bold text-xs flex items-center gap-2 cursor-pointer transition-all shadow-lg ${
               isDark
-                ? 'bg-gradient-to-r from-[#00E5FF] to-[#8B5CF6] text-black hover:opacity-90 shadow-[0_0_25px_rgba(0,229,255,0.3)]'
-                : 'bg-gradient-to-r from-[#00E5FF] to-[#8B5CF6] text-black hover:opacity-90 shadow-[0_4px_15px_rgba(0,229,255,0.25)]'
+                ? 'bg-[var(--accent-primary)] text-white hover:opacity-90 hover:opacity-90 shadow-[0_0_25px_rgba(0,229,255,0.3)]'
+                : 'bg-[var(--accent-primary)] text-white hover:opacity-90 hover:opacity-90 shadow-[var(--shadow-glass-sm)]'
             } ${isSaving ? 'opacity-70 cursor-not-allowed' : ''}`}
           >
             <Save className="w-4 h-4" />

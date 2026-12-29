@@ -472,7 +472,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       projects_using: s.projectsUsing || [],
       proficiency_highlights: s.proficiencyHighlights || [],
       keywords: s.keywords || [],
-      accent_color: s.accentColor || '#00E5FF',
+      accent_color: s.accentColor || '#5B6AD6',
       display_order: idx,
       sort_order: idx,
     }));

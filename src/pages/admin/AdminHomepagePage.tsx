@@ -96,14 +96,14 @@ export const AdminHomepagePage: React.FC = () => {
       {/* Header */}
       <div className={`p-6 sm:p-8 rounded-3xl border relative overflow-hidden backdrop-blur-xl ${
         isDark
-          ? 'bg-gradient-to-br from-[#0B0B0F] via-[#050505] to-[#121008] border-[rgba(212,175,55,0.25)]'
+          ? 'lg-glass-tier-2 border-[var(--border-subtle)]'
           : 'bg-gradient-to-br from-white via-slate-50 to-cyan-50/40 border-slate-200'
       }`}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-2">
               <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-widest border ${
-                isDark ? 'bg-[#00E5FF]/10 text-[#00E5FF] border-[#00E5FF]/30' : 'bg-cyan-50 text-[#0097A7] border-[#00E5FF]/30'
+                isDark ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] border-[var(--accent-border)]' : 'bg-cyan-50 text-[var(--accent-primary)] border-[var(--accent-border)]'
               }`}>
                 Homepage CMS
               </span>
@@ -121,9 +121,9 @@ export const AdminHomepagePage: React.FC = () => {
           
           {/* Hero Greetings & Titles */}
           <div className={`p-6 rounded-2xl border backdrop-blur-xl space-y-5 ${
-            isDark ? 'bg-[#0A0A0E]/80 border-white/10' : 'bg-white/90 border-slate-200'
+            isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--border-subtle)]' : 'bg-white/90 border-slate-200'
           }`}>
-            <h2 className="text-sm font-bold uppercase tracking-wider flex items-center gap-2 text-[#00E5FF]">
+            <h2 className="text-sm font-bold uppercase tracking-wider flex items-center gap-2 text-[var(--accent-primary)]">
               <Sparkles className="w-4 h-4" /> Hero Headings & Roles
             </h2>
 
@@ -139,8 +139,8 @@ export const AdminHomepagePage: React.FC = () => {
                 placeholder="e.g. Hello, I am"
                 className={`w-full px-4 py-2.5 rounded-xl border text-sm font-medium transition-all ${
                   isDark
-                    ? 'bg-black/50 border-white/10 text-white focus:border-[#00E5FF]'
-                    : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[#00E5FF]'
+                    ? 'bg-black/50 border-[var(--border-subtle)] text-white focus:border-[var(--accent-border)]'
+                    : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[var(--accent-border)]'
                 }`}
                 required
               />
@@ -158,8 +158,8 @@ export const AdminHomepagePage: React.FC = () => {
                 placeholder="e.g. MD. Moshiur Rahman"
                 className={`w-full px-4 py-2.5 rounded-xl border text-sm font-medium transition-all ${
                   isDark
-                    ? 'bg-black/50 border-white/10 text-white focus:border-[#00E5FF]'
-                    : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[#00E5FF]'
+                    ? 'bg-black/50 border-[var(--border-subtle)] text-white focus:border-[var(--accent-border)]'
+                    : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[var(--accent-border)]'
                 }`}
                 required
               />
@@ -174,7 +174,7 @@ export const AdminHomepagePage: React.FC = () => {
                 {titles.map((t, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center justify-between px-3 py-2 rounded-xl border border-white/10 bg-white/5 text-xs font-mono"
+                    className="flex items-center justify-between px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-white/5 text-xs font-mono"
                   >
                     <span>{t}</span>
                     <button
@@ -196,8 +196,8 @@ export const AdminHomepagePage: React.FC = () => {
                   placeholder="Add another role (e.g. Generative AI Specialist)"
                   className={`flex-1 px-3 py-2 rounded-xl border text-xs font-mono transition-all ${
                     isDark
-                      ? 'bg-black/50 border-white/10 text-white focus:border-[#00E5FF]'
-                      : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[#00E5FF]'
+                      ? 'bg-black/50 border-[var(--border-subtle)] text-white focus:border-[var(--accent-border)]'
+                      : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[var(--accent-border)]'
                   }`}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') {
@@ -209,7 +209,7 @@ export const AdminHomepagePage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleAddTitle}
-                  className="px-3 py-2 rounded-xl border border-[#00E5FF]/40 text-[#00E5FF] hover:bg-[#00E5FF]/10 text-xs font-mono flex items-center gap-1"
+                  className="px-3 py-2 rounded-xl border border-[var(--accent-border)] text-[var(--accent-primary)] hover:bg-[var(--accent-soft)] text-xs font-mono flex items-center gap-1"
                 >
                   <Plus className="w-3.5 h-3.5" /> Add
                 </button>
@@ -228,8 +228,8 @@ export const AdminHomepagePage: React.FC = () => {
                 placeholder="Architecting high-performance web systems..."
                 className={`w-full px-4 py-2.5 rounded-xl border text-xs font-medium transition-all ${
                   isDark
-                    ? 'bg-black/50 border-white/10 text-white focus:border-[#00E5FF]'
-                    : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[#00E5FF]'
+                    ? 'bg-black/50 border-[var(--border-subtle)] text-white focus:border-[var(--accent-border)]'
+                    : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[var(--accent-border)]'
                 }`}
               />
             </div>
@@ -240,9 +240,9 @@ export const AdminHomepagePage: React.FC = () => {
             
             {/* CTA Buttons */}
             <div className={`p-6 rounded-2xl border backdrop-blur-xl space-y-5 ${
-              isDark ? 'bg-[#0A0A0E]/80 border-white/10' : 'bg-white/90 border-slate-200'
+              isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--border-subtle)]' : 'bg-white/90 border-slate-200'
             }`}>
-              <h2 className="text-sm font-bold uppercase tracking-wider flex items-center gap-2 text-[#00E5FF]">
+              <h2 className="text-sm font-bold uppercase tracking-wider flex items-center gap-2 text-[var(--accent-primary)]">
                 <Compass className="w-4 h-4" /> Call-To-Action Buttons
               </h2>
 
@@ -258,8 +258,8 @@ export const AdminHomepagePage: React.FC = () => {
                     placeholder="e.g. Get In Touch"
                     className={`w-full px-3 py-2 rounded-xl border text-xs font-medium transition-all ${
                       isDark
-                        ? 'bg-black/50 border-white/10 text-white focus:border-[#00E5FF]'
-                        : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[#00E5FF]'
+                        ? 'bg-black/50 border-[var(--border-subtle)] text-white focus:border-[var(--accent-border)]'
+                        : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[var(--accent-border)]'
                     }`}
                   />
                 </div>
@@ -275,8 +275,8 @@ export const AdminHomepagePage: React.FC = () => {
                     placeholder="/contact"
                     className={`w-full px-3 py-2 rounded-xl border text-xs font-mono transition-all ${
                       isDark
-                        ? 'bg-black/50 border-white/10 text-white focus:border-[#00E5FF]'
-                        : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[#00E5FF]'
+                        ? 'bg-black/50 border-[var(--border-subtle)] text-white focus:border-[var(--accent-border)]'
+                        : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[var(--accent-border)]'
                     }`}
                   />
                 </div>
@@ -285,10 +285,10 @@ export const AdminHomepagePage: React.FC = () => {
 
             {/* Featured Skills Selector */}
             <div className={`p-6 rounded-2xl border backdrop-blur-xl space-y-4 ${
-              isDark ? 'bg-[#0A0A0E]/80 border-white/10' : 'bg-white/90 border-slate-200'
+              isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--border-subtle)]' : 'bg-white/90 border-slate-200'
             }`}>
               <div className="flex items-center justify-between">
-                <h2 className="text-sm font-bold uppercase tracking-wider flex items-center gap-2 text-[#00E5FF]">
+                <h2 className="text-sm font-bold uppercase tracking-wider flex items-center gap-2 text-[var(--accent-primary)]">
                   <Layers className="w-4 h-4" /> Featured Skills on Hero
                 </h2>
                 <span className="text-[11px] font-mono text-zinc-400">
@@ -309,8 +309,8 @@ export const AdminHomepagePage: React.FC = () => {
                       onClick={() => toggleFeaturedSkill(skill.id)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-mono border transition-all ${
                         isSelected
-                          ? 'bg-[#00E5FF]/20 border-[#00E5FF] text-[#00E5FF] shadow-[0_0_10px_rgba(0,229,255,0.2)]'
-                          : 'bg-white/5 border-white/10 text-zinc-400 hover:border-white/30'
+                          ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent-primary)] shadow-[0_0_10px_rgba(0,229,255,0.2)]'
+                          : 'bg-white/5 border-[var(--border-subtle)] text-zinc-400 hover:border-white/30'
                       }`}
                     >
                       {isSelected ? '✓ ' : '+ '}
@@ -326,14 +326,14 @@ export const AdminHomepagePage: React.FC = () => {
         </div>
 
         {/* Submit */}
-        <div className="flex items-center justify-end gap-4 pt-4 border-t border-white/10">
+        <div className="flex items-center justify-end gap-4 pt-4 border-t border-[var(--border-subtle)]">
           <button
             type="submit"
             disabled={isSaving}
             className={`px-6 py-3 rounded-xl font-bold text-xs flex items-center gap-2 cursor-pointer transition-all shadow-lg ${
               isDark
-                ? 'bg-gradient-to-r from-[#00E5FF] to-[#8B5CF6] text-black hover:opacity-90 shadow-[0_0_25px_rgba(0,229,255,0.3)]'
-                : 'bg-gradient-to-r from-[#00E5FF] to-[#8B5CF6] text-black hover:opacity-90 shadow-[0_4px_15px_rgba(0,229,255,0.25)]'
+                ? 'bg-[var(--accent-primary)] text-white hover:opacity-90 hover:opacity-90 shadow-[0_0_25px_rgba(0,229,255,0.3)]'
+                : 'bg-[var(--accent-primary)] text-white hover:opacity-90 hover:opacity-90 shadow-[var(--shadow-glass-sm)]'
             } ${isSaving ? 'opacity-70 cursor-not-allowed' : ''}`}
           >
             <Save className="w-4 h-4" />

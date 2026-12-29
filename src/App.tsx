@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
-import { ThemeProvider, useTheme } from './context/ThemeContext';
+import { AnimatePresence } from 'motion/react';
+import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
 import { DataProvider } from './context/DataContext';
 import { ToastProvider } from './context/ToastContext';
@@ -9,6 +10,7 @@ import { ScrollToTop } from './components/common/ScrollToTop';
 import { ScrollToTopButton } from './components/common/ScrollToTopButton';
 import { ScrollProgressBar } from './components/common/ScrollProgressBar';
 import { PageTransition } from './components/common/PageTransition';
+import { Header } from './components/layout/Header';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { Home } from './pages/Home';
@@ -17,6 +19,7 @@ import { SkillsPage } from './pages/SkillsPage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { ExperiencePage } from './pages/ExperiencePage';
 import { ContactPage } from './pages/ContactPage';
+import { ResumePage } from './pages/ResumePage';
 import { ProtectedRoute } from './components/admin/ProtectedRoute';
 import { AdminLayout } from './components/admin/AdminLayout';
 import { AdminOverviewPage } from './pages/admin/AdminOverviewPage';
@@ -40,20 +43,16 @@ import { AdminMessagesPage } from './pages/admin/AdminMessagesPage';
 import { AdminFooterPage } from './pages/admin/AdminFooterPage';
 import { AdminSettingsPage } from './pages/admin/AdminSettingsPage';
 import { AdminLoginPage } from './pages/admin/AdminLoginPage';
-import { AnimatePresence } from 'motion/react';
 
 function AppContent() {
-  const { isNeon } = useTheme();
   const location = useLocation();
   const isAdminLogin = location.pathname === '/admin/login';
   const isAdminDashboard = location.pathname.startsWith('/admin') && !isAdminLogin;
 
-  // Dedicated Admin Login Page
   if (isAdminLogin) {
     return <AdminLoginPage />;
   }
 
-  // If in executive Admin Dashboard, render AdminLayout
   if (isAdminDashboard) {
     return (
       <ProtectedRoute>
@@ -87,22 +86,12 @@ function AppContent() {
   }
 
   return (
-    <div className={`min-h-screen relative font-sans transition-colors duration-300 flex flex-col justify-between ${
-      isNeon 
-        ? 'bg-[#F7F8F5] text-[#10110F] selection:bg-[#B7F32B]/35' 
-        : 'bg-[#DCEEFF] text-[#172B4D] selection:bg-[#69AFFF]/35'
-    }`}>
-      {/* Ambient Animated Glows */}
+    <div className="min-h-screen relative font-sans bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-300 flex flex-col justify-between">
       <LuxuryBackground />
-
-      {/* Top Floating Glass Navigation Bar (Exact Reference) */}
-      <Navbar />
-
-      {/* Floating Scroll To Top Button (Threshold 300px) */}
       <ScrollToTopButton />
+      <Header />
 
-      {/* Dynamic Route View Transitions */}
-      <main className="relative z-10 flex-grow pt-0 pb-8">
+      <main className="relative z-10 flex-grow pt-4 pb-8">
         <AnimatePresence mode="wait">
           <Routes location={location}>
             <Route
@@ -161,17 +150,21 @@ function AppContent() {
                 </PageTransition>
               }
             />
-            
-            {/* Strictly remove Resume & Certificates: Redirect to home */}
-            <Route path="/certificates" element={<Navigate to="/" replace />} />
-            <Route path="/resume" element={<Navigate to="/" replace />} />
+            <Route
+              path="/resume"
+              element={
+                <PageTransition key="resume-page">
+                  <ResumePage />
+                </PageTransition>
+              }
+            />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </AnimatePresence>
       </main>
 
-      {/* Minimal Glass Footer */}
       <Footer />
+      <Navbar />
     </div>
   );
 }

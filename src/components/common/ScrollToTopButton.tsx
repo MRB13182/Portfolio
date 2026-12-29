@@ -1,50 +1,36 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowUp } from 'lucide-react';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import { useTheme } from '../../context/ThemeContext';
+import { motion, AnimatePresence } from 'motion/react';
 
 export const ScrollToTopButton: React.FC = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const { isNeon } = useTheme();
-  const shouldReduceMotion = useReducedMotion();
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    let ticking = false;
-    const handleScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(() => {
-        setIsVisible(window.scrollY > 300);
-        ticking = false;
-      });
-    };
+    const handleScroll = () => setVisible(window.scrollY > 360);
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: shouldReduceMotion ? 'auto' : 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
     <AnimatePresence>
-      {isVisible && (
+      {visible && (
         <motion.button
           type="button"
           onClick={scrollToTop}
-          id="scroll-to-top-floating-btn"
-          aria-label="Scroll back to top of the page"
-          title="Scroll back to top"
-          initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.85, y: 12 }}
+          initial={{ opacity: 0, scale: 0.85, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.85, y: 12 }}
-          transition={{ duration: 0.22, ease: 'easeOut' }}
-          whileHover={shouldReduceMotion ? undefined : { y: -2 }}
-          whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
-          className={`fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-4 sm:right-6 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center cursor-pointer shadow-lg border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${isNeon ? 'bg-[#B7F32B] hover:bg-[#C4FF32] text-[#10110F] border-[#10110F]/10 focus-visible:ring-[#B7F32B]' : 'apple-glass-btn-primary text-white focus-visible:ring-[#3B82F6] focus-visible:ring-offset-[#DCEEFF]'}`}
+          exit={{ opacity: 0, scale: 0.85, y: 12 }}
+          transition={{ duration: 0.2 }}
+          aria-label="Scroll to top"
+          title="Back to top"
+          className="fixed bottom-24 right-4 sm:right-6 z-40 w-11 h-11 rounded-full lg-glass-tier-1 flex items-center justify-center text-[var(--text-primary)] hover:border-[var(--accent-border)] hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
         >
-          <ArrowUp className="w-5 h-5 stroke-[2.5]" />
+          <ArrowUp className="w-4 h-4" />
         </motion.button>
       )}
     </AnimatePresence>

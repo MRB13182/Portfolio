@@ -1,83 +1,84 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { PortfolioTheme } from '../types';
+import { ThemeMode } from '../types';
 
 interface ThemeContextType {
-  // Theme 1: Lavender / Purple / White (Default)
-  // Theme 2: White / Black / Neon Lime Green
-  portfolioTheme: PortfolioTheme;
-  isNeon: boolean;
-  setPortfolioTheme: (theme: PortfolioTheme) => void;
-  togglePortfolioTheme: () => void;
-  // Low-power performance mode for hardware acceleration
+  theme: ThemeMode;
+  isDark: boolean;
+  setTheme: (theme: ThemeMode) => void;
+  toggleTheme: () => void;
   isLowPowerMode: boolean;
   toggleLowPowerMode: () => void;
   setLowPowerMode: (enabled: boolean) => void;
-  // Backward compatibility helpers
-  isDark: boolean;
-  theme: 'light' | 'dark';
-  toggleTheme: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Theme 1 (Lavender) is the DEFAULT theme; Theme 2 (Neon Lime) is the ALTERNATIVE
-  const [portfolioTheme, setPortfolioThemeState] = useState<PortfolioTheme>(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        const saved = localStorage.getItem('app_portfolio_visual_theme') as PortfolioTheme | null;
-        if (saved === 'lavender' || saved === 'neon') {
-          return saved;
-        }
-      } catch {
-        // Storage can be unavailable in restricted browser contexts; use the default theme.
-      }
-    }
-    return 'lavender';
-  });
+const THEME_STORAGE_KEY = 'app_portfolio_theme';
+const LEGACY_THEME_KEY = 'app_portfolio_visual_theme';
+const LOW_POWER_KEY = 'app_portfolio_low_power';
 
-  const [isLowPowerMode, setIsLowPowerModeState] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('app_portfolio_low_power');
-      if (saved !== null) {
-        return saved === 'true';
-      }
-      const prefersReducedTransparency = window.matchMedia('(prefers-reduced-transparency: reduce)').matches;
-      const isLowSpecMobile = (typeof navigator !== 'undefined' && (navigator.hardwareConcurrency || 8) <= 4) &&
-                              window.matchMedia('(max-width: 768px)').matches;
-      return prefersReducedTransparency || isLowSpecMobile;
+function readInitialTheme(): ThemeMode {
+  if (typeof window === 'undefined') return 'light';
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === 'light' || saved === 'dark') {
+      return saved;
     }
+    const legacy = localStorage.getItem(LEGACY_THEME_KEY);
+    if (legacy === 'dark' || legacy === 'neon') {
+      return 'dark';
+    }
+    if (legacy === 'light' || legacy === 'lavender') {
+      return 'light';
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      return 'dark';
+    }
+  } catch {
+    // Fallback cleanly if storage is unavailable
+  }
+  return 'light';
+}
+
+function readInitialLowPower(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    const saved = localStorage.getItem(LOW_POWER_KEY);
+    if (saved !== null) {
+      return saved === 'true';
+    }
+    const prefersReducedTransparency = window.matchMedia('(prefers-reduced-transparency: reduce)').matches;
+    const isLowSpecMobile =
+      typeof navigator !== 'undefined' &&
+      (navigator.hardwareConcurrency || 8) <= 4 &&
+      window.matchMedia('(max-width: 768px)').matches;
+    return prefersReducedTransparency || isLowSpecMobile;
+  } catch {
     return false;
-  });
+  }
+}
 
-  const isNeon = portfolioTheme === 'neon';
+export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [theme, setThemeState] = useState<ThemeMode>(readInitialTheme);
+  const [isLowPowerMode, setIsLowPowerModeState] = useState<boolean>(readInitialLowPower);
 
-  // Synchronize visual design theme class on document element
-  // STRICT REQUIREMENT: Only two primary themes (Lavender vs Neon Lime).
-  // The previous black/dark mode is completely removed so the public app is never black.
+  const isDark = theme === 'dark';
+
   useEffect(() => {
     const root = document.documentElement;
-    root.setAttribute('data-visual-theme', portfolioTheme);
-    
-    // Always remove the legacy dark class from public site root
-    root.classList.remove('dark');
-    root.classList.add('light');
-    root.style.colorScheme = 'light';
+    root.classList.remove('theme-lavender', 'theme-neon', 'light', 'dark');
+    root.classList.add(theme);
+    root.setAttribute('data-theme', theme);
+    root.removeAttribute('data-visual-theme');
+    root.style.colorScheme = theme;
 
-    if (portfolioTheme === 'neon') {
-      root.classList.add('theme-neon');
-      root.classList.remove('theme-lavender');
-    } else {
-      root.classList.add('theme-lavender');
-      root.classList.remove('theme-neon');
-    }
-    
     try {
-      localStorage.setItem('app_portfolio_visual_theme', portfolioTheme);
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+      localStorage.removeItem(LEGACY_THEME_KEY);
     } catch {
-      // The active theme still works for this session when storage is unavailable.
+      // Theme still applies for this session when storage is unavailable
     }
-  }, [portfolioTheme]);
+  }, [theme]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -89,18 +90,18 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       root.removeAttribute('data-low-power');
     }
     try {
-      localStorage.setItem('app_portfolio_low_power', String(isLowPowerMode));
+      localStorage.setItem(LOW_POWER_KEY, String(isLowPowerMode));
     } catch {
-      // Low-power preference remains active for the current session.
+      // Low-power preference still applies for this session
     }
   }, [isLowPowerMode]);
 
-  const togglePortfolioTheme = () => {
-    setPortfolioThemeState((prev) => (prev === 'lavender' ? 'neon' : 'lavender'));
+  const setTheme = (nextTheme: ThemeMode) => {
+    setThemeState(nextTheme === 'dark' ? 'dark' : 'light');
   };
 
-  const setPortfolioTheme = (newTheme: PortfolioTheme) => {
-    setPortfolioThemeState(newTheme);
+  const toggleTheme = () => {
+    setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
   const toggleLowPowerMode = () => {
@@ -112,19 +113,17 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   return (
-    <ThemeContext.Provider value={{ 
-      portfolioTheme,
-      isNeon,
-      setPortfolioTheme,
-      togglePortfolioTheme,
-      isLowPowerMode,
-      toggleLowPowerMode,
-      setLowPowerMode,
-      // Backward-compat (never triggers black dark mode)
-      isDark: false,
-      theme: 'light',
-      toggleTheme: togglePortfolioTheme,
-    }}>
+    <ThemeContext.Provider
+      value={{
+        theme,
+        isDark,
+        setTheme,
+        toggleTheme,
+        isLowPowerMode,
+        toggleLowPowerMode,
+        setLowPowerMode,
+      }}
+    >
       {children}
     </ThemeContext.Provider>
   );

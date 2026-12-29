@@ -1,160 +1,131 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { portfolioConfig } from '../../config/portfolio';
+import { Github, Linkedin, Mail, Globe, ArrowUpRight } from 'lucide-react';
 import { usePortfolioData } from '../../context/DataContext';
-import { useTheme } from '../../context/ThemeContext';
-import { Github, Linkedin, Twitter, Mail } from 'lucide-react';
+import { portfolioConfig } from '../../config/portfolio';
 
 export const Footer: React.FC = () => {
-  const { profile } = usePortfolioData();
-  const { isNeon } = useTheme();
+  const { profile, socials } = usePortfolioData();
+  const fullName = profile?.name || portfolioConfig.personal.name;
+  const email = profile?.email || portfolioConfig.personal.email;
+  const year = new Date().getFullYear();
 
-  const fullName = profile?.name || portfolioConfig.personal.name || 'MD. Moshiur Rahman';
-  const primaryTitle = (profile?.titles && profile.titles[0]) || 'Full Stack Developer & AI Engineer';
+  const socialItems = (socials && socials.length > 0 ? socials : portfolioConfig.socials).filter(
+    (s: any) => s.enabled !== false && s.is_active !== false && s.url
+  );
 
-  const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'About', path: '/about' },
-    { name: 'Projects', path: '/projects' },
-    { name: 'Skills', path: '/skills' },
-    { name: 'Experience', path: '/experience' },
-    { name: 'Contact', path: '/contact' },
+  const renderSocialIcon = (name: string) => {
+    const lower = name.toLowerCase();
+    if (lower.includes('github')) return <Github className="w-4 h-4" />;
+    if (lower.includes('linkedin')) return <Linkedin className="w-4 h-4" />;
+    if (lower.includes('mail') || lower.includes('email')) return <Mail className="w-4 h-4" />;
+    return <Globe className="w-4 h-4" />;
+  };
+
+  const primaryLinks = [
+    { label: 'Home', to: '/' },
+    { label: 'About', to: '/about' },
+    { label: 'Projects', to: '/projects' },
+    { label: 'Contact', to: '/contact' },
   ];
 
-  const socialsList = Array.isArray(portfolioConfig.socials) ? portfolioConfig.socials : [];
-  const githubUrl = socialsList.find(s => (s.platform || s.name).toLowerCase() === 'github')?.url || 'https://github.com/MRB13182';
-  const linkedinUrl = socialsList.find(s => (s.platform || s.name).toLowerCase() === 'linkedin')?.url || 'https://linkedin.com';
-  const twitterUrl = socialsList.find(s => ['twitter', 'x'].includes((s.platform || s.name).toLowerCase()))?.url;
-  const emailUrl = `mailto:${portfolioConfig.personal.email || 'borshonsweb@gmail.com'}`;
+  const resourceLinks = [
+    { label: 'Skills', to: '/skills' },
+    { label: 'Experience', to: '/experience' },
+    { label: 'Resume', to: '/resume' },
+  ];
 
   return (
-    <footer 
-      id="main-footer"
-      className={`relative z-20 w-full border-t py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-300 ${
-        isNeon
-          ? 'bg-white/90 border-slate-200/80 backdrop-blur-xl text-[#171725] shadow-[0_-4px_20px_rgba(0,0,0,0.02)]'
-          : 'apple-glass-footer text-[#172B4D]'
-      }`}
-    >
-      <div className="max-w-6xl mx-auto flex flex-col gap-8">
-        
-        {/* Top Tier: Brand, Navigation, Socials */}
-        <div className={`flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b ${
-          isNeon ? 'border-slate-200/70' : 'border-[#82B9FF]/35'
-        }`}>
-          
-          {/* Brand Identity */}
-          <div className="flex items-center gap-3 text-center md:text-left">
-            <div className={`w-10 h-10 rounded-2xl flex items-center justify-center font-bold text-sm shadow-sm shrink-0 ${
-              isNeon
-                ? 'bg-[#171725] text-white'
-                : 'apple-glass-btn-primary text-white'
-            }`}>
-              {fullName.charAt(0) || 'M'}
-            </div>
-            <div className="flex flex-col">
-              <span className={`font-bold text-sm tracking-tight ${isNeon ? 'text-[#171725]' : 'text-[#172B4D]'}`}>
+    <footer className="relative z-10 mt-16 border-t border-[var(--divider-subtle)] bg-[var(--surface-glass-tier-3)] backdrop-blur-md">
+      <div className="lg-container pt-12 pb-28 sm:pb-32">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[var(--divider-subtle)]">
+          {/* Brand */}
+          <div className="md:col-span-5 space-y-4">
+            <Link to="/" className="inline-flex items-center gap-2.5 group">
+              <span className="w-9 h-9 rounded-xl bg-[var(--accent-primary)] text-[var(--text-inverse)] font-extrabold text-sm flex items-center justify-center shadow-sm">
+                MR
+              </span>
+              <span className="font-bold text-base tracking-tight text-[var(--text-primary)]">
                 {fullName}
               </span>
-              <span className={`text-[11px] font-medium ${isNeon ? 'text-[#777787]' : 'text-[#657B98]'}`}>
-                {primaryTitle}
-              </span>
-            </div>
-          </div>
-
-          {/* Navigation Links */}
-          <nav aria-label="Footer Navigation" className={`flex flex-wrap items-center justify-center gap-5 sm:gap-6 text-xs font-semibold ${
-            isNeon ? 'text-[#777787]' : 'text-[#657B98]'
-          }`}>
-            {navLinks.map((item) => (
-              <Link
-                key={item.name}
-                to={item.path}
-                className={`transition-colors focus-visible:outline-none focus-visible:ring-1 rounded-sm px-1 py-0.5 ${
-                  isNeon ? 'hover:text-[#171725] focus-visible:ring-slate-400' : 'hover:text-[#172B4D] focus-visible:ring-[#3B82F6]'
-                }`}
-              >
-                {item.name}
-              </Link>
-            ))}
-          </nav>
-
-          {/* Social Links */}
-          <div className="flex items-center gap-2.5">
-            {githubUrl && (
-              <a
-                href={githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub Profile"
-                className={`w-9 h-9 rounded-full border flex items-center justify-center transition ${
-                  isNeon
-                    ? 'bg-slate-100/90 hover:bg-slate-200/80 text-[#171725] border-slate-200/70'
-                    : 'apple-glass-btn-blue text-[#172B4D]'
-                }`}
-              >
-                <Github className="w-4 h-4" />
-              </a>
-            )}
-            {linkedinUrl && (
-              <a
-                href={linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn Profile"
-                className={`w-9 h-9 rounded-full border flex items-center justify-center transition ${
-                  isNeon
-                    ? 'bg-slate-100/90 hover:bg-slate-200/80 text-[#171725] border-slate-200/70'
-                    : 'apple-glass-btn-purple text-[#493A70]'
-                }`}
-              >
-                <Linkedin className="w-4 h-4" />
-              </a>
-            )}
-            {twitterUrl && (
-              <a
-                href={twitterUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Twitter Profile"
-                className={`w-9 h-9 rounded-full border flex items-center justify-center transition ${
-                  isNeon
-                    ? 'bg-slate-100/90 hover:bg-slate-200/80 text-[#171725] border-slate-200/70'
-                    : 'apple-glass-btn-white text-[#172B4D]'
-                }`}
-              >
-                <Twitter className="w-4 h-4" />
-              </a>
-            )}
+            </Link>
+            <p className="text-sm text-[var(--text-secondary)] max-w-sm leading-relaxed">
+              Full Stack Developer &amp; UI/UX Designer building reliable web products with clear
+              architecture and refined interfaces.
+            </p>
             <a
-              href={emailUrl}
-              aria-label="Send Email"
-              className={`w-9 h-9 rounded-full border flex items-center justify-center transition ${
-                isNeon
-                  ? 'bg-slate-100/90 hover:bg-slate-200/80 text-[#171725] border-slate-200/70'
-                  : 'apple-glass-btn-blue text-[#172B4D]'
-              }`}
+              href={`mailto:${email}`}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-primary)] hover:underline"
             >
-              <Mail className="w-4 h-4" />
+              {email}
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
 
+          {/* Primary Navigation */}
+          <div className="md:col-span-3">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-4">
+              Navigation
+            </h3>
+            <ul className="space-y-2.5">
+              {primaryLinks.map((link) => (
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
+                    className="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Secondary Pages */}
+          <div className="md:col-span-4">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-4">
+              More
+            </h3>
+            <ul className="grid grid-cols-2 gap-y-2.5 gap-x-4">
+              {resourceLinks.map((link) => (
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
+                    className="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
-        {/* Bottom Tier: Copyright & Tagline */}
-        <div className={`flex flex-col sm:flex-row items-center justify-between gap-4 text-xs ${
-          isNeon ? 'text-[#777787]' : 'text-[#657B98]'
-        }`}>
-          <span>
-            &copy; {new Date().getFullYear()} {fullName}. All rights reserved.
-          </span>
+        {/* Bottom row */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-[var(--text-muted)]">
+            &copy; {year} {fullName}. All rights reserved.
+          </p>
 
-          <span className="flex items-center gap-2">
-            <span>Built with precision &amp; care for modern web experiences</span>
-            <span className={`w-1.5 h-1.5 rounded-full ${isNeon ? 'bg-emerald-500' : 'bg-[#3B82F6]'}`} />
-          </span>
+          <div className="flex items-center gap-2">
+            {socialItems.slice(0, 5).map((social: any, idx: number) => {
+              const name = social.name || social.platform || 'Link';
+              return (
+                <a
+                  key={social.id || idx}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={name}
+                  title={name}
+                  className="w-9 h-9 rounded-full lg-glass-tier-3 flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-border)] transition-colors"
+                >
+                  {renderSocialIcon(name)}
+                </a>
+              );
+            })}
+          </div>
         </div>
-
       </div>
     </footer>
   );

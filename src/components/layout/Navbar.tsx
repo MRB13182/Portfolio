@@ -1,294 +1,181 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { useTheme } from '../../context/ThemeContext';
-import { usePortfolioData } from '../../context/DataContext';
-import { portfolioConfig } from '../../config/portfolio';
-import { 
-  ArrowUpRight, 
-  Menu, 
-  X, 
-  Sun,
-  Sparkles,
-  Zap
+import {
+  Home,
+  User,
+  Briefcase,
+  Mail,
+  LayoutGrid,
+  Code2,
+  Clock,
+  FileText,
+  X,
 } from 'lucide-react';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+
+const PRIMARY_ITEMS = [
+  { label: 'Home', to: '/', icon: Home, match: (p: string) => p === '/' || p === '/home' },
+  { label: 'About', to: '/about', icon: User, match: (p: string) => p.startsWith('/about') },
+  { label: 'Projects', to: '/projects', icon: Briefcase, match: (p: string) => p.startsWith('/projects') },
+  { label: 'Contact', to: '/contact', icon: Mail, match: (p: string) => p.startsWith('/contact') },
+];
+
+const SECONDARY_ITEMS = [
+  { label: 'Skills', to: '/skills', icon: Code2, description: 'Technical stack & tools' },
+  { label: 'Experience', to: '/experience', icon: Clock, description: 'Roles & career timeline' },
+  { label: 'Resume', to: '/resume', icon: FileText, description: 'Interactive A4 CV builder' },
+];
 
 export const Navbar: React.FC = () => {
   const location = useLocation();
-  const { portfolioTheme, isNeon, togglePortfolioTheme } = useTheme();
-  const { profile } = usePortfolioData();
-  const shouldReduceMotion = useReducedMotion();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const popoverRef = useRef<HTMLDivElement>(null);
 
-  const fullName = profile?.name || portfolioConfig.personal.name || (isNeon ? 'Abdullah Tariq' : 'Aarav Singh');
-  const primaryTitle = (profile?.titles && profile.titles[0]) || (isNeon ? 'Software Developer • AI Engineer' : 'Digital Product Designer');
-  const initials = isNeon ? 'AT' : (fullName.charAt(0) || 'A');
-
-  // Strict 6 multipage routes
-  const navItems = [
-    { name: 'Home', path: '/' },
-    { name: 'About', path: '/about' },
-    { name: 'Projects', path: '/projects' },
-    { name: 'Skills', path: '/skills' },
-    { name: 'Experience', path: '/experience' },
-    { name: 'Contact', path: '/contact' },
-  ];
+  const isSecondaryActive = SECONDARY_ITEMS.some((item) => location.pathname.startsWith(item.to));
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Close mobile drawer on route transition
-  useEffect(() => {
-    setMobileMenuOpen(false);
+    setMoreOpen(false);
   }, [location.pathname]);
 
-  const isActive = (path: string) => {
-    if (path === '/') return location.pathname === '/' || location.pathname === '/home';
-    return location.pathname.startsWith(path);
-  };
+  useEffect(() => {
+    if (!moreOpen) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (popoverRef.current && !popoverRef.current.contains(e.target as Node)) {
+        setMoreOpen(false);
+      }
+    };
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMoreOpen(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, [moreOpen]);
 
   return (
-    <header 
-      id="main-navbar-wrapper"
-      className="fixed top-3 sm:top-5 inset-x-0 z-50 flex justify-center px-3 sm:px-6 pointer-events-none"
+    <div
+      ref={popoverRef}
+      className="fixed bottom-3 sm:bottom-5 inset-x-0 z-50 flex flex-col items-center pointer-events-none px-3"
+      style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
     >
-      <div 
-        id="glass-navbar"
-        className={`pointer-events-auto w-full max-w-6xl rounded-full border transition-all duration-300 px-4 py-2 sm:px-6 sm:py-2.5 flex items-center justify-between gap-3 backdrop-blur-xl ${
-          isNeon
-            ? 'bg-white/95 border-[#E6E8E1] shadow-[0_12px_32px_-12px_rgba(0,0,0,0.08)] text-[#10110F]'
-            : 'apple-glass-nav text-[#172B4D]'
-        } ${scrolled ? 'py-1.5 sm:py-2 shadow-lg' : ''}`}
-      >
-        {/* Left: Brand Identity (Monogram Badge + Name) */}
-        <Link 
-          to="/"
-          id="navbar-brand-logo"
-          className={`flex items-center gap-2.5 sm:gap-3 group min-w-0 flex-1 md:flex-none focus-visible:outline-none focus-visible:ring-2 rounded-full ${
-            isNeon ? 'focus-visible:ring-[#B7F32B]' : 'focus-visible:ring-[#3B82F6]'
-          }`}
-        >
-          {isNeon ? (
-            /* Theme 2: Black rounded logo container matching reference */
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#10110F] text-white flex items-center justify-center font-display font-extrabold text-sm shadow-sm transition-transform duration-300 group-hover:scale-105 shrink-0">
-              {initials}
-            </div>
-          ) : (
-            /* Theme 1: Apple Liquid Glass monogram badge (Blue-to-Purple) */
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl sm:rounded-2xl apple-glass-btn-primary text-white flex items-center justify-center font-bold text-sm transition-transform duration-300 group-hover:scale-105 shrink-0">
-              {initials}
-            </div>
-          )}
-
-          <div className="flex flex-col leading-tight min-w-0">
-            <span className={`font-display font-bold text-xs sm:text-[13px] tracking-tight truncate ${
-              isNeon ? 'text-[#10110F] uppercase' : 'text-[#172B4D]'
-            }`}>
-              {fullName}
-            </span>
-            <span className={`text-[9px] sm:text-[10px] font-medium tracking-tight truncate ${
-              isNeon ? 'text-[#686B65]' : 'text-[#657B98]'
-            }`}>
-              {primaryTitle}
-            </span>
-          </div>
-        </Link>
-
-        {/* Center: Desktop Navigation Links Pill */}
-        <nav 
-          aria-label="Primary multipage navigation"
-          className="hidden md:flex items-center gap-1 lg:gap-1.5 p-1 rounded-full"
-        >
-          {navItems.map((item) => {
-            const active = isActive(item.path);
-            return (
-              <Link
-                key={item.name}
-                to={item.path}
-                id={`nav-link-${item.name.toLowerCase()}`}
-                className={`relative px-3 sm:px-3.5 py-1.5 rounded-full text-[12px] sm:text-[13px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 ${
-                  isNeon
-                    ? active
-                      ? 'text-[#10110F] font-bold'
-                      : 'text-[#686B65] hover:text-[#10110F]'
-                    : active 
-                      ? 'text-[#172B4D] font-semibold'
-                      : 'text-[#657B98] hover:text-[#172B4D]'
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="desktop-nav-active-pill"
-                    className={`absolute inset-0 rounded-full ${
-                      isNeon
-                        ? 'bg-[#F7F8F5] border border-[#E6E8E1] shadow-xs'
-                        : 'apple-glass-pill border'
-                    }`}
-                    transition={{ type: 'spring', stiffness: 400, damping: 30, duration: shouldReduceMotion ? 0 : 0.25 }}
-                  />
-                )}
-                <span className="relative z-10 flex items-center gap-1.5">
-                  {item.name}
-                  {isNeon && active && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#B7F32B]" />
-                  )}
-                </span>
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* Right: Theme Switcher Button & Primary CTA */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-          
-          {/* 
-            STRICT REQUIREMENT 1 & 2:
-            Replaces old Moon button!
-            Clicking this button toggles directly between:
-            - Theme 1: Lavender / Blue / White Liquid Glass (Default)
-            - Theme 2: White / Black / Neon Lime Green
-            The previous black/dark mode is completely removed.
-          */}
-          <button
-            type="button"
-            onClick={togglePortfolioTheme}
-            id="theme-switcher-btn"
-            aria-pressed={isNeon}
-            data-active-theme={portfolioTheme}
-            title={`Current theme: ${isNeon ? 'Neon Lime' : 'Lavender'}. Activate to switch to ${isNeon ? 'Lavender' : 'Neon Lime'}`}
-            aria-label={`Switch to ${isNeon ? 'Lavender' : 'Neon Lime'} theme`}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-all duration-200 cursor-pointer shadow-xs active:scale-95 focus-visible:outline-none focus-visible:ring-2 ${
-              isNeon
-                ? 'bg-[#10110F] text-[#B7F32B] border-[#10110F] hover:bg-black'
-                : 'apple-glass-btn-blue text-[#172B4D]'
-            }`}
-          >
-            {isNeon ? (
-              <>
-                <Sparkles className="w-3.5 h-3.5 text-[#B7F32B]" />
-                <span className="hidden sm:inline">Lime Theme</span>
-              </>
-            ) : (
-              <>
-                <Zap className="w-3.5 h-3.5 text-[#493A70]" />
-                <span className="hidden sm:inline">Lavender Theme</span>
-              </>
-            )}
-          </button>
-
-          {/* "Let's Talk ↗" Primary CTA */}
-          <Link
-            to="/contact"
-            id="navbar-lets-talk-cta"
-            className={`hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 sm:px-5 sm:py-2 rounded-full text-xs font-bold border transition duration-200 active:scale-95 shadow-xs ${
-              isNeon
-                ? 'bg-[#10110F] text-white border-[#10110F] hover:bg-black'
-                : 'apple-glass-btn-primary text-white'
-            }`}
-          >
-            <span>Let's Talk</span>
-            <ArrowUpRight className={`w-3.5 h-3.5 ${isNeon ? 'text-[#B7F32B]' : 'text-[#EAF5FF]'}`} />
-          </Link>
-
-          {/* Mobile Hamburger Toggle Button */}
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className={`md:hidden w-8 h-8 rounded-full border flex items-center justify-center transition ${
-              isNeon
-                ? 'border-[#E6E8E1] bg-white text-[#10110F]'
-                : 'apple-glass-btn-white text-[#172B4D]'
-            }`}
-          >
-            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Drawer Navigation (Touch-Friendly Dropdown) */}
+      {/* Secondary Routes Popover Sheet */}
       <AnimatePresence>
-        {mobileMenuOpen && (
+        {moreOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -10, scale: 0.98 }}
+            initial={{ opacity: 0, y: 12, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.98 }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
-            className={`pointer-events-auto absolute top-14 sm:top-16 inset-x-4 max-w-lg mx-auto rounded-3xl border p-4 backdrop-blur-2xl shadow-2xl ${
-              isNeon
-                ? 'bg-white/98 border-[#E6E8E1] text-[#10110F]'
-                : 'apple-glass-modal text-[#172B4D]'
-            }`}
+            exit={{ opacity: 0, y: 10, scale: 0.96 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-auto mb-3 w-full max-w-xs lg-glass-tier-1 rounded-3xl p-2.5"
+            role="menu"
+            aria-label="More pages"
           >
-            <div className="flex flex-col gap-1">
-              {navItems.map((item) => {
-                const active = isActive(item.path);
+            <div className="flex items-center justify-between px-3 py-1.5 mb-1">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                Explore More
+              </span>
+              <button
+                type="button"
+                onClick={() => setMoreOpen(false)}
+                className="p-1 rounded-full text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+                aria-label="Close menu"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+            <div className="grid grid-cols-1 gap-1">
+              {SECONDARY_ITEMS.map((item) => {
+                const Icon = item.icon;
+                const active = location.pathname.startsWith(item.to);
                 return (
                   <Link
-                    key={item.name}
-                    to={item.path}
-                    className={`flex items-center justify-between px-4 py-2.5 rounded-2xl text-sm font-semibold transition ${
+                    key={item.to}
+                    to={item.to}
+                    role="menuitem"
+                    className={`flex items-center gap-3 px-3 py-2.5 rounded-2xl transition-colors ${
                       active
-                        ? isNeon
-                          ? 'bg-[#F7F8F5] text-[#10110F] font-bold'
-                          : 'apple-glass-pill border text-[#172B4D] font-bold'
-                        : isNeon
-                          ? 'text-[#686B65] hover:bg-slate-50'
-                          : 'text-[#657B98] hover:bg-white/60 hover:text-[#172B4D]'
+                        ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                        : 'text-[var(--text-primary)] hover:bg-[var(--surface-hover)]'
                     }`}
                   >
-                    <span>{item.name}</span>
-                    {active && (
-                      <span className={`w-2 h-2 rounded-full ${isNeon ? 'bg-[#B7F32B]' : 'bg-[#3B82F6]'}`} />
-                    )}
+                    <div
+                      className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                        active
+                          ? 'bg-[var(--accent-primary)] text-[var(--text-inverse)]'
+                          : 'bg-[var(--surface-subtle)] text-[var(--text-secondary)]'
+                      }`}
+                    >
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-sm font-semibold leading-tight">{item.label}</div>
+                      <div className="text-[11px] text-[var(--text-secondary)] truncate">
+                        {item.description}
+                      </div>
+                    </div>
                   </Link>
                 );
               })}
-
-              <div className={`pt-3 mt-2 border-t flex flex-col gap-2 ${isNeon ? 'border-slate-200/70' : 'border-[#82B9FF]/35'}`}>
-                {/* Theme Switcher in Mobile Drawer */}
-                <button
-                  type="button"
-                  onClick={togglePortfolioTheme}
-                  className={`w-full py-2.5 px-4 rounded-2xl text-xs font-bold flex items-center justify-between border cursor-pointer ${
-                    isNeon
-                      ? 'bg-[#10110F] text-[#B7F32B] border-[#10110F]'
-                      : 'apple-glass-btn-blue text-[#172B4D]'
-                  }`}
-                >
-                  <span className="flex items-center gap-2">
-                    {isNeon ? <Sparkles className="w-4 h-4 text-[#B7F32B]" /> : <Zap className="w-4 h-4 text-[#493A70]" />}
-                    <span>Visual Theme:</span>
-                  </span>
-                  <span className="font-mono">
-                    {isNeon ? 'Lime Theme (Theme 2)' : 'Lavender Theme (Theme 1)'}
-                  </span>
-                </button>
-
-                <Link
-                  to="/contact"
-                  className={`w-full py-2.5 rounded-2xl text-xs font-bold text-center flex items-center justify-center gap-1.5 ${
-                    isNeon
-                      ? 'bg-[#10110F] text-white'
-                      : 'apple-glass-btn-primary text-white'
-                  }`}
-                >
-                  <span>Let's Talk</span>
-                  <ArrowUpRight className={`w-4 h-4 ${isNeon ? 'text-[#B7F32B]' : 'text-white'}`} />
-                </Link>
-              </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+
+      {/* Bottom Floating Liquid Glass Dock */}
+      <nav
+        aria-label="Primary navigation"
+        className="pointer-events-auto lg-dock rounded-[1.75rem] px-2 py-1.5 flex items-center gap-1 max-w-full"
+      >
+        {PRIMARY_ITEMS.map((item) => {
+          const Icon = item.icon;
+          const active = item.match(location.pathname);
+          return (
+            <Link
+              key={item.to}
+              to={item.to}
+              aria-current={active ? 'page' : undefined}
+              className={`relative flex flex-col items-center justify-center gap-0.5 min-w-[58px] sm:min-w-[70px] min-h-[48px] px-2.5 py-1.5 rounded-2xl transition-colors ${
+                active
+                  ? 'text-[var(--accent-primary)]'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)]'
+              }`}
+            >
+              {active && (
+                <motion.span
+                  layoutId="dock-active-pill"
+                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  className="absolute inset-0 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent-border)]"
+                />
+              )}
+              <Icon className="relative z-10 w-[18px] h-[18px]" strokeWidth={active ? 2.3 : 1.9} />
+              <span className="relative z-10 text-[10px] sm:text-[11px] font-semibold leading-none tracking-tight">
+                {item.label}
+              </span>
+            </Link>
+          );
+        })}
+
+        <span className="w-px h-7 bg-[var(--divider-subtle)] mx-0.5 shrink-0" aria-hidden="true" />
+
+        <button
+          type="button"
+          onClick={() => setMoreOpen((prev) => !prev)}
+          aria-expanded={moreOpen}
+          aria-label="More pages"
+          title="More pages"
+          className={`flex flex-col items-center justify-center gap-0.5 min-w-[46px] sm:min-w-[52px] min-h-[48px] px-2 py-1.5 rounded-2xl transition-colors cursor-pointer ${
+            moreOpen || isSecondaryActive
+              ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+              : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)]'
+          }`}
+        >
+          <LayoutGrid className="w-[18px] h-[18px]" strokeWidth={1.9} />
+          <span className="text-[10px] font-semibold leading-none">More</span>
+        </button>
+      </nav>
+    </div>
   );
 };

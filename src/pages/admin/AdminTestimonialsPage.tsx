@@ -85,14 +85,14 @@ export const AdminTestimonialsPage: React.FC = () => {
       {/* Header */}
       <div className={`p-6 sm:p-8 rounded-3xl border relative overflow-hidden backdrop-blur-xl ${
         isDark
-          ? 'bg-gradient-to-br from-[#0B0B0F] via-[#050505] to-[#121008] border-[rgba(212,175,55,0.25)]'
+          ? 'lg-glass-tier-2 border-[var(--border-subtle)]'
           : 'bg-gradient-to-br from-white via-slate-50 to-cyan-50/40 border-slate-200'
       }`}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-2">
               <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-widest border ${
-                isDark ? 'bg-[#00E5FF]/10 text-[#00E5FF] border-[#00E5FF]/30' : 'bg-cyan-50 text-[#0097A7] border-[#00E5FF]/30'
+                isDark ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] border-[var(--accent-border)]' : 'bg-cyan-50 text-[var(--accent-primary)] border-[var(--accent-border)]'
               }`}>
                 Social Proof
               </span>
@@ -107,8 +107,8 @@ export const AdminTestimonialsPage: React.FC = () => {
             onClick={handleOpenAdd}
             className={`px-4 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 cursor-pointer transition-all shadow-lg ${
               isDark
-                ? 'bg-gradient-to-r from-[#00E5FF] to-[#8B5CF6] text-black hover:opacity-90 shadow-[0_0_20px_rgba(0,229,255,0.25)]'
-                : 'bg-gradient-to-r from-[#00E5FF] to-[#8B5CF6] text-black hover:opacity-90 shadow-[0_4px_15px_rgba(0,229,255,0.2)]'
+                ? 'bg-[var(--accent-primary)] text-white hover:opacity-90 hover:opacity-90 shadow-[0_0_20px_rgba(0,229,255,0.25)]'
+                : 'bg-[var(--accent-primary)] text-white hover:opacity-90 hover:opacity-90 shadow-[var(--shadow-glass-sm)]'
             }`}
           >
             <Plus className="w-4 h-4" />
@@ -123,7 +123,7 @@ export const AdminTestimonialsPage: React.FC = () => {
           <div
             key={test.id}
             className={`p-6 rounded-2xl border backdrop-blur-xl flex flex-col justify-between transition-all ${
-              isDark ? 'bg-[#0A0A0E]/80 border-white/10 hover:border-[#00E5FF]/40' : 'bg-white/90 border-slate-200 hover:border-[#00E5FF]/50'
+              isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--border-subtle)] hover:border-[var(--accent-border)]' : 'bg-white/90 border-slate-200 hover:border-[var(--accent-border)]'
             }`}
           >
             <div className="space-y-4">
@@ -133,10 +133,10 @@ export const AdminTestimonialsPage: React.FC = () => {
                     <img
                       src={test.avatar}
                       alt={test.name}
-                      className="w-11 h-11 rounded-full object-cover border border-white/10"
+                      className="w-11 h-11 rounded-full object-cover border border-[var(--border-subtle)]"
                     />
                   ) : (
-                    <div className="w-11 h-11 rounded-full bg-[#00E5FF]/20 text-[#00E5FF] flex items-center justify-center font-bold text-xs">
+                    <div className="w-11 h-11 rounded-full bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center font-bold text-xs">
                       {test.name.charAt(0)}
                     </div>
                   )}
@@ -160,12 +160,12 @@ export const AdminTestimonialsPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-4 mt-4 border-t border-white/10">
+            <div className="flex items-center justify-end gap-2 pt-4 mt-4 border-t border-[var(--border-subtle)]">
               <button
                 onClick={() => handleOpenEdit(test)}
-                className="px-3 py-1.5 rounded-lg border border-white/10 hover:border-[#00E5FF]/50 text-xs font-mono flex items-center gap-1 transition-all"
+                className="px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] hover:border-[var(--accent-border)] text-xs font-mono flex items-center gap-1 transition-all"
               >
-                <Edit className="w-3 h-3 text-[#00E5FF]" /> Edit
+                <Edit className="w-3 h-3 text-[var(--accent-primary)]" /> Edit
               </button>
               <button
                 onClick={() => handleDelete(test.id, test.name)}
@@ -180,7 +180,7 @@ export const AdminTestimonialsPage: React.FC = () => {
 
       {testimonials.length === 0 && (
         <div className="p-12 text-center rounded-2xl border border-dashed border-white/20">
-          <Quote className="w-12 h-12 mx-auto text-[#00E5FF] opacity-40 mb-3" />
+          <Quote className="w-12 h-12 mx-auto text-[var(--accent-primary)] opacity-40 mb-3" />
           <h3 className="text-sm font-bold font-mono">No Testimonials Added Yet</h3>
           <p className="text-xs opacity-60 mt-1">Click "Add Testimonial" above to feature client endorsements.</p>
         </div>
@@ -190,7 +190,7 @@ export const AdminTestimonialsPage: React.FC = () => {
       {modalOpen && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
           <div className={`w-full max-w-lg rounded-2xl border p-6 space-y-5 ${
-            isDark ? 'bg-[#0B0B0F] border-white/20 text-white' : 'bg-white border-slate-300 text-slate-900'
+            isDark ? 'bg-[var(--surface-glass-tier-2)] border-white/20 text-white' : 'bg-white border-slate-300 text-slate-900'
           }`}>
             <div className="flex items-center justify-between">
               <h3 className="text-base font-bold font-mono">
@@ -209,7 +209,7 @@ export const AdminTestimonialsPage: React.FC = () => {
                   value={formData.name || ''}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="e.g. Sarah Jenkins"
-                  className="w-full px-3 py-2 rounded-xl border text-xs font-medium bg-transparent border-white/20 focus:border-[#00E5FF]"
+                  className="w-full px-3 py-2 rounded-xl border text-xs font-medium bg-transparent border-white/20 focus:border-[var(--accent-border)]"
                   required
                 />
               </div>
@@ -222,7 +222,7 @@ export const AdminTestimonialsPage: React.FC = () => {
                     value={formData.role || ''}
                     onChange={(e) => setFormData({ ...formData, role: e.target.value })}
                     placeholder="e.g. VP of Engineering"
-                    className="w-full px-3 py-2 rounded-xl border text-xs font-medium bg-transparent border-white/20 focus:border-[#00E5FF]"
+                    className="w-full px-3 py-2 rounded-xl border text-xs font-medium bg-transparent border-white/20 focus:border-[var(--accent-border)]"
                     required
                   />
                 </div>
@@ -233,7 +233,7 @@ export const AdminTestimonialsPage: React.FC = () => {
                     value={formData.company || ''}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                     placeholder="e.g. FinTech Global"
-                    className="w-full px-3 py-2 rounded-xl border text-xs font-medium bg-transparent border-white/20 focus:border-[#00E5FF]"
+                    className="w-full px-3 py-2 rounded-xl border text-xs font-medium bg-transparent border-white/20 focus:border-[var(--accent-border)]"
                   />
                 </div>
               </div>
@@ -245,7 +245,7 @@ export const AdminTestimonialsPage: React.FC = () => {
                   value={formData.avatar || ''}
                   onChange={(e) => setFormData({ ...formData, avatar: e.target.value })}
                   placeholder="https://images.unsplash.com/..."
-                  className="w-full px-3 py-2 rounded-xl border text-xs font-mono bg-transparent border-white/20 focus:border-[#00E5FF]"
+                  className="w-full px-3 py-2 rounded-xl border text-xs font-mono bg-transparent border-white/20 focus:border-[var(--accent-border)]"
                 />
               </div>
 
@@ -255,12 +255,12 @@ export const AdminTestimonialsPage: React.FC = () => {
                   value={formData.rating || 5}
                   onChange={(e) => setFormData({ ...formData, rating: parseInt(e.target.value, 10) })}
                   className={`w-full px-3 py-2 rounded-xl border text-xs font-mono ${
-                    isDark ? 'bg-[#111116] border-white/20 text-white' : 'bg-white border-slate-300 text-slate-900'
+                    isDark ? 'bg-[var(--surface-glass-tier-2)] border-white/20 text-white' : 'bg-white border-slate-300 text-slate-900'
                   }`}
                 >
-                  <option value={5} className={isDark ? 'bg-[#111116] text-white' : 'bg-white text-slate-900'}>5 Stars - Outstanding</option>
-                  <option value={4} className={isDark ? 'bg-[#111116] text-white' : 'bg-white text-slate-900'}>4 Stars - Very Good</option>
-                  <option value={3} className={isDark ? 'bg-[#111116] text-white' : 'bg-white text-slate-900'}>3 Stars - Good</option>
+                  <option value={5} className={isDark ? 'bg-[var(--surface-glass-tier-2)] text-white' : 'bg-white text-slate-900'}>5 Stars - Outstanding</option>
+                  <option value={4} className={isDark ? 'bg-[var(--surface-glass-tier-2)] text-white' : 'bg-white text-slate-900'}>4 Stars - Very Good</option>
+                  <option value={3} className={isDark ? 'bg-[var(--surface-glass-tier-2)] text-white' : 'bg-white text-slate-900'}>3 Stars - Good</option>
                 </select>
               </div>
 
@@ -271,7 +271,7 @@ export const AdminTestimonialsPage: React.FC = () => {
                   value={formData.content || ''}
                   onChange={(e) => setFormData({ ...formData, content: e.target.value })}
                   placeholder="Detailed endorsement about architectural work, delivery speed, and technical mastery..."
-                  className="w-full px-3 py-2 rounded-xl border text-xs font-medium bg-transparent border-white/20 focus:border-[#00E5FF]"
+                  className="w-full px-3 py-2 rounded-xl border text-xs font-medium bg-transparent border-white/20 focus:border-[var(--accent-border)]"
                   required
                 />
               </div>
@@ -286,7 +286,7 @@ export const AdminTestimonialsPage: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl font-bold text-xs bg-gradient-to-r from-[#00E5FF] to-[#8B5CF6] text-black shadow-lg"
+                  className="px-5 py-2 rounded-xl font-bold text-xs bg-[var(--accent-primary)] text-white hover:opacity-90 shadow-lg"
                 >
                   Save Testimonial
                 </button>

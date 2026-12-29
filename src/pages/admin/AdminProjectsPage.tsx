@@ -1,33 +1,26 @@
 import React, { useState } from 'react';
-import { useTheme } from '../../context/ThemeContext';
 import { usePortfolioData } from '../../context/DataContext';
 import { useToast } from '../../context/ToastContext';
-import { projectService } from '../../services/projectService';
 import { activityLogService } from '../../services/activityLogService';
 import { uploadFileToStorage, STORAGE_BUCKETS } from '../../lib/supabase';
 import { ProjectRow } from '../../types/database';
+import { GlassCard, GlassBadge, GlassButton, GlassInput, GlassTextarea } from '../../components/ui';
 import {
   Plus,
   Trash2,
   Edit2,
   ExternalLink,
   Upload,
-  Check,
   X,
   Star,
-  Layers,
   Eye,
   ArrowUp,
   ArrowDown,
   Github,
-  Globe,
-  Image as ImageIcon,
-  Sparkles,
 } from 'lucide-react';
 
 export const AdminProjectsPage: React.FC = () => {
-  const { isDark } = useTheme();
-  const { projects, addProject, updateProject, deleteProject, refreshData } = usePortfolioData();
+  const { projects, addProject, updateProject, deleteProject } = usePortfolioData();
   const { showToast } = useToast();
 
   const [editingProject, setEditingProject] = useState<Partial<ProjectRow> | null>(null);
@@ -37,7 +30,6 @@ export const AdminProjectsPage: React.FC = () => {
   const [galleryImagesInput, setGalleryImagesInput] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const [uploadingImage, setUploadingImage] = useState(false);
-  const [uploadingLogo, setUploadingLogo] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
 
   const handleStartCreate = () => {
@@ -91,22 +83,17 @@ export const AdminProjectsPage: React.FC = () => {
     setGalleryImagesInput((p.galleryImages || p.gallery_images || []).join('\n'));
   };
 
-  const handleImageFile = async (file: File, field: 'image' | 'logo') => {
-    if (field === 'image') setUploadingImage(true);
-    else setUploadingLogo(true);
-
+  const handleImageFile = async (file: File) => {
+    setUploadingImage(true);
     try {
-      const bucket = field === 'image' ? STORAGE_BUCKETS.PROJECT_IMAGES : STORAGE_BUCKETS.LOGOS;
-      const { url, error } = await uploadFileToStorage(bucket, file);
+      const { url, error } = await uploadFileToStorage(STORAGE_BUCKETS.PROJECT_IMAGES, file);
       if (error || !url) throw error || new Error('Upload failed');
-
-      setEditingProject((prev) => (prev ? { ...prev, [field]: url } : null));
-      showToast(`${field === 'image' ? 'Project Thumbnail' : 'Project Logo'} uploaded!`, { type: 'success' });
+      setEditingProject((prev) => (prev ? { ...prev, image: url } : null));
+      showToast('Project thumbnail uploaded!', { type: 'success' });
     } catch (err: any) {
       showToast('Image upload failed', { type: 'error', message: err.message });
     } finally {
-      if (field === 'image') setUploadingImage(false);
-      else setUploadingLogo(false);
+      setUploadingImage(false);
     }
   };
 
@@ -115,16 +102,14 @@ export const AdminProjectsPage: React.FC = () => {
     setIsDragging(true);
   };
 
-  const handleDragLeave = () => {
-    setIsDragging(false);
-  };
+  const handleDragLeave = () => setIsDragging(false);
 
   const handleDrop = async (e: React.DragEvent) => {
     e.preventDefault();
     setIsDragging(false);
     const file = e.dataTransfer.files?.[0];
     if (file && editingProject) {
-      await handleImageFile(file, 'image');
+      await handleImageFile(file);
     }
   };
 
@@ -212,129 +197,102 @@ export const AdminProjectsPage: React.FC = () => {
     <div className="space-y-8 max-w-6xl pb-16">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-widest border ${
-              isDark ? 'bg-[#22D3EE]/10 text-[#22D3EE] border-[#22D3EE]/30' : 'bg-cyan-50 text-[#0891B2] border-cyan-200'
-            }`}>
-              Engineering Showcase
-            </span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight">Projects Management</h1>
-          <p className={`text-xs sm:text-sm mt-1 ${isDark ? 'text-zinc-400' : 'text-slate-600'}`}>
-            Add, edit, reorder, and configure full tech stacks, screenshots, and live deployment links.
+        <div className="space-y-1.5">
+          <GlassBadge variant="accent">Engineering Showcase</GlassBadge>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+            Projects Management
+          </h1>
+          <p className="text-sm text-[var(--text-secondary)]">
+            Add, edit, reorder, and configure tech stacks, screenshots, and live links.
           </p>
         </div>
 
-        <button
-          onClick={handleStartCreate}
-          className="px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer shadow-lg self-start sm:self-auto bg-gradient-to-r from-[#22D3EE] to-[#8B5CF6] text-black hover:opacity-90"
-        >
+        <GlassButton variant="primary" size="sm" onClick={handleStartCreate} className="self-start sm:self-auto">
           <Plus className="w-4 h-4" />
           <span>Add New Project</span>
-        </button>
+        </GlassButton>
       </div>
 
-      {/* Editing / Creating Modal or Form */}
+      {/* Editor + Live Preview */}
       {editingProject && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <form onSubmit={handleSave} className="lg:col-span-7 space-y-6">
-            <div className={`p-6 rounded-3xl border space-y-5 ${
-              isDark ? 'bg-[#111722] border-white/10' : 'bg-white border-slate-200 shadow-md'
-            }`}>
-              <div className="flex items-center justify-between pb-3 border-b border-white/10">
-                <h3 className="font-bold text-sm tracking-wide">
+            <GlassCard className="p-6 space-y-5">
+              <div className="flex items-center justify-between pb-3 border-b border-[var(--divider-subtle)]">
+                <h2 className="font-semibold text-sm text-[var(--text-primary)]">
                   {projects.some((p) => p.id === editingProject.id) ? 'Edit Project' : 'Create New Project'}
-                </h3>
+                </h2>
                 <button
                   type="button"
                   onClick={() => setEditingProject(null)}
-                  className="p-1 rounded-lg border border-white/10 opacity-70 hover:opacity-100"
+                  className="p-1.5 rounded-lg border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                  aria-label="Close editor"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              {/* Title & Category */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold mb-1.5">Project Title</label>
-                  <input
-                    type="text"
-                    value={editingProject.title || ''}
-                    onChange={(e) => setEditingProject({ ...editingProject, title: e.target.value })}
-                    placeholder="e.g., Nexus AI Architecture"
-                    className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                      isDark ? 'border-white/10 focus:border-[#22D3EE]' : 'border-slate-300 focus:border-[#0891B2]'
-                    }`}
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold mb-1.5">Category</label>
-                  <input
-                    type="text"
-                    value={editingProject.category || ''}
-                    onChange={(e) => setEditingProject({ ...editingProject, category: e.target.value })}
-                    placeholder="e.g., Full Stack, AI Platform, Cloud Infrastructure"
-                    className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                      isDark ? 'border-white/10 focus:border-[#22D3EE]' : 'border-slate-300 focus:border-[#0891B2]'
-                    }`}
-                  />
-                </div>
-              </div>
-
-              {/* Tagline */}
-              <div>
-                <label className="block text-xs font-semibold mb-1.5">Tagline / Short Hook</label>
-                <input
+                <GlassInput
+                  label="Project Title"
                   type="text"
-                  value={editingProject.tagline || ''}
-                  onChange={(e) => setEditingProject({ ...editingProject, tagline: e.target.value })}
-                  placeholder="e.g., Enterprise Distributed Neural Orchestration Platform"
-                  className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                    isDark ? 'border-white/10 focus:border-[#22D3EE]' : 'border-slate-300 focus:border-[#0891B2]'
-                  }`}
+                  value={editingProject.title || ''}
+                  onChange={(e) => setEditingProject({ ...editingProject, title: e.target.value })}
+                  placeholder="Project title"
+                />
+                <GlassInput
+                  label="Category"
+                  type="text"
+                  value={editingProject.category || ''}
+                  onChange={(e) => setEditingProject({ ...editingProject, category: e.target.value })}
+                  placeholder="e.g., Full Stack, Web App"
                 />
               </div>
 
-              {/* Description */}
-              <div>
-                <label className="block text-xs font-semibold mb-1.5">Full Description</label>
-                <textarea
-                  rows={3}
-                  value={editingProject.description || ''}
-                  onChange={(e) => setEditingProject({ ...editingProject, description: e.target.value })}
-                  placeholder="In-depth overview of the engineering challenges solved..."
-                  className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent resize-y ${
-                    isDark ? 'border-white/10 focus:border-[#22D3EE]' : 'border-slate-300 focus:border-[#0891B2]'
-                  }`}
-                />
-              </div>
+              <GlassInput
+                label="Tagline / Short Hook"
+                type="text"
+                value={editingProject.tagline || ''}
+                onChange={(e) => setEditingProject({ ...editingProject, tagline: e.target.value })}
+                placeholder="Brief one-line project summary"
+              />
 
-              {/* Drag & Drop Main Thumbnail Image */}
+              <GlassTextarea
+                label="Full Description"
+                rows={3}
+                value={editingProject.description || ''}
+                onChange={(e) => setEditingProject({ ...editingProject, description: e.target.value })}
+                placeholder="Overview of the engineering challenges solved..."
+              />
+
+              {/* Thumbnail Upload */}
               <div>
-                <label className="block text-xs font-semibold mb-1.5">Project Thumbnail Image</label>
+                <label className="block text-xs font-semibold mb-1.5 text-[var(--text-primary)]">
+                  Project Thumbnail Image
+                </label>
                 <div
                   onDragOver={handleDragOver}
                   onDragLeave={handleDragLeave}
                   onDrop={handleDrop}
-                  className={`p-4 rounded-2xl border-2 border-dashed text-center transition-all ${
+                  className={`p-4 rounded-2xl border-2 border-dashed text-center transition-colors ${
                     isDragging
-                      ? isDark ? 'border-[#22D3EE] bg-[#22D3EE]/10' : 'border-[#0891B2] bg-cyan-50'
-                      : isDark ? 'border-white/15 bg-black/30' : 'border-slate-300 bg-slate-50'
+                      ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)]'
+                      : 'border-[var(--border-subtle)] bg-[var(--surface-glass-tier-1)]'
                   }`}
                 >
-                  <div className="flex flex-col items-center justify-center gap-1.5">
-                    <Upload className="w-5 h-5 opacity-60" />
-                    <span className="text-xs font-semibold">
-                      Drag and drop thumbnail here, or paste URL
+                  <div className="flex flex-col items-center justify-center gap-2">
+                    <Upload className="w-5 h-5 text-[var(--text-muted)]" />
+                    <span className="text-xs font-medium text-[var(--text-secondary)]">
+                      Drag and drop thumbnail here, or paste a URL
                     </span>
-                    <label className={`mt-1 px-3 py-1.5 rounded-xl border text-[11px] font-bold cursor-pointer transition-colors ${
-                      isDark ? 'border-white/20 hover:bg-white/10 text-white' : 'border-slate-300 hover:bg-slate-200 text-slate-800'
-                    }`}>
+                    <label className="lg-btn-secondary text-xs py-1.5 px-3 cursor-pointer">
                       <span>{uploadingImage ? 'Uploading...' : 'Browse Image File'}</span>
-                      <input type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && handleImageFile(e.target.files[0], 'image')} className="hidden" />
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => e.target.files?.[0] && handleImageFile(e.target.files[0])}
+                        className="hidden"
+                      />
                     </label>
                   </div>
                   <input
@@ -342,300 +300,247 @@ export const AdminProjectsPage: React.FC = () => {
                     value={editingProject.image || ''}
                     onChange={(e) => setEditingProject({ ...editingProject, image: e.target.value })}
                     placeholder="https://... or /projects/project-1.webp"
-                    className={`mt-3 w-full px-3 py-1.5 rounded-lg text-[11px] border bg-transparent ${
-                      isDark ? 'border-white/10 focus:border-[#22D3EE]' : 'border-slate-300 focus:border-[#0891B2]'
-                    }`}
+                    className="lg-input mt-3 text-xs"
                   />
                 </div>
               </div>
 
-              {/* Tech Stack */}
-              <div>
-                <label className="block text-xs font-semibold mb-1.5">Tech Stack (comma-separated)</label>
-                <input
-                  type="text"
-                  value={techStackInput}
-                  onChange={(e) => setTechStackInput(e.target.value)}
-                  placeholder="React, TypeScript, Tailwind CSS, PostgreSQL, Supabase, Docker"
-                  className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                    isDark ? 'border-white/10 focus:border-[#22D3EE]' : 'border-slate-300 focus:border-[#0891B2]'
-                  }`}
-                />
-              </div>
+              <GlassInput
+                label="Tech Stack (comma-separated)"
+                type="text"
+                value={techStackInput}
+                onChange={(e) => setTechStackInput(e.target.value)}
+                placeholder="React, TypeScript, Tailwind CSS, PostgreSQL"
+              />
 
-              {/* Features (one per line) */}
-              <div>
-                <label className="block text-xs font-semibold mb-1.5">Key Features (one per line)</label>
-                <textarea
+              <GlassTextarea
+                label="Key Features (one per line)"
+                rows={3}
+                value={featuresInput}
+                onChange={(e) => setFeaturesInput(e.target.value)}
+                className="font-mono text-xs"
+              />
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <GlassTextarea
+                  label="Architecture Highlights (one per line)"
                   rows={3}
-                  value={featuresInput}
-                  onChange={(e) => setFeaturesInput(e.target.value)}
-                  placeholder="Real-time multi-tenant sync&#10;Sub-millisecond token streaming&#10;Cryptographic RBAC security"
-                  className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent font-mono ${
-                    isDark ? 'border-white/10 focus:border-[#22D3EE]' : 'border-slate-300 focus:border-[#0891B2]'
-                  }`}
+                  value={architectureInput}
+                  onChange={(e) => setArchitectureInput(e.target.value)}
+                  className="font-mono text-xs"
+                />
+                <GlassTextarea
+                  label="Gallery URLs (one per line)"
+                  rows={3}
+                  value={galleryImagesInput}
+                  onChange={(e) => setGalleryImagesInput(e.target.value)}
+                  className="font-mono text-xs"
                 />
               </div>
 
-              {/* Architecture & Gallery Screenshots */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold mb-1.5">Architecture Highlights (one per line)</label>
-                  <textarea
-                    rows={3}
-                    value={architectureInput}
-                    onChange={(e) => setArchitectureInput(e.target.value)}
-                    placeholder="Microservices&#10;Edge Caching&#10;CQRS Event Bus"
-                    className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent font-mono ${
-                      isDark ? 'border-white/10 focus:border-[#22D3EE]' : 'border-slate-300 focus:border-[#0891B2]'
-                    }`}
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold mb-1.5">Multiple Gallery URLs (one per line)</label>
-                  <textarea
-                    rows={3}
-                    value={galleryImagesInput}
-                    onChange={(e) => setGalleryImagesInput(e.target.value)}
-                    placeholder="https://.../screenshot1.jpg&#10;https://.../screenshot2.jpg"
-                    className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent font-mono ${
-                      isDark ? 'border-white/10 focus:border-[#22D3EE]' : 'border-slate-300 focus:border-[#0891B2]'
-                    }`}
-                  />
-                </div>
+                <GlassInput
+                  label="GitHub Repository URL"
+                  type="text"
+                  value={editingProject.github_url || ''}
+                  onChange={(e) => setEditingProject({ ...editingProject, github_url: e.target.value })}
+                  placeholder="https://github.com/..."
+                />
+                <GlassInput
+                  label="Live Production URL"
+                  type="text"
+                  value={editingProject.live_url || ''}
+                  onChange={(e) => setEditingProject({ ...editingProject, live_url: e.target.value })}
+                  placeholder="https://..."
+                />
               </div>
 
-              {/* URLs & Status */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold mb-1.5">GitHub Repository URL</label>
-                  <input
-                    type="text"
-                    value={editingProject.github_url || ''}
-                    onChange={(e) => setEditingProject({ ...editingProject, github_url: e.target.value })}
-                    placeholder="https://github.com/..."
-                    className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                      isDark ? 'border-white/10 focus:border-[#22D3EE]' : 'border-slate-300 focus:border-[#0891B2]'
-                    }`}
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold mb-1.5">Live Production URL</label>
-                  <input
-                    type="text"
-                    value={editingProject.live_url || ''}
-                    onChange={(e) => setEditingProject({ ...editingProject, live_url: e.target.value })}
-                    placeholder="https://..."
-                    className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                      isDark ? 'border-white/10 focus:border-[#22D3EE]' : 'border-slate-300 focus:border-[#0891B2]'
-                    }`}
-                  />
-                </div>
-              </div>
-
-              {/* Featured & Sort Order */}
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-white/10">
-                <label className="flex items-center gap-2 cursor-pointer">
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-[var(--divider-subtle)]">
+                <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-[var(--text-primary)]">
                   <input
                     type="checkbox"
                     checked={editingProject.featured || false}
                     onChange={(e) => setEditingProject({ ...editingProject, featured: e.target.checked })}
-                    className="w-4 h-4 rounded text-emerald-500 focus:ring-0"
+                    className="w-4 h-4 rounded accent-[var(--accent-primary)]"
                   />
-                  <span className="text-xs font-bold flex items-center gap-1">
-                    <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-                    <span>Featured Project (Prominently Highlighted)</span>
-                  </span>
+                  <Star className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
+                  <span>Featured Project</span>
                 </label>
 
-                <div className="flex items-center gap-2 text-xs">
-                  <span className="font-semibold">Sort Order:</span>
+                <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
+                  <span className="font-medium">Sort Order:</span>
                   <input
                     type="number"
                     value={editingProject.sort_order || 0}
-                    onChange={(e) => setEditingProject({ ...editingProject, sort_order: parseInt(e.target.value, 10) || 0 })}
-                    className={`w-16 px-2 py-1 rounded-lg text-xs border bg-transparent ${
-                      isDark ? 'border-white/10' : 'border-slate-300'
-                    }`}
+                    onChange={(e) =>
+                      setEditingProject({ ...editingProject, sort_order: parseInt(e.target.value, 10) || 0 })
+                    }
+                    className="lg-input w-20 py-1.5 px-2.5 text-xs lg-tabular"
                   />
                 </div>
               </div>
 
-              {/* Action Buttons */}
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
-                <button
-                  type="button"
-                  onClick={() => setEditingProject(null)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold border border-white/10 opacity-70 hover:opacity-100 cursor-pointer"
-                >
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[var(--divider-subtle)]">
+                <GlassButton type="button" variant="secondary" size="sm" onClick={() => setEditingProject(null)}>
                   Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={isSaving}
-                  className="px-5 py-2 rounded-xl text-xs font-bold cursor-pointer shadow-md bg-gradient-to-r from-[#22D3EE] to-[#8B5CF6] text-black"
-                >
-                  {isSaving ? 'Saving Project...' : 'Save & Publish Project'}
-                </button>
+                </GlassButton>
+                <GlassButton type="submit" variant="primary" size="sm" disabled={isSaving}>
+                  {isSaving ? 'Saving...' : 'Save & Publish Project'}
+                </GlassButton>
               </div>
-            </div>
+            </GlassCard>
           </form>
 
-          {/* Live Project Card Preview (Right / 5 cols) */}
-          <div className="lg:col-span-5 space-y-4 sticky top-24">
+          {/* Live Preview */}
+          <div className="lg:col-span-5 space-y-3 lg:sticky lg:top-24">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 opacity-80">
+              <span className="lg-eyebrow inline-flex items-center gap-1.5">
                 <Eye className="w-3.5 h-3.5" />
-                <span>Live Project Preview</span>
+                Live Preview
               </span>
-              <span className="text-[10px] font-mono opacity-60">Interactive</span>
+              <span className="text-[11px] font-mono text-[var(--text-muted)]">Interactive</span>
             </div>
 
-            <div className={`rounded-3xl border overflow-hidden shadow-xl ${
-              isDark ? 'bg-[#111722] border-white/10 text-white' : 'bg-white border-slate-200 text-slate-900'
-            }`}>
-              <div className="h-44 relative bg-black/40 overflow-hidden">
+            <GlassCard className="overflow-hidden">
+              <div className="h-44 relative bg-[var(--bg-secondary)] overflow-hidden">
                 <img
                   src={editingProject.image || '/projects/project-1.webp'}
                   alt={editingProject.title || 'Project'}
                   className="w-full h-full object-cover"
                 />
                 {editingProject.featured && (
-                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#22D3EE] text-black flex items-center gap-1 shadow-lg">
-                    <Star className="w-3 h-3 fill-black" />
-                    <span>Featured</span>
+                  <div className="absolute top-3 left-3">
+                    <GlassBadge variant="accent">Featured</GlassBadge>
                   </div>
                 )}
-                <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-mono bg-black/70 backdrop-blur-md text-white border border-white/10">
+                <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-mono bg-black/65 backdrop-blur-md text-white border border-white/15">
                   {editingProject.category || 'Full Stack'}
                 </div>
               </div>
 
               <div className="p-5 space-y-3">
-                <h4 className="font-extrabold text-base">{editingProject.title || 'Project Title'}</h4>
-                <p className="text-xs opacity-75 line-clamp-2">{editingProject.tagline || 'Project tagline overview...'}</p>
+                <h3 className="font-bold text-base text-[var(--text-primary)]">
+                  {editingProject.title || 'Project Title'}
+                </h3>
+                <p className="text-xs text-[var(--text-secondary)] line-clamp-2">
+                  {editingProject.tagline || 'Project tagline overview...'}
+                </p>
 
                 <div className="flex flex-wrap gap-1.5 pt-1">
-                  {techStackInput.split(',').slice(0, 4).map((tech, i) => (
-                    <span key={i} className="px-2 py-0.5 rounded-md text-[10px] font-mono border border-white/10 bg-white/5">
-                      {tech.trim()}
-                    </span>
-                  ))}
+                  {techStackInput
+                    .split(',')
+                    .map((t) => t.trim())
+                    .filter(Boolean)
+                    .slice(0, 4)
+                    .map((tech, i) => (
+                      <GlassBadge key={i} variant="default">
+                        {tech}
+                      </GlassBadge>
+                    ))}
                 </div>
 
-                <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
-                  <span className="text-emerald-400 font-semibold">{editingProject.status || 'Live'}</span>
-                  <div className="flex items-center gap-2">
-                    {editingProject.github_url && <Github className="w-4 h-4 opacity-70" />}
-                    {editingProject.live_url && <ExternalLink className="w-4 h-4 opacity-70" />}
+                <div className="pt-3 border-t border-[var(--divider-subtle)] flex items-center justify-between text-xs">
+                  <span className="font-semibold text-[var(--status-success)]">
+                    {editingProject.status || 'Live'}
+                  </span>
+                  <div className="flex items-center gap-2 text-[var(--text-muted)]">
+                    {editingProject.github_url && <Github className="w-4 h-4" />}
+                    {editingProject.live_url && <ExternalLink className="w-4 h-4" />}
                   </div>
                 </div>
               </div>
-            </div>
+            </GlassCard>
           </div>
         </div>
       )}
 
-      {/* Projects List Grid */}
+      {/* Projects Grid */}
       <div className="space-y-4">
-        <div className="flex items-center justify-between text-xs opacity-70 font-semibold">
-          <span>{projects.length} Total Projects Configured</span>
-          <span>Order / Status Controls</span>
+        <div className="flex items-center justify-between text-xs text-[var(--text-muted)] font-medium">
+          <span className="lg-tabular">{projects.length} projects configured</span>
+          <span>Order &amp; status controls</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {projects.map((project, idx) => (
-            <div
-              key={project.id}
-              className={`p-5 rounded-3xl border transition-all flex flex-col justify-between ${
-                isDark
-                  ? 'bg-[#0A0A0C] border-white/10 hover:border-white/20'
-                  : 'bg-white border-slate-200 hover:border-slate-300'
-              }`}
-            >
-              <div>
-                <div className="flex items-start justify-between gap-3 mb-3">
-                  <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-xl overflow-hidden border border-white/10 shrink-0 bg-black/40">
+            <GlassCard key={project.id} className="p-5 flex flex-col justify-between gap-4">
+              <div className="space-y-3">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-12 h-12 rounded-xl overflow-hidden border border-[var(--border-subtle)] shrink-0 bg-[var(--bg-secondary)]">
                       <img src={project.image} alt={project.title} className="w-full h-full object-cover" />
                     </div>
-                    <div>
-                      <h3 className="font-extrabold text-sm">{project.title}</h3>
+                    <div className="min-w-0">
+                      <h3 className="font-bold text-sm text-[var(--text-primary)] truncate">{project.title}</h3>
                       <div className="flex items-center gap-2 mt-0.5">
-                        <span className="text-[10px] font-mono opacity-60">{project.category}</span>
-                        {project.featured && (
-                          <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-amber-400/20 text-amber-400 border border-amber-400/30">
-                            Featured
-                          </span>
-                        )}
+                        <span className="text-[11px] font-mono text-[var(--text-muted)]">{project.category}</span>
+                        {project.featured && <GlassBadge variant="accent">Featured</GlassBadge>}
                       </div>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-1 shrink-0">
                     <button
                       onClick={() => handleMoveOrder(idx, 'up')}
                       disabled={idx === 0}
-                      className="p-1 rounded-lg border border-white/10 disabled:opacity-30 cursor-pointer"
+                      className="p-1.5 rounded-lg border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] disabled:opacity-30 cursor-pointer"
                       title="Move Up"
                     >
-                      <ArrowUp className="w-3 h-3" />
+                      <ArrowUp className="w-3.5 h-3.5" />
                     </button>
                     <button
                       onClick={() => handleMoveOrder(idx, 'down')}
                       disabled={idx === projects.length - 1}
-                      className="p-1 rounded-lg border border-white/10 disabled:opacity-30 cursor-pointer"
+                      className="p-1.5 rounded-lg border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] disabled:opacity-30 cursor-pointer"
                       title="Move Down"
                     >
-                      <ArrowDown className="w-3 h-3" />
+                      <ArrowDown className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>
 
-                <p className={`text-xs line-clamp-2 mb-3 ${isDark ? 'text-zinc-400' : 'text-slate-600'}`}>
+                <p className="text-xs text-[var(--text-secondary)] line-clamp-2">
                   {project.tagline || project.description}
                 </p>
 
-                <div className="flex flex-wrap gap-1 mb-4">
+                <div className="flex flex-wrap gap-1.5">
                   {(project.techStack || project.tech_stack || []).slice(0, 4).map((tech: string, i: number) => (
-                    <span key={i} className="px-2 py-0.5 rounded-md text-[10px] font-mono border border-white/10 bg-white/5">
+                    <GlassBadge key={i} variant="default">
                       {tech}
-                    </span>
+                    </GlassBadge>
                   ))}
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-white/10 flex items-center justify-between">
+              <div className="pt-3 border-t border-[var(--divider-subtle)] flex items-center justify-between">
                 <button
                   onClick={(e) => handleToggleFeatured(project, e)}
-                  className={`text-[11px] font-bold flex items-center gap-1 cursor-pointer ${
-                    project.featured ? 'text-amber-400' : 'opacity-50 hover:opacity-100'
+                  className={`text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer ${
+                    project.featured ? 'text-[var(--accent-primary)]' : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                   }`}
                 >
-                  <Star className={`w-3.5 h-3.5 ${project.featured ? 'fill-amber-400' : ''}`} />
+                  <Star className={`w-3.5 h-3.5 ${project.featured ? 'fill-current' : ''}`} />
                   <span>{project.featured ? 'Featured' : 'Mark Featured'}</span>
                 </button>
 
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => handleStartEdit(project)}
-                    className="p-1.5 rounded-xl border border-white/10 hover:bg-white/10 text-inherit cursor-pointer"
+                    className="p-1.5 rounded-xl border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-glass-tier-1)] cursor-pointer"
                     title="Edit project"
                   >
                     <Edit2 className="w-3.5 h-3.5" />
                   </button>
                   <button
                     onClick={() => handleDelete(project.id, project.title)}
-                    className="p-1.5 rounded-xl border border-rose-500/20 text-rose-400 hover:bg-rose-500/10 cursor-pointer"
+                    className="p-1.5 rounded-xl border border-[var(--border-subtle)] text-[var(--status-danger)] hover:opacity-80 cursor-pointer"
                     title="Delete project"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
-            </div>
+            </GlassCard>
           ))}
         </div>
       </div>

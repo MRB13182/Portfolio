@@ -109,14 +109,14 @@ export const AdminResumePage: React.FC = () => {
       {/* Header */}
       <div className={`p-6 sm:p-8 rounded-3xl border relative overflow-hidden backdrop-blur-xl ${
         isDark
-          ? 'bg-gradient-to-br from-[#0B0B0F] via-[#050505] to-[#121008] border-[rgba(212,175,55,0.25)]'
+          ? 'lg-glass-tier-2 border-[var(--border-subtle)]'
           : 'bg-gradient-to-br from-white via-slate-50 to-cyan-50/40 border-slate-200'
       }`}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-2">
               <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-widest border ${
-                isDark ? 'bg-[#00E5FF]/10 text-[#00E5FF] border-[#00E5FF]/30' : 'bg-cyan-50 text-[#0097A7] border-[#00E5FF]/30'
+                isDark ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] border-[var(--accent-border)]' : 'bg-cyan-50 text-[var(--accent-primary)] border-[var(--accent-border)]'
               }`}>
                 Document Management
               </span>
@@ -137,18 +137,18 @@ export const AdminResumePage: React.FC = () => {
             
             {/* Upload Box */}
             <div className={`p-6 rounded-2xl border backdrop-blur-xl space-y-5 ${
-              isDark ? 'bg-[#0A0A0E]/80 border-white/10' : 'bg-white/90 border-slate-200'
+              isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--border-subtle)]' : 'bg-white/90 border-slate-200'
             }`}>
-              <h2 className="text-sm font-bold uppercase tracking-wider flex items-center gap-2 text-[#00E5FF]">
+              <h2 className="text-sm font-bold uppercase tracking-wider flex items-center gap-2 text-[var(--accent-primary)]">
                 <Upload className="w-4 h-4" /> Upload / Replace PDF Resume
               </h2>
 
               <div className={`border-2 border-dashed rounded-2xl p-8 text-center transition-all ${
                 isDark 
-                  ? 'border-white/15 hover:border-[#00E5FF]/50 bg-black/30' 
-                  : 'border-slate-300 hover:border-[#00E5FF]/60 bg-slate-50/50'
+                  ? 'border-white/15 hover:border-[var(--accent-border)] bg-black/30' 
+                  : 'border-slate-300 hover:border-[var(--accent-border)] bg-slate-50/50'
               }`}>
-                <FileText className="w-12 h-12 mx-auto text-[#00E5FF] mb-3 opacity-80" />
+                <FileText className="w-12 h-12 mx-auto text-[var(--accent-primary)] mb-3 opacity-80" />
                 <h3 className="text-sm font-bold mb-1">
                   {resumeUrl ? 'Replace Current Resume PDF' : 'Upload New Resume PDF'}
                 </h3>
@@ -159,8 +159,8 @@ export const AdminResumePage: React.FC = () => {
                 <div className="flex flex-wrap items-center justify-center gap-3">
                   <label className={`px-5 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 cursor-pointer transition-all shadow-md ${
                     isDark
-                      ? 'bg-gradient-to-r from-[#00E5FF] to-[#8B5CF6] text-black hover:opacity-90'
-                      : 'bg-gradient-to-r from-[#00E5FF] to-[#8B5CF6] text-black hover:opacity-90'
+                      ? 'bg-[var(--accent-primary)] text-white hover:opacity-90 hover:opacity-90'
+                      : 'bg-[var(--accent-primary)] text-white hover:opacity-90 hover:opacity-90'
                   }`}>
                     <Upload className="w-4 h-4" />
                     <span>{isUploading ? 'Processing File...' : 'Choose PDF File'}</span>
@@ -198,8 +198,8 @@ export const AdminResumePage: React.FC = () => {
                   placeholder="https://... or /resume.pdf"
                   className={`w-full px-4 py-2.5 rounded-xl border text-xs font-mono transition-all ${
                     isDark
-                      ? 'bg-black/50 border-white/10 text-white focus:border-[#00E5FF]'
-                      : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[#00E5FF]'
+                      ? 'bg-black/50 border-[var(--border-subtle)] text-white focus:border-[var(--accent-border)]'
+                      : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[var(--accent-border)]'
                   }`}
                 />
               </div>
@@ -207,14 +207,14 @@ export const AdminResumePage: React.FC = () => {
 
             {/* Download Button Control Panel */}
             <div className={`p-6 rounded-2xl border backdrop-blur-xl space-y-5 ${
-              isDark ? 'bg-[#0A0A0E]/80 border-white/10' : 'bg-white/90 border-slate-200'
+              isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--border-subtle)]' : 'bg-white/90 border-slate-200'
             }`}>
-              <h2 className="text-sm font-bold uppercase tracking-wider flex items-center gap-2 text-[#00E5FF]">
+              <h2 className="text-sm font-bold uppercase tracking-wider flex items-center gap-2 text-[var(--accent-primary)]">
                 <Download className="w-4 h-4" /> Download Button Control
               </h2>
 
               {/* Toggle Download Button */}
-              <div className="flex items-center justify-between p-4 rounded-xl border border-white/10 bg-white/5">
+              <div className="flex items-center justify-between p-4 rounded-xl border border-[var(--border-subtle)] bg-white/5">
                 <div>
                   <h4 className="text-xs font-bold font-mono">Enable Public Download Button</h4>
                   <p className="text-[11px] opacity-60">
@@ -227,7 +227,7 @@ export const AdminResumePage: React.FC = () => {
                   className="text-2xl transition-transform active:scale-95"
                 >
                   {downloadEnabled ? (
-                    <ToggleRight className="w-9 h-9 text-[#00E5FF]" />
+                    <ToggleRight className="w-9 h-9 text-[var(--accent-primary)]" />
                   ) : (
                     <ToggleLeft className="w-9 h-9 opacity-40" />
                   )}
@@ -246,8 +246,8 @@ export const AdminResumePage: React.FC = () => {
                   placeholder="e.g. Moshiur_Rahman_Resume_2026.pdf"
                   className={`w-full px-4 py-2.5 rounded-xl border text-sm font-medium transition-all ${
                     isDark
-                      ? 'bg-black/50 border-white/10 text-white focus:border-[#00E5FF]'
-                      : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[#00E5FF]'
+                      ? 'bg-black/50 border-[var(--border-subtle)] text-white focus:border-[var(--accent-border)]'
+                      : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[var(--accent-border)]'
                   }`}
                 />
               </div>
@@ -264,8 +264,8 @@ export const AdminResumePage: React.FC = () => {
                   placeholder="e.g. ATS-Optimized Executive Edition"
                   className={`w-full px-4 py-2.5 rounded-xl border text-sm font-medium transition-all ${
                     isDark
-                      ? 'bg-black/50 border-white/10 text-white focus:border-[#00E5FF]'
-                      : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[#00E5FF]'
+                      ? 'bg-black/50 border-[var(--border-subtle)] text-white focus:border-[var(--accent-border)]'
+                      : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[var(--accent-border)]'
                   }`}
                 />
               </div>
@@ -276,11 +276,11 @@ export const AdminResumePage: React.FC = () => {
                   disabled={isSaving}
                   className={`px-5 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 cursor-pointer transition-all ${
                     isDark
-                      ? 'bg-white/10 border border-white/20 hover:border-[#00E5FF] text-white'
+                      ? 'bg-white/10 border border-white/20 hover:border-[var(--accent-border)] text-white'
                       : 'bg-slate-900 text-white hover:bg-slate-800'
                   }`}
                 >
-                  <Save className="w-3.5 h-3.5 text-[#00E5FF]" />
+                  <Save className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
                   <span>{isSaving ? 'Saving...' : 'Save Settings'}</span>
                 </button>
               </div>
@@ -292,10 +292,10 @@ export const AdminResumePage: React.FC = () => {
         {/* Right Col: Live Status & Preview Card */}
         <div className="space-y-6">
           <div className={`p-6 rounded-2xl border backdrop-blur-xl space-y-4 ${
-            isDark ? 'bg-[#0A0A0E]/80 border-white/10' : 'bg-white/90 border-slate-200'
+            isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--border-subtle)]' : 'bg-white/90 border-slate-200'
           }`}>
             <h3 className="text-xs font-bold uppercase tracking-wider font-mono opacity-80 flex items-center gap-2">
-              <Eye className="w-3.5 h-3.5 text-[#00E5FF]" /> Current Resume Status
+              <Eye className="w-3.5 h-3.5 text-[var(--accent-primary)]" /> Current Resume Status
             </h3>
 
             {resumeUrl ? (
@@ -311,13 +311,13 @@ export const AdminResumePage: React.FC = () => {
                 </div>
 
                 <div className="space-y-2 text-xs font-mono">
-                  <div className="flex justify-between py-1.5 border-b border-white/10">
+                  <div className="flex justify-between py-1.5 border-b border-[var(--border-subtle)]">
                     <span className="opacity-60">Status:</span>
                     <span className="text-emerald-400 font-bold">Ready for Download</span>
                   </div>
-                  <div className="flex justify-between py-1.5 border-b border-white/10">
+                  <div className="flex justify-between py-1.5 border-b border-[var(--border-subtle)]">
                     <span className="opacity-60">Button:</span>
-                    <span className={downloadEnabled ? 'text-[#00E5FF]' : 'text-rose-400'}>
+                    <span className={downloadEnabled ? 'text-[var(--accent-primary)]' : 'text-rose-400'}>
                       {downloadEnabled ? 'Enabled' : 'Disabled'}
                     </span>
                   </div>
@@ -334,7 +334,7 @@ export const AdminResumePage: React.FC = () => {
                   rel="noreferrer"
                   className={`w-full py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2 border transition-all ${
                     isDark
-                      ? 'bg-gradient-to-r from-[#00E5FF]/20 to-[#8B5CF6]/20 border-[#00E5FF]/40 text-[#00E5FF] hover:bg-[#00E5FF]/30'
+                      ? 'bg-gradient-to-r from-[var(--accent-primary)]/20 to-[var(--accent-secondary)]/20 border-[var(--accent-border)] text-[var(--accent-primary)] hover:bg-[var(--accent-soft)]'
                       : 'bg-cyan-50 border-cyan-300 text-cyan-800 hover:bg-cyan-100'
                   }`}
                 >

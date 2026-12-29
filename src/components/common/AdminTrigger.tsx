@@ -119,22 +119,14 @@ export const AdminTrigger: React.FC<AdminTriggerProps> = ({ className = '', onNa
           scale: 0.94,
           transition: { duration: 0.15 },
         }}
-        className={`group relative w-[32px] h-[32px] rounded-[10px] flex items-center justify-center cursor-pointer transition-all duration-300 backdrop-blur-md opacity-70 hover:opacity-100 focus:outline-none ${
-          isDark
-            ? 'bg-[#121217]/80 border border-white/10 text-[#00E5FF] hover:border-[#00E5FF]/60 hover:shadow-[0_0_15px_rgba(0,229,255,0.4)] hover:text-[#00E5FF]'
-            : 'bg-white/80 border border-slate-200 text-[#00E5FF] hover:border-[#00E5FF] hover:shadow-[0_0_15px_rgba(0,229,255,0.3)] hover:text-[#00B8D4]'
-        } ${isPressing ? 'opacity-100 scale-105' : ''}`}
+        className={`group relative w-[32px] h-[32px] rounded-[10px] flex items-center justify-center cursor-pointer transition-all duration-300 backdrop-blur-md opacity-70 hover:opacity-100 focus:outline-none border border-[var(--border-subtle)] bg-[var(--surface-glass-tier-2)] text-[var(--accent-primary)] hover:border-[var(--accent-border)] ${isPressing ? 'opacity-100 scale-105' : ''}`}
       >
         {/* Subtle interior light reflection */}
         <div
-          className={`absolute inset-0 rounded-[9px] pointer-events-none transition-opacity duration-300 ${
-            isDark
-              ? 'bg-gradient-to-tr from-[#8B5CF6]/15 via-transparent to-[#00E5FF]/20 opacity-60 group-hover:opacity-100'
-              : 'bg-gradient-to-tr from-[#8B5CF6]/10 via-[rgba(255,255,255,0.2)] to-[#00E5FF]/20 opacity-70 group-hover:opacity-100'
-          }`}
+          className="absolute inset-0 rounded-[9px] pointer-events-none transition-opacity duration-300 bg-gradient-to-tr from-[var(--accent-soft)] via-transparent to-[var(--accent-soft)] opacity-60 group-hover:opacity-100"
         />
 
-        {/* Minimal Luxury Cyber-Security Shield Icon with Keyhole Lock Hole */}
+        {/* Security Shield Icon */}
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -143,7 +135,6 @@ export const AdminTrigger: React.FC<AdminTriggerProps> = ({ className = '', onNa
             isPressing ? 'scale-110' : ''
           }`}
         >
-          {/* Shield Outline */}
           <path
             d="M12 2.75L4.5 5.75V11.25C4.5 16.5 7.7 20.65 12 22C16.3 20.65 19.5 16.5 19.5 11.25V5.75L12 2.75Z"
             stroke="currentColor"
@@ -151,8 +142,6 @@ export const AdminTrigger: React.FC<AdminTriggerProps> = ({ className = '', onNa
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-
-          {/* Precision Lock Keyhole */}
           <path
             d="M12 8.75C11.17 8.75 10.5 9.42 10.5 10.25C10.5 10.84 10.84 11.35 11.33 11.59L11 14H13L12.67 11.59C13.16 11.35 13.5 10.84 13.5 10.25C13.5 9.42 12.83 8.75 12 8.75Z"
             fill="currentColor"
@@ -170,7 +159,7 @@ export const AdminTrigger: React.FC<AdminTriggerProps> = ({ className = '', onNa
               cy="18"
               r="16"
               fill="none"
-              stroke="#00E5FF"
+              stroke="var(--accent-primary)"
               strokeWidth="1.5"
               strokeDasharray={100}
               strokeDashoffset={100 - 100 * pressProgress}
@@ -186,9 +175,7 @@ export const AdminTrigger: React.FC<AdminTriggerProps> = ({ className = '', onNa
             initial={{ opacity: 0.3, scale: 0.9 }}
             animate={{ opacity: [0.3, 0.7, 0.3], scale: [0.95, 1.25, 0.95] }}
             transition={{ duration: 0.8, repeat: Infinity, ease: 'easeInOut' }}
-            className={`absolute inset-0 rounded-[10px] pointer-events-none ${
-              isDark ? 'bg-[#00E5FF]/25 blur-[6px]' : 'bg-[#00E5FF]/30 blur-[6px]'
-            }`}
+            className="absolute inset-0 rounded-[10px] pointer-events-none bg-[var(--accent-soft)] blur-[6px]"
           />
         )}
       </motion.button>

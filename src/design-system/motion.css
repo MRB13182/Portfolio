@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Liquid Glass Design System — Motion & Transitions
+   GPU-friendly transforms, subtle easing, reduced-motion safe
+   ========================================================================== */
+
+:root {
+  --ease-glass: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 420ms;
+}
+
+.lg-interactive-card {
+  transition:
+    transform var(--duration-base) var(--ease-glass),
+    box-shadow var(--duration-base) var(--ease-glass),
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lg-interactive-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-border);
+  }
+
+  .lg-image-zoom {
+    transition: transform var(--duration-slow) var(--ease-glass);
+  }
+
+  .group:hover .lg-image-zoom {
+    transform: scale(1.035);
+  }
+}
+
+.lg-interactive-card:active {
+  transform: translateY(-1px) scale(0.995);
+}
+
+/* Marquee animation for skill ticker if needed */
+@keyframes lg-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-lg-marquee {
+  animation: lg-marquee 32s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .lg-interactive-card:hover,
+  .group:hover .lg-image-zoom {
+    transform: none !important;
+  }
+}

@@ -55,11 +55,11 @@ export const websiteSettings: WebsiteSettingsConfig = {
   faviconUrl: '/favicon.ico',
   ogImageUrl: '/og-image.png',
   contactEmail: 'borshonsweb@gmail.com',
-  activeTheme: 'dual',
+  activeTheme: 'light',
   colors: {
-    primary: '#00E5FF',
-    secondary: '#8B5CF6',
-    accent: '#00E5FF',
+    primary: '#5B6AD6',
+    secondary: '#8A98FA',
+    accent: '#5B6AD6',
   },
   hero: {
     greeting: 'Hello, I am',

@@ -1,22 +1,28 @@
 import React, { useState } from 'react';
-import { useTheme } from '../context/ThemeContext';
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Send,
+  CheckCircle2,
+  Copy,
+  Check,
+  AlertCircle,
+} from 'lucide-react';
 import { usePortfolioData } from '../context/DataContext';
 import { portfolioConfig } from '../config/portfolio';
 import { useToast } from '../context/ToastContext';
-import {
-  Mail, Phone, MapPin, Send, MessageSquare, CheckCircle2,
-  Github, Linkedin, Twitter, ArrowUpRight
-} from 'lucide-react';
+import { messageService } from '../services/messageService';
+import { GlassCard, GlassPanel, GlassInput, GlassTextarea, GlassButton } from '../components/ui';
 
 export const ContactPage: React.FC = () => {
-  const { isNeon } = useTheme();
   const { profile } = usePortfolioData();
-  const { addToast } = useToast();
+  const { showToast } = useToast();
 
-  const fullName = profile?.name || portfolioConfig.personal.name || (isNeon ? 'Abdullah Tariq' : 'Aarav Singh');
-  const email = profile?.email || portfolioConfig.personal.email || 'borshonsweb@gmail.com';
-  const phone = profile?.phone || portfolioConfig.personal.phone || '+880 1700-000000';
-  const location = profile?.location || portfolioConfig.personal.location || 'Dhaka, Bangladesh (Available Worldwide)';
+  const email = profile?.email || portfolioConfig.personal.email;
+  const phone = profile?.phone || portfolioConfig.personal.phone;
+  const location = profile?.location || portfolioConfig.personal.location;
+  const availability = profile?.availability_status || portfolioConfig.personal.availabilityStatus;
 
   const [formData, setFormData] = useState({
     name: '',
@@ -26,278 +32,228 @@ export const ContactPage: React.FC = () => {
   });
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleCopy = async (value: string, key: string) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedKey(key);
+      showToast('Copied to clipboard', { type: 'success', message: value, duration: 2500 });
+      setTimeout(() => setCopiedKey(null), 2000);
+    } catch {
+      showToast('Unable to copy automatically', { type: 'error' });
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMsg(null);
+
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
-      addToast('Please fill in all required fields.', 'error');
+      setErrorMsg('Please complete your name, email address, and message.');
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email.trim())) {
+      setErrorMsg('Please enter a valid email address.');
       return;
     }
 
     setSubmitting(true);
-    setTimeout(() => {
-      setSubmitting(false);
+    try {
+      await messageService.create({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        subject: formData.subject.trim() || 'Portfolio Inquiry',
+        message: formData.message.trim(),
+      });
       setSubmitted(true);
-      addToast('Your message has been sent successfully! I will get back to you shortly.', 'success');
       setFormData({ name: '', email: '', subject: '', message: '' });
-    }, 800);
+      showToast('Message sent', {
+        type: 'success',
+        message: 'Thanks for reaching out. I will reply as soon as possible.',
+      });
+    } catch (err: any) {
+      const msg = err?.message || 'Could not send your message right now. Please try again.';
+      setErrorMsg(msg);
+      showToast('Submission failed', { type: 'error', message: msg });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-20">
-      
-      {/* Page Header */}
-      <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
-        <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-3 border ${
-          isNeon
-            ? 'bg-white text-[#10110F] border-[#E6E8E1]'
-            : 'apple-glass-pill-lavender text-[#493A70]'
-        }`}>
-          {isNeon ? (
-            <span className="w-2 h-2 rounded-full bg-[#B7F32B]" />
-          ) : (
-            <MessageSquare className="w-3.5 h-3.5 text-[#6D28D9]" />
-          )}
-          <span className="font-mono uppercase tracking-wider text-[11px]">
-            LET'S CONNECT
-          </span>
-        </div>
-
-        <h1 className={`font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight mb-4 ${
-          isNeon ? 'text-[#10110F]' : 'text-[#172B4D]'
-        }`}>
-          Have a Project in Mind?<br />
-          <span className={
-            isNeon 
-              ? 'italic font-normal underline decoration-[#B7F32B] decoration-4 underline-offset-4' 
-              : 'text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] via-[#4F46E5] to-[#6D28D9]'
-          }>
-            Let's Talk.
-          </span>
-        </h1>
-
-        <p className={`text-sm sm:text-base leading-relaxed ${
-          isNeon ? 'text-[#686B65]' : 'text-[#657B98]'
-        }`}>
-          Whether you're looking to build an AI product, redesign an application, or discuss technical opportunities, I'm just a message away.
+    <div className="lg-container max-w-5xl py-10 sm:py-16 space-y-12">
+      <div className="text-center max-w-2xl mx-auto space-y-3">
+        <p className="lg-eyebrow">Contact</p>
+        <h1 className="lg-h1">Let&apos;s work together</h1>
+        <p className="lg-body-lg">
+          Have a project in mind, a role to discuss, or a technical question? Send a message directly.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start max-w-6xl mx-auto">
-        
-        {/* Left Column: Direct Contact Info Cards */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        {/* Direct Info */}
         <div className="lg:col-span-5 space-y-4">
-          
-          {/* Contact Information (Ice Blue Liquid Glass Card) */}
-          <div className={`p-6 sm:p-7 rounded-3xl border ${
-            isNeon
-              ? 'bg-white border-[#E6E8E1] shadow-xs'
-              : 'apple-glass-blue text-[#172B4D]'
-          }`}>
-            <h2 className={`font-display font-bold text-lg mb-4 ${isNeon ? 'text-[#10110F]' : 'text-[#172B4D]'}`}>
-              Contact Information
-            </h2>
+          <GlassCard tier={2} className="space-y-5">
+            <h2 className="text-base font-bold text-[var(--text-primary)]">Direct Channels</h2>
 
-            <div className="space-y-4">
-              <a 
-                href={`mailto:${email}`}
-                className="flex items-center gap-3.5 group cursor-pointer"
-              >
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors border ${
-                  isNeon
-                    ? 'bg-[#F7F8F5] border-transparent text-[#10110F] group-hover:bg-[#B7F32B]'
-                    : 'apple-glass-subtle text-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white'
-                }`}>
+            <div className="flex items-center justify-between gap-3">
+              <a href={`mailto:${email}`} className="flex items-center gap-3 min-w-0 group">
+                <div className="w-10 h-10 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center shrink-0">
                   <Mail className="w-4 h-4" />
                 </div>
-                <div>
-                  <div className={`text-[11px] font-mono ${isNeon ? 'text-[#686B65]' : 'text-[#657B98]'}`}>Email Address</div>
-                  <div className={`text-xs sm:text-sm font-semibold truncate ${isNeon ? 'text-[#10110F]' : 'text-[#172B4D]'}`}>
+                <div className="min-w-0">
+                  <div className="text-[11px] font-medium text-[var(--text-muted)]">Email</div>
+                  <div className="text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] truncate transition-colors">
                     {email}
                   </div>
                 </div>
               </a>
-
-              <a 
-                href={`tel:${phone.replace(/\s+/g, '')}`}
-                className="flex items-center gap-3.5 group cursor-pointer"
+              <button
+                type="button"
+                onClick={() => handleCopy(email, 'email')}
+                aria-label="Copy email address"
+                className="p-2 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)] cursor-pointer shrink-0"
               >
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors border ${
-                  isNeon
-                    ? 'bg-[#F7F8F5] border-transparent text-[#10110F] group-hover:bg-[#B7F32B]'
-                    : 'apple-glass-subtle text-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white'
-                }`}>
+                {copiedKey === 'email' ? (
+                  <Check className="w-4 h-4 text-[var(--status-success)]" />
+                ) : (
+                  <Copy className="w-4 h-4" />
+                )}
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between gap-3">
+              <a
+                href={`tel:${phone.replace(/\s+/g, '')}`}
+                className="flex items-center gap-3 min-w-0 group"
+              >
+                <div className="w-10 h-10 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center shrink-0">
                   <Phone className="w-4 h-4" />
                 </div>
-                <div>
-                  <div className={`text-[11px] font-mono ${isNeon ? 'text-[#686B65]' : 'text-[#657B98]'}`}>Phone / WhatsApp</div>
-                  <div className={`text-xs sm:text-sm font-semibold truncate ${isNeon ? 'text-[#10110F]' : 'text-[#172B4D]'}`}>
+                <div className="min-w-0">
+                  <div className="text-[11px] font-medium text-[var(--text-muted)]">
+                    Phone / WhatsApp
+                  </div>
+                  <div className="text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] truncate transition-colors">
                     {phone}
                   </div>
                 </div>
               </a>
+              <button
+                type="button"
+                onClick={() => handleCopy(phone, 'phone')}
+                aria-label="Copy phone number"
+                className="p-2 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)] cursor-pointer shrink-0"
+              >
+                {copiedKey === 'phone' ? (
+                  <Check className="w-4 h-4 text-[var(--status-success)]" />
+                ) : (
+                  <Copy className="w-4 h-4" />
+                )}
+              </button>
+            </div>
 
-              <div className="flex items-center gap-3.5">
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border ${
-                  isNeon
-                    ? 'bg-[#F7F8F5] border-transparent text-[#10110F]'
-                    : 'apple-glass-subtle-lavender text-[#493A70]'
-                }`}>
-                  <MapPin className="w-4 h-4" />
-                </div>
-                <div>
-                  <div className={`text-[11px] font-mono ${isNeon ? 'text-[#686B65]' : 'text-[#657B98]'}`}>Location</div>
-                  <div className={`text-xs sm:text-sm font-semibold ${isNeon ? 'text-[#10110F]' : 'text-[#172B4D]'}`}>
-                    {location}
-                  </div>
-                </div>
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center shrink-0">
+                <MapPin className="w-4 h-4" />
+              </div>
+              <div>
+                <div className="text-[11px] font-medium text-[var(--text-muted)]">Location</div>
+                <div className="text-sm font-semibold text-[var(--text-primary)]">{location}</div>
               </div>
             </div>
-          </div>
+          </GlassCard>
 
-          {/* Availability Card (Lavender Liquid Glass) */}
-          <div className={`p-6 rounded-3xl border ${
-            isNeon
-              ? 'bg-[#11130F] text-white border-white/10 shadow-lg'
-              : 'apple-glass-lavender text-[#493A70]'
-          }`}>
-            <div className="flex items-center gap-2 mb-2">
-              <span className={`w-2.5 h-2.5 rounded-full animate-pulse ${isNeon ? 'bg-[#B7F32B]' : 'bg-[#7C3AED]'}`} />
-              <span className={`text-xs font-bold uppercase tracking-wider ${isNeon ? 'text-[#B7F32B]' : 'text-[#493A70]'}`}>
-                Current Availability
+          <GlassCard tier={2} className="space-y-2">
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[var(--status-success)]" aria-hidden="true" />
+              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
+                Availability
               </span>
             </div>
-            <p className={`text-xs sm:text-sm leading-relaxed ${isNeon ? 'text-slate-200' : 'text-[#172B4D]/85'}`}>
-              Open to full-time engineering roles, high-impact freelance products, and AI technical consulting.
-            </p>
-          </div>
-
+            <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{availability}</p>
+          </GlassCard>
         </div>
 
-        {/* Right Column: Interactive Form (Frosted Milky White Liquid Glass Panel) */}
+        {/* Real Supabase Form */}
         <div className="lg:col-span-7">
-          <div className={`p-6 sm:p-10 rounded-3xl border ${
-            isNeon
-              ? 'bg-white border-[#E6E8E1] shadow-lg'
-              : 'apple-glass-white text-[#172B4D]'
-          }`}>
+          <GlassPanel tier={1}>
             {submitted ? (
               <div className="text-center py-10 space-y-4">
-                <div className={`w-14 h-14 rounded-full flex items-center justify-center mx-auto border ${
-                  isNeon ? 'bg-[#B7F32B]/20 border-transparent text-[#10110F]' : 'apple-glass-subtle-blue text-[#2563EB]'
-                }`}>
-                  <CheckCircle2 className="w-8 h-8" />
+                <div className="w-14 h-14 rounded-full bg-[var(--status-success-bg)] text-[var(--status-success)] flex items-center justify-center mx-auto">
+                  <CheckCircle2 className="w-7 h-7" />
                 </div>
-                <h3 className={`font-display font-bold text-2xl ${isNeon ? 'text-[#10110F]' : 'text-[#172B4D]'}`}>
-                  Message Received!
-                </h3>
-                <p className={`text-xs sm:text-sm max-w-sm mx-auto ${isNeon ? 'text-[#686B65]' : 'text-[#657B98]'}`}>
-                  Thank you for reaching out. I usually reply within 24 hours.
+                <h2 className="text-2xl font-bold text-[var(--text-primary)]">Message received</h2>
+                <p className="text-sm text-[var(--text-secondary)] max-w-sm mx-auto">
+                  Thank you for reaching out. Your inquiry has been saved and I will respond shortly.
                 </p>
-                <button
-                  type="button"
-                  onClick={() => setSubmitted(false)}
-                  className={`px-5 py-2.5 rounded-full text-xs font-bold transition active:scale-95 ${
-                    isNeon ? 'bg-[#10110F] text-white hover:bg-black' : 'apple-glass-btn-primary text-white'
-                  }`}
-                >
+                <GlassButton onClick={() => setSubmitted(false)} variant="secondary">
                   Send Another Message
-                </button>
+                </GlassButton>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+                {errorMsg && (
+                  <div
+                    role="alert"
+                    className="flex items-start gap-2.5 p-3.5 rounded-xl bg-[var(--status-error-bg)] border border-[var(--status-error-border)] text-xs sm:text-sm text-[var(--status-error)]"
+                  >
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>{errorMsg}</span>
+                  </div>
+                )}
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className={`block text-xs font-bold mb-1.5 ${isNeon ? 'text-[#10110F]' : 'text-[#172B4D]'}`}>
-                      Your Name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="Jane Doe"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className={`w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm border outline-none transition ${
-                        isNeon
-                          ? 'bg-[#F7F8F5] border-[#E6E8E1] focus:border-[#10110F]'
-                          : 'apple-glass-input'
-                      }`}
-                    />
-                  </div>
-
-                  <div>
-                    <label className={`block text-xs font-bold mb-1.5 ${isNeon ? 'text-[#10110F]' : 'text-[#172B4D]'}`}>
-                      Your Email *
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      placeholder="jane@example.com"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className={`w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm border outline-none transition ${
-                        isNeon
-                          ? 'bg-[#F7F8F5] border-[#E6E8E1] focus:border-[#10110F]'
-                          : 'apple-glass-input'
-                      }`}
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className={`block text-xs font-bold mb-1.5 ${isNeon ? 'text-[#10110F]' : 'text-[#172B4D]'}`}>
-                    Subject / Project Type
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Web App, AI Feature, Full-Stack Product..."
-                    value={formData.subject}
-                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    className={`w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm border outline-none transition ${
-                      isNeon
-                        ? 'bg-[#F7F8F5] border-[#E6E8E1] focus:border-[#10110F]'
-                        : 'apple-glass-input'
-                    }`}
-                  />
-                </div>
-
-                <div>
-                  <label className={`block text-xs font-bold mb-1.5 ${isNeon ? 'text-[#10110F]' : 'text-[#172B4D]'}`}>
-                    Message *
-                  </label>
-                  <textarea
+                  <GlassInput
+                    label="Full Name *"
+                    placeholder="Your name"
                     required
-                    rows={4}
-                    placeholder="Tell me about your project, timeline, and goals..."
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className={`w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm border outline-none transition resize-none ${
-                      isNeon
-                        ? 'bg-[#F7F8F5] border-[#E6E8E1] focus:border-[#10110F]'
-                        : 'apple-glass-input'
-                    }`}
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  />
+                  <GlassInput
+                    label="Email Address *"
+                    type="email"
+                    placeholder="you@example.com"
+                    required
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   />
                 </div>
 
-                <button
+                <GlassInput
+                  label="Subject"
+                  placeholder="Project, role, or inquiry topic"
+                  value={formData.subject}
+                  onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                />
+
+                <GlassTextarea
+                  label="Message *"
+                  rows={5}
+                  placeholder="Share details about your project, timeline, or goals..."
+                  required
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                />
+
+                <GlassButton
                   type="submit"
-                  disabled={submitting}
-                  className={`w-full py-3.5 px-6 rounded-full text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition duration-200 active:scale-95 shadow-md ${
-                    isNeon
-                      ? 'bg-[#B7F32B] text-[#10110F] hover:bg-[#C4FF32]'
-                      : 'apple-glass-btn-primary text-white'
-                  }`}
+                  loading={submitting}
+                  rightIcon={<Send className="w-4 h-4" />}
+                  className="w-full"
                 >
-                  <span>{submitting ? 'Sending Message...' : 'Send Message'}</span>
-                  <Send className="w-4 h-4" />
-                </button>
+                  {submitting ? 'Sending...' : 'Send Message'}
+                </GlassButton>
               </form>
             )}
-          </div>
+          </GlassPanel>
         </div>
-
       </div>
-
     </div>
   );
 };

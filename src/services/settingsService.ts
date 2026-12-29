@@ -16,12 +16,12 @@ const DEFAULT_SETTINGS: SiteSettingsRow = {
   seo_keywords: 'Full Stack Developer, React, TypeScript, Cloud Architecture, PostgreSQL, Moshiur Rahman',
   og_image: '/og-image.png',
   contact_email: 'borshonsweb@gmail.com',
-  active_theme: 'dual',
+  active_theme: 'light',
   show_stats: true,
   maintenance_mode: false,
-  primary_color: '#22D3EE',
-  secondary_color: '#8B5CF6',
-  accent_color: '#22D3EE',
+  primary_color: '#5B6AD6',
+  secondary_color: '#8A98FA',
+  accent_color: '#5B6AD6',
 };
 
 export const settingsService = {

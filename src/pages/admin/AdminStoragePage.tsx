@@ -105,14 +105,14 @@ export const AdminStoragePage: React.FC = () => {
       {/* Header */}
       <div className={`p-6 sm:p-8 rounded-3xl border relative overflow-hidden backdrop-blur-xl ${
         isDark
-          ? 'bg-gradient-to-br from-[#0B0B0F] via-[#050505] to-[#121008] border-[rgba(212,175,55,0.25)]'
+          ? 'lg-glass-tier-2 border-[var(--border-subtle)]'
           : 'bg-gradient-to-br from-white via-slate-50 to-cyan-50/40 border-slate-200'
       }`}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-2">
               <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-widest border ${
-                isDark ? 'bg-[#00E5FF]/10 text-[#00E5FF] border-[#00E5FF]/30' : 'bg-cyan-50 text-[#0097A7] border-[#00E5FF]/30'
+                isDark ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] border-[var(--accent-border)]' : 'bg-cyan-50 text-[var(--accent-primary)] border-[var(--accent-border)]'
               }`}>
                 Persistence Architecture
               </span>
@@ -130,7 +130,7 @@ export const AdminStoragePage: React.FC = () => {
         
         {/* Local Storage Card */}
         <div className={`p-6 rounded-2xl border backdrop-blur-xl space-y-3 ${
-          isDark ? 'bg-[#0A0A0E]/80 border-emerald-500/30' : 'bg-white/90 border-emerald-500/40'
+          isDark ? 'bg-[var(--surface-glass-tier-2)] border-emerald-500/30' : 'bg-white/90 border-emerald-500/40'
         }`}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-emerald-400 font-bold font-mono text-xs">
@@ -147,16 +147,16 @@ export const AdminStoragePage: React.FC = () => {
 
         {/* Cloud Integration Card */}
         <div className={`p-6 rounded-2xl border backdrop-blur-xl space-y-3 ${
-          isDark ? 'bg-[#0A0A0E]/80 border-white/10' : 'bg-white/90 border-slate-200'
+          isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--border-subtle)]' : 'bg-white/90 border-slate-200'
         }`}>
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-[#00E5FF] font-bold font-mono text-xs">
+            <div className="flex items-center gap-2 text-[var(--accent-primary)] font-bold font-mono text-xs">
               <Cloud className="w-4 h-4" /> SUPABASE CLOUD ARCHITECTURE
             </div>
             <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono border ${
               isSupabaseConfigured
                 ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
-                : 'bg-cyan-500/10 text-[#00E5FF] border-[#00E5FF]/30'
+                : 'bg-cyan-500/10 text-[var(--accent-primary)] border-[var(--accent-border)]'
             }`}>
               {isSupabaseConfigured ? 'Connected' : 'Future-Ready'}
             </span>
@@ -170,9 +170,9 @@ export const AdminStoragePage: React.FC = () => {
 
       {/* Backup & Restore Controls */}
       <div className={`p-6 rounded-2xl border backdrop-blur-xl space-y-6 ${
-        isDark ? 'bg-[#0A0A0E]/80 border-white/10' : 'bg-white/90 border-slate-200'
+        isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--border-subtle)]' : 'bg-white/90 border-slate-200'
       }`}>
-        <h2 className="text-sm font-bold uppercase tracking-wider flex items-center gap-2 text-[#00E5FF]">
+        <h2 className="text-sm font-bold uppercase tracking-wider flex items-center gap-2 text-[var(--accent-primary)]">
           <FileCode className="w-4 h-4" /> Backup & Restore Portfolio State
         </h2>
 
@@ -181,8 +181,8 @@ export const AdminStoragePage: React.FC = () => {
             onClick={handleExport}
             className={`px-5 py-3 rounded-xl font-bold text-xs flex items-center gap-2 cursor-pointer transition-all shadow-lg ${
               isDark
-                ? 'bg-gradient-to-r from-[#00E5FF] to-[#8B5CF6] text-black hover:opacity-90 shadow-[0_0_20px_rgba(0,229,255,0.25)]'
-                : 'bg-gradient-to-r from-[#00E5FF] to-[#8B5CF6] text-black hover:opacity-90 shadow-[0_4px_15px_rgba(0,229,255,0.2)]'
+                ? 'bg-[var(--accent-primary)] text-white hover:opacity-90 hover:opacity-90 shadow-[0_0_20px_rgba(0,229,255,0.25)]'
+                : 'bg-[var(--accent-primary)] text-white hover:opacity-90 hover:opacity-90 shadow-[var(--shadow-glass-sm)]'
             }`}
           >
             <Download className="w-4 h-4" />
@@ -191,10 +191,10 @@ export const AdminStoragePage: React.FC = () => {
 
           <label className={`px-5 py-3 rounded-xl border font-bold text-xs flex items-center gap-2 cursor-pointer transition-all ${
             isDark
-              ? 'bg-white/5 border-white/15 hover:border-[#00E5FF]/50 text-white'
-              : 'bg-slate-100 border-slate-300 hover:border-[#00E5FF]/60 text-slate-800'
+              ? 'bg-white/5 border-white/15 hover:border-[var(--accent-border)] text-white'
+              : 'bg-slate-100 border-slate-300 hover:border-[var(--accent-border)] text-slate-800'
           }`}>
-            <Upload className="w-4 h-4 text-[#00E5FF]" />
+            <Upload className="w-4 h-4 text-[var(--accent-primary)]" />
             <span>{isImporting ? 'Restoring Data...' : 'Import / Restore JSON Backup'}</span>
             <input
               type="file"
@@ -218,13 +218,13 @@ export const AdminStoragePage: React.FC = () => {
 
       {/* Local Storage Items Breakdown */}
       <div className={`p-6 rounded-2xl border backdrop-blur-xl space-y-4 ${
-        isDark ? 'bg-[#0A0A0E]/80 border-white/10' : 'bg-white/90 border-slate-200'
+        isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--border-subtle)]' : 'bg-white/90 border-slate-200'
       }`}>
         <h3 className="text-xs font-bold uppercase tracking-wider font-mono opacity-80 flex items-center gap-2">
-          <Database className="w-3.5 h-3.5 text-[#00E5FF]" /> Active Stored Records Breakdown
+          <Database className="w-3.5 h-3.5 text-[var(--accent-primary)]" /> Active Stored Records Breakdown
         </h3>
 
-        <div className="divide-y divide-white/10">
+        <div className="divide-y divide-[var(--divider-subtle)]">
           {storageItems.map((item, idx) => (
             <div key={idx} className="py-3 flex items-center justify-between text-xs font-mono">
               <span className="font-medium text-white">{item.label}</span>

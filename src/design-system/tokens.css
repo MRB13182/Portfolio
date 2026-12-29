@@ -1,0 +1,210 @@
+/* ==========================================================================
+   Liquid Glass Design System — Semantic Design Tokens
+   Unified Light + Dark Theme System (ONLY Two Modes)
+   ========================================================================== */
+
+:root,
+html.light,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Core Backgrounds */
+  --bg-primary: #F5F7FC;
+  --bg-secondary: #EEF1F8;
+  --bg-tertiary: #E6EBF5;
+
+  /* Surfaces */
+  --surface-primary: #FFFFFF;
+  --surface-glass: rgba(255, 255, 255, 0.68);
+  --surface-glass-tier-1: rgba(255, 255, 255, 0.78);
+  --surface-glass-tier-2: rgba(255, 255, 255, 0.64);
+  --surface-glass-tier-3: rgba(255, 255, 255, 0.48);
+  --surface-elevated: rgba(255, 255, 255, 0.88);
+  --surface-subtle: rgba(100, 116, 219, 0.06);
+  --surface-hover: rgba(100, 116, 219, 0.09);
+  --surface-input: rgba(255, 255, 255, 0.76);
+  --surface-solid-fallback: rgba(250, 251, 255, 0.96);
+  --surface-backdrop: rgba(18, 25, 48, 0.36);
+
+  /* Typography */
+  --text-primary: #19213A;
+  --text-secondary: #53607B;
+  --text-muted: #6C7894;
+  --text-inverse: #FFFFFF;
+
+  /* Accents (Subtle Indigo-Violet Apple Glass Accent) */
+  --accent-primary: #5B6AD6;
+  --accent-primary-hover: #4A59C7;
+  --accent-secondary: #8A98FA;
+  --accent-soft: rgba(91, 106, 214, 0.11);
+  --accent-soft-strong: rgba(91, 106, 214, 0.18);
+  --accent-border: rgba(91, 106, 214, 0.28);
+  --accent-glow: rgba(91, 106, 214, 0.22);
+
+  /* Borders & Specular Highlights */
+  --border-subtle: rgba(92, 108, 160, 0.14);
+  --border-strong: rgba(92, 108, 160, 0.26);
+  --border-glass: rgba(255, 255, 255, 0.78);
+  --highlight-inset: rgba(255, 255, 255, 0.92);
+  --divider-subtle: rgba(92, 108, 160, 0.10);
+
+  /* Status Colors (WCAG AA on Light Surfaces) */
+  --status-success: #0F8A5F;
+  --status-success-bg: rgba(15, 138, 95, 0.10);
+  --status-success-border: rgba(15, 138, 95, 0.24);
+  --status-warning: #B4690E;
+  --status-warning-bg: rgba(180, 105, 14, 0.10);
+  --status-warning-border: rgba(180, 105, 14, 0.24);
+  --status-error: #C83246;
+  --status-error-bg: rgba(200, 50, 70, 0.10);
+  --status-error-border: rgba(200, 50, 70, 0.24);
+  --status-info: #2563EB;
+  --status-info-bg: rgba(37, 99, 235, 0.10);
+  --status-info-border: rgba(37, 99, 235, 0.24);
+
+  /* Shadows */
+  --shadow-tier-1:
+    0 20px 48px -18px rgba(25, 33, 58, 0.14),
+    0 6px 18px -6px rgba(91, 106, 214, 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+  --shadow-tier-2:
+    0 12px 32px -14px rgba(25, 33, 58, 0.10),
+    0 2px 8px -2px rgba(25, 33, 58, 0.04),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+  --shadow-tier-3:
+    0 4px 14px -6px rgba(25, 33, 58, 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.72);
+  --shadow-dock:
+    0 18px 44px -12px rgba(25, 33, 58, 0.18),
+    0 4px 12px -2px rgba(91, 106, 214, 0.10),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+  --shadow-button-primary:
+    0 10px 24px -8px rgba(91, 106, 214, 0.45),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.32);
+
+  /* Glass Blur Levels */
+  --glass-blur-1: 24px;
+  --glass-blur-2: 16px;
+  --glass-blur-3: 10px;
+  --glass-saturate: 165%;
+
+  /* Ambient Mesh Colors */
+  --ambient-orb-1: rgba(163, 174, 255, 0.32);
+  --ambient-orb-2: rgba(186, 218, 255, 0.34);
+  --ambient-orb-3: rgba(214, 202, 255, 0.26);
+
+  /* Radii */
+  --radius-xs: 0.5rem;
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.375rem;
+  --radius-xl: 1.75rem;
+  --radius-2xl: 2.25rem;
+  --radius-full: 9999px;
+
+  /* Spacing & Layout */
+  --dock-clearance: 6.5rem;
+  --container-max: 1200px;
+
+  /* Font Stacks */
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Selection */
+  --selection-bg: rgba(91, 106, 214, 0.18);
+  --selection-text: #19213A;
+}
+
+html.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Core Backgrounds */
+  --bg-primary: #0B1020;
+  --bg-secondary: #11182B;
+  --bg-tertiary: #172038;
+
+  /* Surfaces */
+  --surface-primary: #151E33;
+  --surface-glass: rgba(24, 33, 55, 0.72);
+  --surface-glass-tier-1: rgba(22, 31, 52, 0.80);
+  --surface-glass-tier-2: rgba(24, 33, 55, 0.68);
+  --surface-glass-tier-3: rgba(30, 41, 68, 0.54);
+  --surface-elevated: rgba(29, 40, 65, 0.88);
+  --surface-subtle: rgba(164, 178, 255, 0.07);
+  --surface-hover: rgba(164, 178, 255, 0.12);
+  --surface-input: rgba(16, 23, 41, 0.78);
+  --surface-solid-fallback: rgba(18, 25, 44, 0.96);
+  --surface-backdrop: rgba(4, 7, 16, 0.68);
+
+  /* Typography */
+  --text-primary: #F4F6FF;
+  --text-secondary: #B0BCD6;
+  --text-muted: #8E9CB8;
+  --text-inverse: #0B1020;
+
+  /* Accents */
+  --accent-primary: #A4B2FF;
+  --accent-primary-hover: #BAC5FF;
+  --accent-secondary: #8394ED;
+  --accent-soft: rgba(164, 178, 255, 0.14);
+  --accent-soft-strong: rgba(164, 178, 255, 0.22);
+  --accent-border: rgba(164, 178, 255, 0.32);
+  --accent-glow: rgba(131, 148, 237, 0.28);
+
+  /* Borders & Specular Highlights */
+  --border-subtle: rgba(183, 197, 255, 0.14);
+  --border-strong: rgba(183, 197, 255, 0.26);
+  --border-glass: rgba(205, 217, 255, 0.18);
+  --highlight-inset: rgba(255, 255, 255, 0.10);
+  --divider-subtle: rgba(183, 197, 255, 0.10);
+
+  /* Status Colors (WCAG AA on Dark Surfaces) */
+  --status-success: #45D4A0;
+  --status-success-bg: rgba(69, 212, 160, 0.12);
+  --status-success-border: rgba(69, 212, 160, 0.28);
+  --status-warning: #F5B84B;
+  --status-warning-bg: rgba(245, 184, 75, 0.12);
+  --status-warning-border: rgba(245, 184, 75, 0.28);
+  --status-error: #FF7588;
+  --status-error-bg: rgba(255, 117, 136, 0.12);
+  --status-error-border: rgba(255, 117, 136, 0.28);
+  --status-info: #6EA8FE;
+  --status-info-bg: rgba(110, 168, 254, 0.12);
+  --status-info-border: rgba(110, 168, 254, 0.28);
+
+  /* Shadows */
+  --shadow-tier-1:
+    0 24px 56px -18px rgba(0, 0, 0, 0.62),
+    0 8px 22px -6px rgba(104, 124, 240, 0.14),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+  --shadow-tier-2:
+    0 14px 36px -14px rgba(0, 0, 0, 0.50),
+    0 2px 10px -2px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  --shadow-tier-3:
+    0 6px 16px -6px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  --shadow-dock:
+    0 20px 52px -12px rgba(0, 0, 0, 0.72),
+    0 6px 18px -4px rgba(131, 148, 237, 0.18),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+  --shadow-button-primary:
+    0 10px 26px -8px rgba(131, 148, 237, 0.44),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.32);
+
+  /* Glass Blur Levels */
+  --glass-blur-1: 24px;
+  --glass-blur-2: 16px;
+  --glass-blur-3: 10px;
+  --glass-saturate: 155%;
+
+  /* Ambient Mesh Colors */
+  --ambient-orb-1: rgba(99, 118, 235, 0.22);
+  --ambient-orb-2: rgba(56, 118, 214, 0.18);
+  --ambient-orb-3: rgba(126, 98, 219, 0.16);
+
+  /* Selection */
+  --selection-bg: rgba(164, 178, 255, 0.28);
+  --selection-text: #F4F6FF;
+}

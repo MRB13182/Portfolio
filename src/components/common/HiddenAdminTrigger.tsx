@@ -73,7 +73,7 @@ export const HiddenAdminTrigger: React.FC<HiddenAdminTriggerProps> = ({
       {/* Subtle radial or bar fill during long press */}
       {isPressing && (
         <span
-          className="absolute -bottom-1 left-0 h-[2px] bg-gradient-to-r from-[#00E5FF] to-[#8B5CF6] rounded-full transition-all duration-75 pointer-events-none shadow-[0_0_10px_rgba(0,229,255,0.8)]"
+          className="absolute -bottom-1 left-0 h-[2px] bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)] rounded-full transition-all duration-75 pointer-events-none"
           style={{ width: `${progress}%` }}
         />
       )}

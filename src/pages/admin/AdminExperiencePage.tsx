@@ -115,8 +115,8 @@ export const AdminExperiencePage: React.FC = () => {
           onClick={handleStartCreate}
           className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer shadow-md ${
             isDark
-              ? 'bg-[#D4AF37] text-black hover:bg-[#F5D06F]'
-              : 'bg-[#00E5FF] text-slate-950 hover:bg-[#00C8A8]'
+              ? 'bg-[var(--accent-primary)] text-black hover:bg-[var(--accent-primary)]'
+              : 'bg-[var(--accent-primary)] text-slate-950 hover:bg-[var(--accent-primary)]'
           }`}
         >
           <Plus className="w-4 h-4" />
@@ -128,17 +128,17 @@ export const AdminExperiencePage: React.FC = () => {
         <form
           onSubmit={handleSave}
           className={`p-6 sm:p-8 rounded-3xl border shadow-2xl space-y-4 ${
-            isDark ? 'bg-[#0C0C10] border-[#D4AF37]/30' : 'bg-white border-slate-300'
+            isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--accent-border)]' : 'bg-white border-slate-300'
           }`}
         >
-          <div className="flex items-center justify-between pb-3 border-b border-white/10">
+          <div className="flex items-center justify-between pb-3 border-b border-[var(--border-subtle)]">
             <h3 className="font-extrabold text-base">
               {experience.some((e) => e.id === editingExp.id) ? 'Edit Position' : 'Create Position'}
             </h3>
             <button
               type="button"
               onClick={() => setEditingExp(null)}
-              className="p-1.5 rounded-lg border border-white/10 opacity-70 hover:opacity-100"
+              className="p-1.5 rounded-lg border border-[var(--border-subtle)] opacity-70 hover:opacity-100"
             >
               <X className="w-4 h-4" />
             </button>
@@ -154,7 +154,7 @@ export const AdminExperiencePage: React.FC = () => {
                 onChange={(e) => setEditingExp({ ...editingExp, position: e.target.value })}
                 placeholder="Senior Full Stack Engineer"
                 className={`w-full px-3.5 py-2.5 rounded-xl border text-xs outline-none ${
-                  isDark ? 'bg-black border-white/10' : 'bg-slate-50 border-slate-300'
+                  isDark ? 'bg-black border-[var(--border-subtle)]' : 'bg-slate-50 border-slate-300'
                 }`}
               />
             </div>
@@ -168,7 +168,7 @@ export const AdminExperiencePage: React.FC = () => {
                 onChange={(e) => setEditingExp({ ...editingExp, company: e.target.value })}
                 placeholder="Tech Corp / Autonomous Lab"
                 className={`w-full px-3.5 py-2.5 rounded-xl border text-xs outline-none ${
-                  isDark ? 'bg-black border-white/10' : 'bg-slate-50 border-slate-300'
+                  isDark ? 'bg-black border-[var(--border-subtle)]' : 'bg-slate-50 border-slate-300'
                 }`}
               />
             </div>
@@ -183,7 +183,7 @@ export const AdminExperiencePage: React.FC = () => {
                 onChange={(e) => setEditingExp({ ...editingExp, location: e.target.value })}
                 placeholder="San Francisco, CA / Remote"
                 className={`w-full px-3.5 py-2.5 rounded-xl border text-xs outline-none ${
-                  isDark ? 'bg-black border-white/10' : 'bg-slate-50 border-slate-300'
+                  isDark ? 'bg-black border-[var(--border-subtle)]' : 'bg-slate-50 border-slate-300'
                 }`}
               />
             </div>
@@ -196,7 +196,7 @@ export const AdminExperiencePage: React.FC = () => {
                 onChange={(e) => setEditingExp({ ...editingExp, duration: e.target.value, period: e.target.value })}
                 placeholder="Jan 2022 - Present"
                 className={`w-full px-3.5 py-2.5 rounded-xl border text-xs outline-none ${
-                  isDark ? 'bg-black border-white/10' : 'bg-slate-50 border-slate-300'
+                  isDark ? 'bg-black border-[var(--border-subtle)]' : 'bg-slate-50 border-slate-300'
                 }`}
               />
             </div>
@@ -207,7 +207,7 @@ export const AdminExperiencePage: React.FC = () => {
                 value={editingExp.type || 'Full-time'}
                 onChange={(e: any) => setEditingExp({ ...editingExp, type: e.target.value })}
                 className={`w-full px-3.5 py-2.5 rounded-xl border text-xs outline-none ${
-                  isDark ? 'bg-black border-white/10 text-white' : 'bg-slate-50 border-slate-300'
+                  isDark ? 'bg-black border-[var(--border-subtle)] text-white' : 'bg-slate-50 border-slate-300'
                 }`}
               >
                 <option value="Full-time">Full-time</option>
@@ -225,7 +225,7 @@ export const AdminExperiencePage: React.FC = () => {
               value={editingExp.description || ''}
               onChange={(e) => setEditingExp({ ...editingExp, description: e.target.value })}
               className={`w-full p-3 rounded-xl border text-xs outline-none ${
-                isDark ? 'bg-black border-white/10' : 'bg-slate-50 border-slate-300'
+                isDark ? 'bg-black border-[var(--border-subtle)]' : 'bg-slate-50 border-slate-300'
               }`}
             />
           </div>
@@ -238,7 +238,7 @@ export const AdminExperiencePage: React.FC = () => {
               onChange={(e) => setAchievementsInput(e.target.value)}
               placeholder="Reduced API latency by 45% using Edge functions&#10;Mentored 6 junior engineers on TypeScript best practices"
               className={`w-full p-3 rounded-xl border text-xs outline-none ${
-                isDark ? 'bg-black border-white/10' : 'bg-slate-50 border-slate-300'
+                isDark ? 'bg-black border-[var(--border-subtle)]' : 'bg-slate-50 border-slate-300'
               }`}
             />
           </div>
@@ -251,16 +251,16 @@ export const AdminExperiencePage: React.FC = () => {
               onChange={(e) => setSkillsInput(e.target.value)}
               placeholder="TypeScript, React, Node.js, PostgreSQL"
               className={`w-full px-3.5 py-2.5 rounded-xl border text-xs outline-none ${
-                isDark ? 'bg-black border-white/10' : 'bg-slate-50 border-slate-300'
+                isDark ? 'bg-black border-[var(--border-subtle)]' : 'bg-slate-50 border-slate-300'
               }`}
             />
           </div>
 
-          <div className="flex justify-end gap-3 pt-3 border-t border-white/10">
+          <div className="flex justify-end gap-3 pt-3 border-t border-[var(--border-subtle)]">
             <button
               type="button"
               onClick={() => setEditingExp(null)}
-              className="px-4 py-2 rounded-xl text-xs font-bold border border-white/10"
+              className="px-4 py-2 rounded-xl text-xs font-bold border border-[var(--border-subtle)]"
             >
               Cancel
             </button>
@@ -268,7 +268,7 @@ export const AdminExperiencePage: React.FC = () => {
               type="submit"
               disabled={isSaving}
               className={`px-5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 ${
-                isDark ? 'bg-[#D4AF37] text-black' : 'bg-[#00E5FF] text-slate-950'
+                isDark ? 'bg-[var(--accent-primary)] text-black' : 'bg-[var(--accent-primary)] text-slate-950'
               }`}
             >
               <Check className="w-4 h-4" />
@@ -284,14 +284,14 @@ export const AdminExperiencePage: React.FC = () => {
           <div
             key={exp.id}
             className={`p-5 rounded-2xl border flex flex-col md:flex-row md:items-start justify-between gap-4 ${
-              isDark ? 'bg-[#0A0A0C] border-white/10' : 'bg-white border-slate-200'
+              isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--border-subtle)]' : 'bg-white border-slate-200'
             }`}
           >
             <div className="space-y-2 flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="font-bold text-base">{exp.position}</h3>
                 <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono border ${
-                  isDark ? 'bg-white/5 border-white/10 text-[#D4AF37]' : 'bg-slate-100 border-slate-200 text-[#00A896]'
+                  isDark ? 'bg-white/5 border-[var(--border-subtle)] text-[var(--accent-primary)]' : 'bg-slate-100 border-slate-200 text-[var(--accent-primary)]'
                 }`}>
                   {exp.type}
                 </span>
@@ -325,7 +325,7 @@ export const AdminExperiencePage: React.FC = () => {
             <div className="flex items-center gap-2 self-end md:self-start">
               <button
                 onClick={() => handleStartEdit(exp)}
-                className="p-2 rounded-lg border border-white/10 hover:bg-white/5 cursor-pointer text-xs"
+                className="p-2 rounded-lg border border-[var(--border-subtle)] hover:bg-white/5 cursor-pointer text-xs"
               >
                 <Edit2 className="w-3.5 h-3.5" />
               </button>

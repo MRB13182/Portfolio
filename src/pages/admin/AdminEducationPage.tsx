@@ -106,8 +106,8 @@ export const AdminEducationPage: React.FC = () => {
           onClick={handleStartCreate}
           className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer shadow-md ${
             isDark
-              ? 'bg-[#D4AF37] text-black hover:bg-[#F5D06F]'
-              : 'bg-[#00E5FF] text-slate-950 hover:bg-[#00C8A8]'
+              ? 'bg-[var(--accent-primary)] text-black hover:bg-[var(--accent-primary)]'
+              : 'bg-[var(--accent-primary)] text-slate-950 hover:bg-[var(--accent-primary)]'
           }`}
         >
           <Plus className="w-4 h-4" />
@@ -119,17 +119,17 @@ export const AdminEducationPage: React.FC = () => {
         <form
           onSubmit={handleSave}
           className={`p-6 sm:p-8 rounded-3xl border shadow-2xl space-y-4 ${
-            isDark ? 'bg-[#0C0C10] border-[#D4AF37]/30' : 'bg-white border-slate-300'
+            isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--accent-border)]' : 'bg-white border-slate-300'
           }`}
         >
-          <div className="flex items-center justify-between pb-3 border-b border-white/10">
+          <div className="flex items-center justify-between pb-3 border-b border-[var(--border-subtle)]">
             <h3 className="font-extrabold text-base">
               {education.some((e) => e.id === editingEdu.id) ? 'Edit Education' : 'Create Education'}
             </h3>
             <button
               type="button"
               onClick={() => setEditingEdu(null)}
-              className="p-1.5 rounded-lg border border-white/10 opacity-70 hover:opacity-100"
+              className="p-1.5 rounded-lg border border-[var(--border-subtle)] opacity-70 hover:opacity-100"
             >
               <X className="w-4 h-4" />
             </button>
@@ -145,7 +145,7 @@ export const AdminEducationPage: React.FC = () => {
                 onChange={(e) => setEditingEdu({ ...editingEdu, degree: e.target.value })}
                 placeholder="Bachelor of Science"
                 className={`w-full px-3.5 py-2.5 rounded-xl border text-xs outline-none ${
-                  isDark ? 'bg-black border-white/10' : 'bg-slate-50 border-slate-300'
+                  isDark ? 'bg-black border-[var(--border-subtle)]' : 'bg-slate-50 border-slate-300'
                 }`}
               />
             </div>
@@ -159,7 +159,7 @@ export const AdminEducationPage: React.FC = () => {
                 onChange={(e) => setEditingEdu({ ...editingEdu, field: e.target.value })}
                 placeholder="Computer Science & Engineering"
                 className={`w-full px-3.5 py-2.5 rounded-xl border text-xs outline-none ${
-                  isDark ? 'bg-black border-white/10' : 'bg-slate-50 border-slate-300'
+                  isDark ? 'bg-black border-[var(--border-subtle)]' : 'bg-slate-50 border-slate-300'
                 }`}
               />
             </div>
@@ -175,7 +175,7 @@ export const AdminEducationPage: React.FC = () => {
                 onChange={(e) => setEditingEdu({ ...editingEdu, institution: e.target.value })}
                 placeholder="University Name"
                 className={`w-full px-3.5 py-2.5 rounded-xl border text-xs outline-none ${
-                  isDark ? 'bg-black border-white/10' : 'bg-slate-50 border-slate-300'
+                  isDark ? 'bg-black border-[var(--border-subtle)]' : 'bg-slate-50 border-slate-300'
                 }`}
               />
             </div>
@@ -188,7 +188,7 @@ export const AdminEducationPage: React.FC = () => {
                 onChange={(e) => setEditingEdu({ ...editingEdu, location: e.target.value })}
                 placeholder="Dhaka, Bangladesh"
                 className={`w-full px-3.5 py-2.5 rounded-xl border text-xs outline-none ${
-                  isDark ? 'bg-black border-white/10' : 'bg-slate-50 border-slate-300'
+                  isDark ? 'bg-black border-[var(--border-subtle)]' : 'bg-slate-50 border-slate-300'
                 }`}
               />
             </div>
@@ -201,7 +201,7 @@ export const AdminEducationPage: React.FC = () => {
                 onChange={(e) => setEditingEdu({ ...editingEdu, duration: e.target.value })}
                 placeholder="2019 - 2023"
                 className={`w-full px-3.5 py-2.5 rounded-xl border text-xs outline-none ${
-                  isDark ? 'bg-black border-white/10' : 'bg-slate-50 border-slate-300'
+                  isDark ? 'bg-black border-[var(--border-subtle)]' : 'bg-slate-50 border-slate-300'
                 }`}
               />
             </div>
@@ -215,16 +215,16 @@ export const AdminEducationPage: React.FC = () => {
               onChange={(e) => setHighlightsInput(e.target.value)}
               placeholder="Dean's List Honoree&#10;Lead author on Distributed Systems Research paper"
               className={`w-full p-3 rounded-xl border text-xs outline-none ${
-                isDark ? 'bg-black border-white/10' : 'bg-slate-50 border-slate-300'
+                isDark ? 'bg-black border-[var(--border-subtle)]' : 'bg-slate-50 border-slate-300'
               }`}
             />
           </div>
 
-          <div className="flex justify-end gap-3 pt-3 border-t border-white/10">
+          <div className="flex justify-end gap-3 pt-3 border-t border-[var(--border-subtle)]">
             <button
               type="button"
               onClick={() => setEditingEdu(null)}
-              className="px-4 py-2 rounded-xl text-xs font-bold border border-white/10"
+              className="px-4 py-2 rounded-xl text-xs font-bold border border-[var(--border-subtle)]"
             >
               Cancel
             </button>
@@ -232,7 +232,7 @@ export const AdminEducationPage: React.FC = () => {
               type="submit"
               disabled={isSaving}
               className={`px-5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 ${
-                isDark ? 'bg-[#D4AF37] text-black' : 'bg-[#00E5FF] text-slate-950'
+                isDark ? 'bg-[var(--accent-primary)] text-black' : 'bg-[var(--accent-primary)] text-slate-950'
               }`}
             >
               <Check className="w-4 h-4" />
@@ -248,7 +248,7 @@ export const AdminEducationPage: React.FC = () => {
           <div
             key={edu.id}
             className={`p-5 rounded-2xl border flex flex-col md:flex-row md:items-start justify-between gap-4 ${
-              isDark ? 'bg-[#0A0A0C] border-white/10' : 'bg-white border-slate-200'
+              isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--border-subtle)]' : 'bg-white border-slate-200'
             }`}
           >
             <div className="space-y-1.5 flex-1">
@@ -264,7 +264,7 @@ export const AdminEducationPage: React.FC = () => {
                   {edu.location}
                 </span>
                 <span className="font-mono">{edu.duration}</span>
-                {edu.grade && <span className="font-semibold text-[#00C8A8]">{edu.grade}</span>}
+                {edu.grade && <span className="font-semibold text-[var(--accent-primary)]">{edu.grade}</span>}
               </div>
 
               {(edu.highlights || []).length > 0 && (
@@ -279,7 +279,7 @@ export const AdminEducationPage: React.FC = () => {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => handleStartEdit(edu)}
-                className="p-2 rounded-lg border border-white/10 hover:bg-white/5 cursor-pointer text-xs"
+                className="p-2 rounded-lg border border-[var(--border-subtle)] hover:bg-white/5 cursor-pointer text-xs"
               >
                 <Edit2 className="w-3.5 h-3.5" />
               </button>

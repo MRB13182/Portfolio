@@ -123,7 +123,7 @@ export const AdminFooterPage: React.FC = () => {
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-widest border ${
-              isDark ? 'bg-[#D4AF37]/10 text-[#F5D76E] border-[#D4AF37]/30' : 'bg-emerald-100/50 text-[#00A896] border-[#00E5FF]/30'
+              isDark ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] border-[var(--accent-border)]' : 'bg-emerald-100/50 text-[var(--accent-primary)] border-[var(--accent-border)]'
             }`}>
               Dedicated CMS
             </span>
@@ -139,8 +139,8 @@ export const AdminFooterPage: React.FC = () => {
           disabled={isSaving}
           className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer shadow-lg self-start sm:self-auto ${
             isDark
-              ? 'bg-gradient-to-r from-[#D4AF37] to-[#F5D06F] text-black hover:opacity-90 shadow-[0_0_20px_rgba(212,175,55,0.25)]'
-              : 'bg-gradient-to-r from-[#00E5FF] to-[#00C8A8] text-slate-950 hover:opacity-90 shadow-[0_4px_15px_rgba(0,229,255,0.3)]'
+              ? 'bg-[var(--accent-primary)] text-white hover:opacity-90 hover:opacity-90 shadow-[0_0_20px_rgba(212,175,55,0.25)]'
+              : 'bg-[var(--accent-primary)] text-white hover:opacity-90 hover:opacity-90 shadow-[var(--shadow-glass-sm)]'
           } ${isSaving ? 'opacity-70 cursor-not-allowed' : ''}`}
         >
           <Save className="w-4 h-4" />
@@ -149,7 +149,7 @@ export const AdminFooterPage: React.FC = () => {
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-2 border-b border-white/10 pb-3 text-xs font-bold">
+      <div className="flex items-center gap-2 border-b border-[var(--border-subtle)] pb-3 text-xs font-bold">
         {[
           { id: 'content', label: 'Core Content & Contact', icon: Layers },
           { id: 'links', label: 'Navigation & Links', icon: LinkIcon },
@@ -164,8 +164,8 @@ export const AdminFooterPage: React.FC = () => {
               className={`flex items-center gap-2 px-4 py-2 rounded-xl transition-all cursor-pointer ${
                 isActive
                   ? isDark
-                    ? 'bg-[#D4AF37]/20 text-[#F5D76E] border border-[#D4AF37]/40'
-                    : 'bg-[#00E5FF]/20 text-[#00A896] border border-[#00E5FF]/40'
+                    ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] border border-[var(--accent-border)]'
+                    : 'bg-[var(--accent-soft)] text-[var(--accent-primary)] border border-[var(--accent-border)]'
                   : isDark
                   ? 'text-zinc-400 hover:text-white hover:bg-white/5'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -183,7 +183,7 @@ export const AdminFooterPage: React.FC = () => {
         <div className="lg:col-span-7 space-y-6">
           {activeTab === 'content' && (
             <div className={`p-6 rounded-3xl border space-y-5 ${
-              isDark ? 'bg-[#0A0A0C] border-white/10' : 'bg-white border-slate-200'
+              isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--border-subtle)]' : 'bg-white border-slate-200'
             }`}>
               <h3 className="font-bold text-sm tracking-wide">Brand &amp; Bio Information</h3>
 
@@ -197,11 +197,11 @@ export const AdminFooterPage: React.FC = () => {
                     onChange={(e) => handleInputChange('footer_logo', e.target.value)}
                     placeholder="URL or upload an image below"
                     className={`flex-1 px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                      isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                      isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                     }`}
                   />
                   <label className={`px-3 py-2.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
-                    isDark ? 'border-white/10 hover:border-white/30 text-zinc-300' : 'border-slate-300 hover:border-slate-500 text-slate-700'
+                    isDark ? 'border-[var(--border-subtle)] hover:border-white/30 text-zinc-300' : 'border-slate-300 hover:border-slate-500 text-slate-700'
                   }`}>
                     <Upload className="w-3.5 h-3.5" />
                     <span>{isUploadingLogo ? '...' : 'Upload'}</span>
@@ -219,7 +219,7 @@ export const AdminFooterPage: React.FC = () => {
                   onChange={(e) => handleInputChange('footer_description', e.target.value)}
                   placeholder="Architecting high-performance web systems..."
                   className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent resize-none ${
-                    isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                    isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                   }`}
                 />
               </div>
@@ -233,7 +233,7 @@ export const AdminFooterPage: React.FC = () => {
                   onChange={(e) => handleInputChange('banner_text', e.target.value)}
                   placeholder="e.g., Open for technical advisory and contracts"
                   className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                    isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                    isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                   }`}
                 />
               </div>
@@ -247,13 +247,13 @@ export const AdminFooterPage: React.FC = () => {
                   onChange={(e) => handleInputChange('copyright_text', e.target.value)}
                   placeholder={`© ${new Date().getFullYear()} MD. Moshiur Rahman. All rights reserved.`}
                   className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                    isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                    isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                   }`}
                 />
               </div>
 
               {/* Direct Contact Fields */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-white/10">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[var(--border-subtle)]">
                 <div>
                   <label className="block text-xs font-semibold mb-1.5">Direct Email</label>
                   <input
@@ -262,7 +262,7 @@ export const AdminFooterPage: React.FC = () => {
                     onChange={(e) => handleInputChange('email', e.target.value)}
                     placeholder="borshonsweb@gmail.com"
                     className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                      isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                      isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                     }`}
                   />
                 </div>
@@ -274,7 +274,7 @@ export const AdminFooterPage: React.FC = () => {
                     onChange={(e) => handleInputChange('phone', e.target.value)}
                     placeholder="+880 1827..."
                     className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                      isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                      isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                     }`}
                   />
                 </div>
@@ -288,7 +288,7 @@ export const AdminFooterPage: React.FC = () => {
                   onChange={(e) => handleInputChange('address', e.target.value)}
                   placeholder="Dhaka, Bangladesh"
                   className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                    isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                    isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                   }`}
                 />
               </div>
@@ -297,7 +297,7 @@ export const AdminFooterPage: React.FC = () => {
 
           {activeTab === 'links' && (
             <div className={`p-6 rounded-3xl border space-y-6 ${
-              isDark ? 'bg-[#0A0A0C] border-white/10' : 'bg-white border-slate-200'
+              isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--border-subtle)]' : 'bg-white border-slate-200'
             }`}>
               <div>
                 <h3 className="font-bold text-sm tracking-wide">Footer Navigation Builder</h3>
@@ -312,7 +312,7 @@ export const AdminFooterPage: React.FC = () => {
                   <div
                     key={idx}
                     className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-xs ${
-                      isDark ? 'bg-black/40 border-white/10' : 'bg-slate-50 border-slate-200'
+                      isDark ? 'bg-black/40 border-[var(--border-subtle)]' : 'bg-slate-50 border-slate-200'
                     }`}
                   >
                     <div className="flex items-center gap-3">
@@ -343,7 +343,7 @@ export const AdminFooterPage: React.FC = () => {
                     onChange={(e) => setNewLinkLabel(e.target.value)}
                     placeholder="Link Label (e.g., Blog)"
                     className={`px-3 py-2 rounded-xl text-xs border bg-transparent ${
-                      isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                      isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                     }`}
                   />
                   <input
@@ -352,7 +352,7 @@ export const AdminFooterPage: React.FC = () => {
                     onChange={(e) => setNewLinkPath(e.target.value)}
                     placeholder="Path (e.g., /blog or https://...)"
                     className={`px-3 py-2 rounded-xl text-xs border bg-transparent ${
-                      isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                      isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                     }`}
                   />
                 </div>
@@ -372,7 +372,7 @@ export const AdminFooterPage: React.FC = () => {
 
           {activeTab === 'appearance' && (
             <div className={`p-6 rounded-3xl border space-y-6 ${
-              isDark ? 'bg-[#0A0A0C] border-white/10' : 'bg-white border-slate-200'
+              isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--border-subtle)]' : 'bg-white border-slate-200'
             }`}>
               <h3 className="font-bold text-sm tracking-wide">Aesthetic Theme &amp; Background</h3>
 
@@ -381,10 +381,10 @@ export const AdminFooterPage: React.FC = () => {
                 <label className="block text-xs font-semibold mb-2">Footer Visual Theme Preset</label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   {[
-                    { id: 'luxury', label: 'Luxury Dark', badge: '#050505 / #D4AF37' },
-                    { id: 'emerald', label: 'Titanium Emerald', badge: '#00E5FF / #00C8A8' },
-                    { id: 'gold', label: 'Black Mamba Gold', badge: '#D4AF37' },
-                    { id: 'minimal', label: 'Ultra Minimal', badge: 'Glassmorphism' },
+                    { id: 'luxury', label: 'Liquid Glass Dark', badge: 'Dark surface' },
+                    { id: 'emerald', label: 'Liquid Glass Light', badge: 'Light surface' },
+                    { id: 'gold', label: 'Accent Glass', badge: 'Indigo tint' },
+                    { id: 'minimal', label: 'Ultra Minimal', badge: 'Subtle glass' },
                   ].map((preset) => (
                     <button
                       key={preset.id}
@@ -392,12 +392,8 @@ export const AdminFooterPage: React.FC = () => {
                       onClick={() => handleInputChange('footer_theme', preset.id)}
                       className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                         (formData.footer_theme || 'luxury') === preset.id
-                          ? isDark
-                            ? 'bg-[#D4AF37]/20 border-[#D4AF37] text-white shadow-[0_0_15px_rgba(212,175,55,0.2)]'
-                            : 'bg-[#00E5FF]/20 border-[#00E5FF] text-slate-900 shadow-[0_0_15px_rgba(0,229,255,0.2)]'
-                          : isDark
-                          ? 'border-white/10 hover:border-white/20 text-zinc-400'
-                          : 'border-slate-200 hover:border-slate-300 text-slate-600'
+                          ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--text-primary)]'
+                          : 'border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--accent-border)]'
                       }`}
                     >
                       <div className="font-bold text-xs">{preset.label}</div>
@@ -417,11 +413,11 @@ export const AdminFooterPage: React.FC = () => {
                     onChange={(e) => handleInputChange('background_image', e.target.value)}
                     placeholder="https://example.com/footer-bg.jpg"
                     className={`flex-1 px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                      isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                      isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                     }`}
                   />
                   <label className={`px-3 py-2.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
-                    isDark ? 'border-white/10 hover:border-white/30 text-zinc-300' : 'border-slate-300 hover:border-slate-500 text-slate-700'
+                    isDark ? 'border-[var(--border-subtle)] hover:border-white/30 text-zinc-300' : 'border-slate-300 hover:border-slate-500 text-slate-700'
                   }`}>
                     <Upload className="w-3.5 h-3.5" />
                     <span>{isUploadingBg ? '...' : 'Upload'}</span>
@@ -447,7 +443,7 @@ export const AdminFooterPage: React.FC = () => {
             style={formData.background_image ? { backgroundImage: `url(${formData.background_image})`, backgroundSize: 'cover' } : undefined}
             className={`p-6 rounded-3xl border shadow-xl transition-all ${
               isDark
-                ? 'bg-[#08080A] border-[rgba(212,175,55,0.25)] text-white'
+                ? 'bg-[var(--surface-glass-tier-2)] border-[var(--accent-border)] text-white'
                 : 'bg-white border-slate-200 text-slate-900'
             }`}
           >
@@ -456,7 +452,7 @@ export const AdminFooterPage: React.FC = () => {
                 style={{
                   borderColor: isDark ? 'rgba(212,175,55,0.3)' : 'rgba(18,214,160,0.3)',
                   backgroundColor: isDark ? 'rgba(212,175,55,0.08)' : 'rgba(18,214,160,0.08)',
-                  color: isDark ? '#F5D06F' : '#0EB385',
+                  color: isDark ? '#5B6AD6' : '#5B6AD6',
                 }}
               >
                 {formData.banner_text}
@@ -465,7 +461,7 @@ export const AdminFooterPage: React.FC = () => {
 
             <div className="flex items-center gap-2.5 mb-3">
               <div className={`w-8 h-8 rounded-xl flex items-center justify-center border p-1 ${
-                isDark ? 'border-[#D4AF37]/30 bg-black text-[#D4AF37]' : 'border-[#00C8A8]/30 bg-white text-[#00C8A8]'
+                isDark ? 'border-[var(--accent-border)] bg-black text-[var(--accent-primary)]' : 'border-[var(--accent-border)] bg-white text-[var(--accent-primary)]'
               }`}>
                 {formData.footer_logo ? (
                   <img src={formData.footer_logo} alt="Logo" className="w-full h-full object-contain" />
@@ -475,7 +471,7 @@ export const AdminFooterPage: React.FC = () => {
               </div>
               <div>
                 <div className="font-black text-sm">{profile?.name || 'MD. Moshiur Rahman'}</div>
-                <div className={`text-[10px] font-bold ${isDark ? 'text-[#D4AF37]' : 'text-[#00C8A8]'}`}>
+                <div className={`text-[10px] font-bold ${isDark ? 'text-[var(--accent-primary)]' : 'text-[var(--accent-primary)]'}`}>
                   {profile?.titles?.[0] || 'Senior Architect'}
                 </div>
               </div>
@@ -485,18 +481,18 @@ export const AdminFooterPage: React.FC = () => {
               {formData.footer_description || profile?.bio || 'Architecting high-performance web systems and AI applications.'}
             </p>
 
-            <div className="border-t border-white/10 pt-3 mb-3">
+            <div className="border-t border-[var(--border-subtle)] pt-3 mb-3">
               <div className="text-[10px] uppercase font-bold tracking-wider mb-2 opacity-60">Navigation</div>
               <div className="flex flex-wrap gap-2 text-[11px]">
                 {(formData.navigation_links || []).map((nav, i) => (
-                  <span key={i} className="px-2 py-0.5 rounded-md border border-white/10 bg-white/5 font-medium">
+                  <span key={i} className="px-2 py-0.5 rounded-md border border-[var(--border-subtle)] bg-white/5 font-medium">
                     {nav.label}
                   </span>
                 ))}
               </div>
             </div>
 
-            <div className="border-t border-white/10 pt-3 text-[10px] opacity-60 flex items-center justify-between">
+            <div className="border-t border-[var(--border-subtle)] pt-3 text-[10px] opacity-60 flex items-center justify-between">
               <span>{formData.copyright_text || `© ${new Date().getFullYear()} All rights reserved.`}</span>
               <span className="font-mono">{formData.footer_theme || 'luxury'}</span>
             </div>

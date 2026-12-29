@@ -5,10 +5,11 @@ import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useToast } from '../../context/ToastContext';
 import { LuxuryBackground } from '../../components/common/LuxuryBackground';
-import { Shield, Lock, Mail, Eye, EyeOff, AlertCircle, ArrowLeft } from 'lucide-react';
+import { GlassPanel, GlassButton } from '../../components/ui';
+import { Shield, Lock, Mail, Eye, EyeOff, AlertCircle, ArrowLeft, Sun, Moon } from 'lucide-react';
 
 export const AdminLoginPage: React.FC = () => {
-  const { isDark } = useTheme();
+  const { isDark, toggleTheme } = useTheme();
   const { signIn, isAdmin, isConfigured } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
@@ -30,12 +31,10 @@ export const AdminLoginPage: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
     if (!email.trim() || !password) {
       setError('Please provide both administrator email and password.');
       return;
     }
-
     if (!isConfigured) {
       setError('Supabase is not configured yet. Set VITE_SUPABASE_ANON_KEY in your environment.');
       return;
@@ -43,13 +42,12 @@ export const AdminLoginPage: React.FC = () => {
 
     setLoading(true);
     setError(null);
-
     try {
       const { error: authError } = await signIn(email, password);
       if (authError) {
-        setError(authError.message || 'Authentication failed. Please verify administrator credentials.');
+        setError(authError.message || 'Authentication failed. Please verify credentials.');
       } else {
-        showToast('Authenticated successfully. Welcome back!', { type: 'success' });
+        showToast('Signed in successfully', { type: 'success' });
         navigate(destination, { replace: true });
       }
     } catch (err: any) {
@@ -60,139 +58,120 @@ export const AdminLoginPage: React.FC = () => {
   };
 
   return (
-    <div
-      className={`min-h-screen relative flex flex-col justify-center items-center p-4 transition-colors duration-300 ${
-        isDark ? 'bg-[#050505] text-white' : 'bg-slate-50 text-slate-900'
-      }`}
-    >
+    <div className="min-h-screen relative flex flex-col justify-center items-center p-4 bg-[var(--bg-primary)] text-[var(--text-primary)]">
       <LuxuryBackground />
 
-      <div className="w-full max-w-md relative z-10 space-y-6">
-        <Link
-          to="/"
-          className={`inline-flex items-center gap-2 text-xs font-mono transition-colors opacity-70 hover:opacity-100 ${
-            isDark ? 'text-zinc-400 hover:text-white' : 'text-slate-500 hover:text-slate-900'
-          }`}
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Return to Portfolio</span>
-        </Link>
+      <div className="w-full max-w-md relative z-10 space-y-5">
+        <div className="flex items-center justify-between">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to Portfolio</span>
+          </Link>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            className="lg-glass-tier-3 w-9 h-9 rounded-full inline-flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+          >
+            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+        </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3 }}
-          className={`p-8 sm:p-10 rounded-[32px] border backdrop-blur-2xl shadow-2xl ${
-            isDark
-              ? 'bg-[#121217]/90 border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.85)]'
-              : 'bg-white/95 border-slate-200/80 shadow-[0_20px_50px_rgba(0,229,255,0.12)]'
-          }`}
+          transition={{ duration: 0.25 }}
         >
-          {/* Header */}
-          <div className="flex flex-col items-center text-center mb-8">
-            <div className="w-14 h-14 rounded-2xl flex items-center justify-center bg-[#00E5FF]/10 text-[#00E5FF] border border-[#00E5FF]/30 shadow-[0_0_25px_rgba(0,229,255,0.2)] mb-4">
-              <Shield className="w-7 h-7" />
-            </div>
-            <h1 className="text-2xl font-black tracking-tight">Admin Portal Login</h1>
-            <p className={`text-xs mt-1.5 ${isDark ? 'text-zinc-400' : 'text-slate-500'}`}>
-              Server-verified Supabase session required to access CMS
-            </p>
-          </div>
-
-          {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="block text-xs font-mono uppercase tracking-wider mb-2 opacity-80">
-                Administrator Email
-              </label>
-              <div className="relative">
-                <Mail
-                  className={`absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 ${
-                    isDark ? 'text-[#00E5FF]' : 'text-[#0097A7]'
-                  }`}
-                />
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => {
-                    setEmail(e.target.value);
-                    if (error) setError(null);
-                  }}
-                  placeholder="admin@example.com"
-                  autoComplete="email"
-                  required
-                  className={`w-full pl-10 pr-4 py-3 rounded-2xl text-xs sm:text-sm border outline-none font-mono transition-all ${
-                    isDark
-                      ? 'bg-black/50 border-white/10 text-white placeholder-zinc-500 focus:border-[#00E5FF]'
-                      : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-[#00E5FF]'
-                  }`}
-                />
+          <GlassPanel tier={1} className="space-y-6">
+            <div className="flex flex-col items-center text-center space-y-2">
+              <div className="w-12 h-12 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent-border)] text-[var(--accent-primary)] flex items-center justify-center mb-1">
+                <Shield className="w-6 h-6" />
               </div>
+              <h1 className="text-2xl font-bold tracking-tight">Admin Sign In</h1>
+              <p className="text-xs text-[var(--text-secondary)]">
+                Authenticate with Supabase to manage portfolio content.
+              </p>
             </div>
 
-            <div>
-              <label className="block text-xs font-mono uppercase tracking-wider mb-2 opacity-80">
-                Password
-              </label>
-              <div className="relative">
-                <Lock
-                  className={`absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 ${
-                    isDark ? 'text-[#00E5FF]' : 'text-[#0097A7]'
-                  }`}
-                />
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  value={password}
-                  onChange={(e) => {
-                    setPassword(e.target.value);
-                    if (error) setError(null);
-                  }}
-                  placeholder="••••••••••••"
-                  autoComplete="current-password"
-                  required
-                  className={`w-full pl-10 pr-10 py-3 rounded-2xl text-xs sm:text-sm border outline-none font-mono transition-all ${
-                    isDark
-                      ? 'bg-black/50 border-white/10 text-white placeholder-zinc-500 focus:border-[#00E5FF]'
-                      : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-[#00E5FF]'
-                  }`}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-white cursor-pointer"
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="space-y-1.5">
+                <label className="block text-xs font-semibold text-[var(--text-secondary)]">
+                  Administrator Email
+                </label>
+                <div className="relative">
+                  <Mail className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] pointer-events-none" />
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (error) setError(null);
+                    }}
+                    placeholder="admin@example.com"
+                    autoComplete="email"
+                    required
+                    className="lg-input !pl-10"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="block text-xs font-semibold text-[var(--text-secondary)]">
+                  Password
+                </label>
+                <div className="relative">
+                  <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] pointer-events-none" />
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    value={password}
+                    onChange={(e) => {
+                      setPassword(e.target.value);
+                      if (error) setError(null);
+                    }}
+                    placeholder="••••••••••••"
+                    autoComplete="current-password"
+                    required
+                    className="lg-input !pl-10 !pr-10"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((v) => !v)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
+
+              {error && (
+                <div
+                  role="alert"
+                  className="flex items-start gap-2 p-3 rounded-xl bg-[var(--status-error-bg)] border border-[var(--status-error-border)] text-xs text-[var(--status-error)]"
                 >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
-              </div>
-            </div>
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>{error}</span>
+                </div>
+              )}
 
-            {error && (
-              <motion.div
-                initial={{ opacity: 0, y: -4 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="flex items-start gap-2 p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs"
+              <GlassButton
+                type="submit"
+                loading={loading}
+                leftIcon={<Lock className="w-4 h-4" />}
+                className="w-full"
               >
-                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                <span className="leading-relaxed">{error}</span>
-              </motion.div>
-            )}
+                {loading ? 'Signing In...' : 'Sign In to Admin'}
+              </GlassButton>
+            </form>
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full py-3.5 rounded-2xl text-xs font-bold transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer bg-gradient-to-r from-[#00E5FF] to-[#8B5CF6] text-black font-extrabold shadow-[0_0_25px_rgba(0,229,255,0.35)] hover:opacity-95 active:scale-95 disabled:opacity-50"
-            >
-              <Lock className="w-3.5 h-3.5" />
-              <span>{loading ? 'Verifying with Supabase Auth...' : 'Log In to Admin Console'}</span>
-            </button>
-          </form>
-
-          <div className="mt-6 pt-6 border-t border-white/10 text-center">
-            <p className={`text-[11px] font-mono ${isDark ? 'text-zinc-500' : 'text-slate-400'}`}>
-              Secured with Supabase Row Level Security &amp; JWT Verification
+            <p className="text-[11px] text-center text-[var(--text-muted)] pt-4 border-t border-[var(--divider-subtle)]">
+              Protected by Supabase Row Level Security &amp; JWT verification.
             </p>
-          </div>
+          </GlassPanel>
         </motion.div>
       </div>
     </div>

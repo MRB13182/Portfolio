@@ -79,7 +79,7 @@ export const AdminSecurityPage: React.FC = () => {
       <div
         className={`p-6 sm:p-8 rounded-3xl border relative overflow-hidden backdrop-blur-xl ${
           isDark
-            ? 'bg-gradient-to-br from-[#0B0B0F] via-[#050505] to-[#121008] border-[rgba(212,175,55,0.25)]'
+            ? 'lg-glass-tier-2 border-[var(--border-subtle)]'
             : 'bg-gradient-to-br from-white via-slate-50 to-cyan-50/40 border-slate-200'
         }`}
       >
@@ -89,8 +89,8 @@ export const AdminSecurityPage: React.FC = () => {
               <span
                 className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-widest border ${
                   isDark
-                    ? 'bg-[#00E5FF]/10 text-[#00E5FF] border-[#00E5FF]/30'
-                    : 'bg-cyan-50 text-[#0097A7] border-[#00E5FF]/30'
+                    ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] border-[var(--accent-border)]'
+                    : 'bg-cyan-50 text-[var(--accent-primary)] border-[var(--accent-border)]'
                 }`}
               >
                 P0 Hardened Security
@@ -124,11 +124,11 @@ export const AdminSecurityPage: React.FC = () => {
         {/* Supabase Password Management */}
         <div
           className={`p-6 rounded-2xl border backdrop-blur-xl space-y-5 ${
-            isDark ? 'bg-[#0A0A0E]/80 border-white/10' : 'bg-white/90 border-slate-200'
+            isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--border-subtle)]' : 'bg-white/90 border-slate-200'
           }`}
         >
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold uppercase tracking-wider flex items-center gap-2 text-[#00E5FF]">
+            <h2 className="text-sm font-bold uppercase tracking-wider flex items-center gap-2 text-[var(--accent-primary)]">
               <Key className="w-4 h-4" /> Change Admin Password
             </h2>
           </div>
@@ -152,8 +152,8 @@ export const AdminSecurityPage: React.FC = () => {
                 placeholder="Enter new strong password"
                 className={`w-full px-4 py-2.5 rounded-xl border text-xs font-mono transition-all ${
                   isDark
-                    ? 'bg-black/50 border-white/10 text-white focus:border-[#00E5FF]'
-                    : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[#00E5FF]'
+                    ? 'bg-black/50 border-[var(--border-subtle)] text-white focus:border-[var(--accent-border)]'
+                    : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[var(--accent-border)]'
                 }`}
                 required
                 minLength={8}
@@ -174,8 +174,8 @@ export const AdminSecurityPage: React.FC = () => {
                 placeholder="Re-enter new password"
                 className={`w-full px-4 py-2.5 rounded-xl border text-xs font-mono transition-all ${
                   isDark
-                    ? 'bg-black/50 border-white/10 text-white focus:border-[#00E5FF]'
-                    : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[#00E5FF]'
+                    ? 'bg-black/50 border-[var(--border-subtle)] text-white focus:border-[var(--accent-border)]'
+                    : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-[var(--accent-border)]'
                 }`}
                 required
                 minLength={8}
@@ -193,7 +193,7 @@ export const AdminSecurityPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={isUpdating}
-                className="w-full py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-[#00E5FF] to-[#8B5CF6] text-black shadow-lg hover:opacity-90 transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                className="w-full py-2.5 rounded-xl font-bold text-xs bg-[var(--accent-primary)] text-white hover:opacity-90 shadow-lg hover:opacity-90 transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
               >
                 <Lock className="w-3.5 h-3.5" />
                 <span>{isUpdating ? 'Updating in Supabase...' : 'Save New Password'}</span>
@@ -205,10 +205,10 @@ export const AdminSecurityPage: React.FC = () => {
         {/* Verified Session Status */}
         <div
           className={`p-6 rounded-2xl border backdrop-blur-xl space-y-6 ${
-            isDark ? 'bg-[#0A0A0E]/80 border-white/10' : 'bg-white/90 border-slate-200'
+            isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--border-subtle)]' : 'bg-white/90 border-slate-200'
           }`}
         >
-          <h2 className="text-sm font-bold uppercase tracking-wider flex items-center gap-2 text-[#00E5FF]">
+          <h2 className="text-sm font-bold uppercase tracking-wider flex items-center gap-2 text-[var(--accent-primary)]">
             <Shield className="w-4 h-4" /> Server-Verified Session
           </h2>
 
@@ -221,7 +221,7 @@ export const AdminSecurityPage: React.FC = () => {
               <span className="font-bold">Cryptographically Verified</span>
             </div>
 
-            <div className="p-3.5 rounded-xl border border-white/10 bg-white/5 space-y-2.5">
+            <div className="p-3.5 rounded-xl border border-[var(--border-subtle)] bg-white/5 space-y-2.5">
               <div className="flex justify-between items-center">
                 <span className="opacity-60 flex items-center gap-1.5">
                   <UserCheck className="w-3.5 h-3.5" /> Admin Email:
@@ -233,7 +233,7 @@ export const AdminSecurityPage: React.FC = () => {
                 <span className="opacity-60 flex items-center gap-1.5">
                   <Fingerprint className="w-3.5 h-3.5" /> Supabase UID:
                 </span>
-                <span className="text-[#00E5FF] text-[11px] truncate max-w-[200px]" title={user?.id}>
+                <span className="text-[var(--accent-primary)] text-[11px] truncate max-w-[200px]" title={user?.id}>
                   {user?.id || 'Active Session'}
                 </span>
               </div>

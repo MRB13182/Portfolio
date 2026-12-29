@@ -50,7 +50,7 @@ export const AdminSkillsPage: React.FC = () => {
       experience: '4+ Years',
       experience_duration: '4+ Years',
       description: '',
-      accent_color: '#00E5FF',
+      accent_color: '#5B6AD6',
       logo: '',
       icon_name: 'Code2',
       sort_order: skills.length + 1,
@@ -70,7 +70,7 @@ export const AdminSkillsPage: React.FC = () => {
       experience_duration: s.experienceDuration || s.experience_duration || '4+ Years',
       icon_name: s.iconName || s.icon_name || 'Code2',
       description: s.description || '',
-      accent_color: s.accentColor || s.accent_color || '#00E5FF',
+      accent_color: s.accentColor || s.accent_color || '#5B6AD6',
       sort_order: s.sortOrder || s.sort_order || 0,
     });
     setHighlightsInput((s.proficiencyHighlights || s.proficiency_highlights || []).join('\n'));
@@ -148,7 +148,7 @@ export const AdminSkillsPage: React.FC = () => {
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-widest border ${
-              isDark ? 'bg-[#D4AF37]/10 text-[#F5D76E] border-[#D4AF37]/30' : 'bg-emerald-100/50 text-[#00A896] border-[#00E5FF]/30'
+              isDark ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] border-[var(--accent-border)]' : 'bg-emerald-100/50 text-[var(--accent-primary)] border-[var(--accent-border)]'
             }`}>
               Technical Proficiency
             </span>
@@ -163,8 +163,8 @@ export const AdminSkillsPage: React.FC = () => {
           onClick={handleStartCreate}
           className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer shadow-lg self-start sm:self-auto ${
             isDark
-              ? 'bg-gradient-to-r from-[#D4AF37] to-[#F5D06F] text-black hover:opacity-90 shadow-[0_0_20px_rgba(212,175,55,0.25)]'
-              : 'bg-gradient-to-r from-[#00E5FF] to-[#00C8A8] text-slate-950 hover:opacity-90 shadow-[0_4px_15px_rgba(0,229,255,0.3)]'
+              ? 'bg-[var(--accent-primary)] text-white hover:opacity-90 hover:opacity-90 shadow-[0_0_20px_rgba(212,175,55,0.25)]'
+              : 'bg-[var(--accent-primary)] text-white hover:opacity-90 hover:opacity-90 shadow-[var(--shadow-glass-sm)]'
           }`}
         >
           <Plus className="w-4 h-4" />
@@ -177,16 +177,16 @@ export const AdminSkillsPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <form onSubmit={handleSave} className="lg:col-span-7 space-y-6">
             <div className={`p-6 rounded-3xl border space-y-5 ${
-              isDark ? 'bg-[#0A0A0C] border-[#D4AF37]/30' : 'bg-white border-[#00C8A8]/30 shadow-md'
+              isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--accent-border)]' : 'bg-white border-[var(--accent-border)] shadow-md'
             }`}>
-              <div className="flex items-center justify-between pb-3 border-b border-white/10">
+              <div className="flex items-center justify-between pb-3 border-b border-[var(--border-subtle)]">
                 <h3 className="font-bold text-sm tracking-wide">
                   {skills.some((s) => s.id === editingSkill.id) ? `Edit Skill: ${editingSkill.name}` : 'Add New Skill'}
                 </h3>
                 <button
                   type="button"
                   onClick={() => setEditingSkill(null)}
-                  className="p-1 rounded-lg border border-white/10 opacity-70 hover:opacity-100"
+                  className="p-1 rounded-lg border border-[var(--border-subtle)] opacity-70 hover:opacity-100"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -202,7 +202,7 @@ export const AdminSkillsPage: React.FC = () => {
                     onChange={(e) => setEditingSkill({ ...editingSkill, name: e.target.value })}
                     placeholder="e.g., React & Next.js"
                     className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                      isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                      isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                     }`}
                   />
                 </div>
@@ -213,7 +213,7 @@ export const AdminSkillsPage: React.FC = () => {
                     value={editingSkill.category || 'Frontend Development'}
                     onChange={(e) => setEditingSkill({ ...editingSkill, category: e.target.value })}
                     className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                      isDark ? 'border-white/10 focus:border-[#D4AF37] bg-[#0A0A0C]' : 'border-slate-300 focus:border-[#00C8A8] bg-white'
+                      isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)] bg-[var(--surface-glass-tier-2)]' : 'border-slate-300 focus:border-[var(--accent-border)] bg-white'
                     }`}
                   >
                     {categories.filter((c) => c !== 'All').map((cat) => (
@@ -227,7 +227,7 @@ export const AdminSkillsPage: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <label className="text-xs font-semibold">Proficiency Level</label>
-                  <span className="font-mono text-xs font-bold" style={{ color: editingSkill.accent_color || '#00E5FF' }}>
+                  <span className="font-mono text-xs font-bold" style={{ color: editingSkill.accent_color || '#5B6AD6' }}>
                     {editingSkill.level || 90}%
                   </span>
                 </div>
@@ -251,7 +251,7 @@ export const AdminSkillsPage: React.FC = () => {
                     onChange={(e) => setEditingSkill({ ...editingSkill, experience: e.target.value, experience_duration: e.target.value })}
                     placeholder="e.g., 5+ Years"
                     className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                      isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                      isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                     }`}
                   />
                 </div>
@@ -261,16 +261,16 @@ export const AdminSkillsPage: React.FC = () => {
                   <div className="flex items-center gap-2">
                     <input
                       type="color"
-                      value={editingSkill.accent_color || '#00E5FF'}
+                      value={editingSkill.accent_color || '#5B6AD6'}
                       onChange={(e) => setEditingSkill({ ...editingSkill, accent_color: e.target.value })}
                       className="w-9 h-9 rounded-xl border border-white/20 p-0.5 bg-transparent cursor-pointer"
                     />
                     <input
                       type="text"
-                      value={editingSkill.accent_color || '#00E5FF'}
+                      value={editingSkill.accent_color || '#5B6AD6'}
                       onChange={(e) => setEditingSkill({ ...editingSkill, accent_color: e.target.value })}
                       className={`flex-1 px-3.5 py-2 rounded-xl text-xs border bg-transparent font-mono ${
-                        isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                        isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                       }`}
                     />
                   </div>
@@ -286,7 +286,7 @@ export const AdminSkillsPage: React.FC = () => {
                   onChange={(e) => setEditingSkill({ ...editingSkill, logo: e.target.value })}
                   placeholder="https://... or /icons/react.svg"
                   className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                    isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                    isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                   }`}
                 />
               </div>
@@ -300,7 +300,7 @@ export const AdminSkillsPage: React.FC = () => {
                   onChange={(e) => setEditingSkill({ ...editingSkill, description: e.target.value })}
                   placeholder="Production-grade component systems, server components, and performance optimizations."
                   className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent resize-none ${
-                    isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                    isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                   }`}
                 />
               </div>
@@ -314,17 +314,17 @@ export const AdminSkillsPage: React.FC = () => {
                   onChange={(e) => setRelatedProjectsInput(e.target.value)}
                   placeholder="Nexus AI, Cloud Scale Architecture, Portfolio"
                   className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                    isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                    isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                   }`}
                 />
               </div>
 
               {/* Actions */}
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[var(--border-subtle)]">
                 <button
                   type="button"
                   onClick={() => setEditingSkill(null)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold border border-white/10 opacity-70 hover:opacity-100 cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-xs font-bold border border-[var(--border-subtle)] opacity-70 hover:opacity-100 cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -332,7 +332,7 @@ export const AdminSkillsPage: React.FC = () => {
                   type="submit"
                   disabled={isSaving}
                   className={`px-5 py-2 rounded-xl text-xs font-bold cursor-pointer shadow-md ${
-                    isDark ? 'bg-gradient-to-r from-[#D4AF37] to-[#F5D06F] text-black' : 'bg-gradient-to-r from-[#00E5FF] to-[#00C8A8] text-slate-950'
+                    isDark ? 'bg-[var(--accent-primary)] text-white hover:opacity-90' : 'bg-[var(--accent-primary)] text-white hover:opacity-90'
                   }`}
                 >
                   {isSaving ? 'Saving Skill...' : 'Save Skill'}
@@ -352,13 +352,13 @@ export const AdminSkillsPage: React.FC = () => {
             </div>
 
             <div className={`p-6 rounded-3xl border shadow-xl ${
-              isDark ? 'bg-[#08080A] border-[rgba(212,175,55,0.25)] text-white' : 'bg-white border-slate-200 text-slate-900'
+              isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--accent-border)] text-white' : 'bg-white border-slate-200 text-slate-900'
             }`}>
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-3">
                   <div
                     className="w-10 h-10 rounded-2xl flex items-center justify-center border p-1"
-                    style={{ borderColor: editingSkill.accent_color || '#00E5FF', color: editingSkill.accent_color || '#00E5FF' }}
+                    style={{ borderColor: editingSkill.accent_color || '#5B6AD6', color: editingSkill.accent_color || '#5B6AD6' }}
                   >
                     {editingSkill.logo ? (
                       <img src={editingSkill.logo} alt="" className="w-6 h-6 object-contain" />
@@ -372,7 +372,7 @@ export const AdminSkillsPage: React.FC = () => {
                   </div>
                 </div>
 
-                <span className="font-mono text-xs font-bold" style={{ color: editingSkill.accent_color || '#00E5FF' }}>
+                <span className="font-mono text-xs font-bold" style={{ color: editingSkill.accent_color || '#5B6AD6' }}>
                   {editingSkill.level || 90}%
                 </span>
               </div>
@@ -383,7 +383,7 @@ export const AdminSkillsPage: React.FC = () => {
                   className="h-full rounded-full transition-all duration-300"
                   style={{
                     width: `${editingSkill.level || 90}%`,
-                    backgroundColor: editingSkill.accent_color || '#00E5FF',
+                    backgroundColor: editingSkill.accent_color || '#5B6AD6',
                   }}
                 />
               </div>
@@ -392,10 +392,10 @@ export const AdminSkillsPage: React.FC = () => {
                 {editingSkill.description || 'Production system implementation & high throughput scalability.'}
               </p>
 
-              <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[11px]">
+              <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-[11px]">
                 <span className="opacity-60">{editingSkill.experience || '4+ Years Experience'}</span>
-                <span className="font-mono" style={{ color: editingSkill.accent_color || '#00E5FF' }}>
-                  {editingSkill.accent_color || '#00E5FF'}
+                <span className="font-mono" style={{ color: editingSkill.accent_color || '#5B6AD6' }}>
+                  {editingSkill.accent_color || '#5B6AD6'}
                 </span>
               </div>
             </div>
@@ -413,7 +413,7 @@ export const AdminSkillsPage: React.FC = () => {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search skills by name or keyword..."
             className={`w-full pl-10 pr-4 py-2.5 rounded-xl text-xs border bg-transparent ${
-              isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+              isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
             }`}
           />
         </div>
@@ -426,10 +426,10 @@ export const AdminSkillsPage: React.FC = () => {
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                 selectedCategory === cat
                   ? isDark
-                    ? 'bg-[#D4AF37] text-black font-bold'
-                    : 'bg-[#00E5FF] text-slate-950 font-bold'
+                    ? 'bg-[var(--accent-primary)] text-black font-bold'
+                    : 'bg-[var(--accent-primary)] text-slate-950 font-bold'
                   : isDark
-                  ? 'border border-white/10 hover:bg-white/5 text-zinc-400'
+                  ? 'border border-[var(--border-subtle)] hover:bg-white/5 text-zinc-400'
                   : 'border border-slate-200 hover:bg-slate-100 text-slate-600'
               }`}
             >
@@ -445,7 +445,7 @@ export const AdminSkillsPage: React.FC = () => {
           <div
             key={skill.id}
             className={`p-5 rounded-3xl border transition-all flex flex-col justify-between ${
-              isDark ? 'bg-[#0A0A0C] border-white/10 hover:border-white/20' : 'bg-white border-slate-200 hover:border-slate-300'
+              isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--border-subtle)] hover:border-white/20' : 'bg-white border-slate-200 hover:border-slate-300'
             }`}
           >
             <div>
@@ -454,8 +454,8 @@ export const AdminSkillsPage: React.FC = () => {
                   <div
                     className="w-8 h-8 rounded-xl flex items-center justify-center border p-1 shrink-0"
                     style={{
-                      borderColor: `${skill.accentColor || skill.accent_color || '#00E5FF'}40`,
-                      color: skill.accentColor || skill.accent_color || '#00E5FF',
+                      borderColor: `${skill.accentColor || skill.accent_color || '#5B6AD6'}40`,
+                      color: skill.accentColor || skill.accent_color || '#5B6AD6',
                     }}
                   >
                     <Cpu className="w-4 h-4" />
@@ -470,7 +470,7 @@ export const AdminSkillsPage: React.FC = () => {
                   <button
                     onClick={() => handleMoveOrder(idx, 'up')}
                     disabled={idx === 0}
-                    className="p-1 rounded-md border border-white/10 disabled:opacity-20 cursor-pointer"
+                    className="p-1 rounded-md border border-[var(--border-subtle)] disabled:opacity-20 cursor-pointer"
                     title="Move Up"
                   >
                     <ArrowUp className="w-3 h-3" />
@@ -478,7 +478,7 @@ export const AdminSkillsPage: React.FC = () => {
                   <button
                     onClick={() => handleMoveOrder(idx, 'down')}
                     disabled={idx === filteredSkills.length - 1}
-                    className="p-1 rounded-md border border-white/10 disabled:opacity-20 cursor-pointer"
+                    className="p-1 rounded-md border border-[var(--border-subtle)] disabled:opacity-20 cursor-pointer"
                     title="Move Down"
                   >
                     <ArrowDown className="w-3 h-3" />
@@ -492,7 +492,7 @@ export const AdminSkillsPage: React.FC = () => {
                   className="h-full rounded-full"
                   style={{
                     width: `${skill.level}%`,
-                    backgroundColor: skill.accentColor || skill.accent_color || '#00E5FF',
+                    backgroundColor: skill.accentColor || skill.accent_color || '#5B6AD6',
                   }}
                 />
               </div>
@@ -502,15 +502,15 @@ export const AdminSkillsPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
-              <span className="font-mono text-[11px] font-bold" style={{ color: skill.accentColor || skill.accent_color || '#00E5FF' }}>
+            <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs">
+              <span className="font-mono text-[11px] font-bold" style={{ color: skill.accentColor || skill.accent_color || '#5B6AD6' }}>
                 {skill.level}%
               </span>
 
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => handleStartEdit(skill)}
-                  className="p-1.5 rounded-xl border border-white/10 hover:bg-white/10 text-inherit cursor-pointer"
+                  className="p-1.5 rounded-xl border border-[var(--border-subtle)] hover:bg-white/10 text-inherit cursor-pointer"
                   title="Edit skill"
                 >
                   <Edit2 className="w-3.5 h-3.5" />

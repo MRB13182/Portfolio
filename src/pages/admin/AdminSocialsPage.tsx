@@ -54,7 +54,7 @@ export const AdminSocialsPage: React.FC = () => {
       name: preset ? preset.name : '',
       url: preset ? preset.placeholder : 'https://',
       icon: preset ? preset.icon : 'Share2',
-      color: preset ? preset.color : '#00E5FF',
+      color: preset ? preset.color : '#5B6AD6',
       action_type: preset?.name === 'Email' ? 'email' : 'link',
       enabled: true,
       sort_order: socials.length + 1,
@@ -136,7 +136,7 @@ export const AdminSocialsPage: React.FC = () => {
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-widest border ${
-              isDark ? 'bg-[#D4AF37]/10 text-[#F5D76E] border-[#D4AF37]/30' : 'bg-emerald-100/50 text-[#00A896] border-[#00E5FF]/30'
+              isDark ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] border-[var(--accent-border)]' : 'bg-emerald-100/50 text-[var(--accent-primary)] border-[var(--accent-border)]'
             }`}>
               Communication Channels
             </span>
@@ -151,8 +151,8 @@ export const AdminSocialsPage: React.FC = () => {
           onClick={() => handleStartCreate()}
           className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer shadow-lg self-start sm:self-auto ${
             isDark
-              ? 'bg-gradient-to-r from-[#D4AF37] to-[#F5D06F] text-black hover:opacity-90 shadow-[0_0_20px_rgba(212,175,55,0.25)]'
-              : 'bg-gradient-to-r from-[#00E5FF] to-[#00C8A8] text-slate-950 hover:opacity-90 shadow-[0_4px_15px_rgba(0,229,255,0.3)]'
+              ? 'bg-[var(--accent-primary)] text-white hover:opacity-90 hover:opacity-90 shadow-[0_0_20px_rgba(212,175,55,0.25)]'
+              : 'bg-[var(--accent-primary)] text-white hover:opacity-90 hover:opacity-90 shadow-[var(--shadow-glass-sm)]'
           }`}
         >
           <Plus className="w-4 h-4" />
@@ -162,7 +162,7 @@ export const AdminSocialsPage: React.FC = () => {
 
       {/* Quick Add Preset Buttons */}
       <div className={`p-5 rounded-3xl border ${
-        isDark ? 'bg-[#0A0A0C] border-white/10' : 'bg-white border-slate-200'
+        isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--border-subtle)]' : 'bg-white border-slate-200'
       }`}>
         <span className="text-xs font-bold uppercase tracking-wider block mb-3 opacity-70">
           Quick Preset Connectors
@@ -174,7 +174,7 @@ export const AdminSocialsPage: React.FC = () => {
               onClick={() => handleStartCreate(preset)}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold border flex items-center gap-1.5 transition-all cursor-pointer ${
                 isDark
-                  ? 'border-white/10 hover:border-white/30 hover:bg-white/5 text-zinc-300'
+                  ? 'border-[var(--border-subtle)] hover:border-white/30 hover:bg-white/5 text-zinc-300'
                   : 'border-slate-200 hover:border-slate-400 hover:bg-slate-50 text-slate-700'
               }`}
             >
@@ -189,16 +189,16 @@ export const AdminSocialsPage: React.FC = () => {
       {editingSocial && (
         <form onSubmit={handleSave} className="space-y-6">
           <div className={`p-6 rounded-3xl border space-y-5 ${
-            isDark ? 'bg-[#0A0A0C] border-[#D4AF37]/30' : 'bg-white border-[#00C8A8]/30 shadow-md'
+            isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--accent-border)]' : 'bg-white border-[var(--accent-border)] shadow-md'
           }`}>
-            <div className="flex items-center justify-between pb-3 border-b border-white/10">
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--border-subtle)]">
               <h3 className="font-bold text-sm tracking-wide">
                 {socials.some((s) => s.id === editingSocial.id) ? `Edit Channel: ${editingSocial.name}` : 'Configure Social Channel'}
               </h3>
               <button
                 type="button"
                 onClick={() => setEditingSocial(null)}
-                className="p-1 rounded-lg border border-white/10 opacity-70 hover:opacity-100"
+                className="p-1 rounded-lg border border-[var(--border-subtle)] opacity-70 hover:opacity-100"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -213,7 +213,7 @@ export const AdminSocialsPage: React.FC = () => {
                   onChange={(e) => setEditingSocial({ ...editingSocial, name: e.target.value })}
                   placeholder="e.g., GitHub, LinkedIn, Telegram"
                   className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                    isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                    isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                   }`}
                 />
               </div>
@@ -224,7 +224,7 @@ export const AdminSocialsPage: React.FC = () => {
                   value={editingSocial.action_type || 'link'}
                   onChange={(e) => setEditingSocial({ ...editingSocial, action_type: e.target.value as any })}
                   className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                    isDark ? 'border-white/10 focus:border-[#D4AF37] bg-[#0A0A0C]' : 'border-slate-300 focus:border-[#00C8A8] bg-white'
+                    isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)] bg-[var(--surface-glass-tier-2)]' : 'border-slate-300 focus:border-[var(--accent-border)] bg-white'
                   }`}
                 >
                   <option value="link">Direct Web Link (https://...)</option>
@@ -242,7 +242,7 @@ export const AdminSocialsPage: React.FC = () => {
                 onChange={(e) => setEditingSocial({ ...editingSocial, url: e.target.value })}
                 placeholder="https://..."
                 className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent font-mono ${
-                  isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                  isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                 }`}
               />
             </div>
@@ -256,7 +256,7 @@ export const AdminSocialsPage: React.FC = () => {
                   onChange={(e) => setEditingSocial({ ...editingSocial, icon: e.target.value })}
                   placeholder="e.g., Github, Linkedin, Send, Mail, Twitter"
                   className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                    isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                    isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                   }`}
                 />
               </div>
@@ -266,23 +266,23 @@ export const AdminSocialsPage: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <input
                     type="color"
-                    value={editingSocial.color || '#00E5FF'}
+                    value={editingSocial.color || '#5B6AD6'}
                     onChange={(e) => setEditingSocial({ ...editingSocial, color: e.target.value })}
                     className="w-9 h-9 rounded-xl border border-white/20 p-0.5 bg-transparent cursor-pointer"
                   />
                   <input
                     type="text"
-                    value={editingSocial.color || '#00E5FF'}
+                    value={editingSocial.color || '#5B6AD6'}
                     onChange={(e) => setEditingSocial({ ...editingSocial, color: e.target.value })}
                     className={`flex-1 px-3.5 py-2 rounded-xl text-xs border bg-transparent font-mono ${
-                      isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                      isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                     }`}
                   />
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-2 border-t border-white/10">
+            <div className="flex items-center justify-between pt-2 border-t border-[var(--border-subtle)]">
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
                   type="checkbox"
@@ -297,7 +297,7 @@ export const AdminSocialsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setEditingSocial(null)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold border border-white/10 opacity-70 hover:opacity-100 cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-xs font-bold border border-[var(--border-subtle)] opacity-70 hover:opacity-100 cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -305,7 +305,7 @@ export const AdminSocialsPage: React.FC = () => {
                   type="submit"
                   disabled={isSaving}
                   className={`px-5 py-2 rounded-xl text-xs font-bold cursor-pointer shadow-md ${
-                    isDark ? 'bg-gradient-to-r from-[#D4AF37] to-[#F5D06F] text-black' : 'bg-gradient-to-r from-[#00E5FF] to-[#00C8A8] text-slate-950'
+                    isDark ? 'bg-[var(--accent-primary)] text-white hover:opacity-90' : 'bg-[var(--accent-primary)] text-white hover:opacity-90'
                   }`}
                 >
                   {isSaving ? 'Saving...' : 'Save Channel'}
@@ -325,7 +325,7 @@ export const AdminSocialsPage: React.FC = () => {
               key={link.id ? `${link.id}-${idx}` : `${link.name || 'social'}-${idx}`}
               className={`p-4 rounded-2xl border transition-all flex items-center justify-between gap-4 ${
                 isDark
-                  ? 'bg-[#0A0A0C] border-white/10 hover:border-white/20'
+                  ? 'bg-[var(--surface-glass-tier-2)] border-[var(--border-subtle)] hover:border-white/20'
                   : 'bg-white border-slate-200 hover:border-slate-300'
               } ${!isEnabled ? 'opacity-50' : ''}`}
             >
@@ -354,7 +354,7 @@ export const AdminSocialsPage: React.FC = () => {
               <div className="flex items-center gap-2 shrink-0">
                 <button
                   onClick={(e) => handleToggleEnabled(link, e)}
-                  className="p-1.5 rounded-xl border border-white/10 text-inherit cursor-pointer"
+                  className="p-1.5 rounded-xl border border-[var(--border-subtle)] text-inherit cursor-pointer"
                   title={isEnabled ? 'Disable link' : 'Enable link'}
                 >
                   {isEnabled ? (
@@ -366,7 +366,7 @@ export const AdminSocialsPage: React.FC = () => {
 
                 <button
                   onClick={() => handleStartEdit(link)}
-                  className="p-1.5 rounded-xl border border-white/10 hover:bg-white/10 text-inherit cursor-pointer"
+                  className="p-1.5 rounded-xl border border-[var(--border-subtle)] hover:bg-white/10 text-inherit cursor-pointer"
                   title="Edit link"
                 >
                   <Edit2 className="w-3.5 h-3.5" />

@@ -119,7 +119,7 @@ export const AdminProfilePage: React.FC = () => {
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-widest border ${
-              isDark ? 'bg-[#D4AF37]/10 text-[#F5D76E] border-[#D4AF37]/30' : 'bg-emerald-100/50 text-[#00A896] border-[#00E5FF]/30'
+              isDark ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] border-[var(--accent-border)]' : 'bg-emerald-100/50 text-[var(--accent-primary)] border-[var(--accent-border)]'
             }`}>
               Identity &amp; Bio
             </span>
@@ -135,8 +135,8 @@ export const AdminProfilePage: React.FC = () => {
           disabled={isSaving}
           className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer shadow-lg self-start sm:self-auto ${
             isDark
-              ? 'bg-gradient-to-r from-[#D4AF37] to-[#F5D06F] text-black hover:opacity-90 shadow-[0_0_20px_rgba(212,175,55,0.25)]'
-              : 'bg-gradient-to-r from-[#00E5FF] to-[#00C8A8] text-slate-950 hover:opacity-90 shadow-[0_4px_15px_rgba(0,229,255,0.3)]'
+              ? 'bg-[var(--accent-primary)] text-white hover:opacity-90 hover:opacity-90 shadow-[0_0_20px_rgba(212,175,55,0.25)]'
+              : 'bg-[var(--accent-primary)] text-white hover:opacity-90 hover:opacity-90 shadow-[var(--shadow-glass-sm)]'
           } ${isSaving ? 'opacity-70 cursor-not-allowed' : ''}`}
         >
           <Save className="w-4 h-4" />
@@ -149,7 +149,7 @@ export const AdminProfilePage: React.FC = () => {
         <form onSubmit={handleSubmit} className="lg:col-span-7 space-y-6">
           {/* Section: Names & Titles */}
           <div className={`p-6 rounded-3xl border space-y-4 ${
-            isDark ? 'bg-[#0A0A0C] border-white/10' : 'bg-white border-slate-200'
+            isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--border-subtle)]' : 'bg-white border-slate-200'
           }`}>
             <h3 className="font-bold text-sm tracking-wide flex items-center gap-2">
               <User className="w-4 h-4 opacity-70" />
@@ -164,7 +164,7 @@ export const AdminProfilePage: React.FC = () => {
                 onChange={(e) => handleInputChange('name', e.target.value)}
                 placeholder="MD. Moshiur Rahman"
                 className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                  isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                  isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                 }`}
               />
             </div>
@@ -178,7 +178,7 @@ export const AdminProfilePage: React.FC = () => {
                   onChange={(e) => handleInputChange('first_name', e.target.value)}
                   placeholder="Moshiur"
                   className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                    isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                    isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                   }`}
                 />
               </div>
@@ -190,7 +190,7 @@ export const AdminProfilePage: React.FC = () => {
                   onChange={(e) => handleInputChange('last_name', e.target.value)}
                   placeholder="Rahman"
                   className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                    isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                    isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                   }`}
                 />
               </div>
@@ -206,7 +206,7 @@ export const AdminProfilePage: React.FC = () => {
                 onChange={(e) => setTitlesInput(e.target.value)}
                 placeholder="Senior Full Stack Architect, Cloud Specialist, AI System Designer"
                 className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                  isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                  isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                 }`}
               />
             </div>
@@ -217,7 +217,7 @@ export const AdminProfilePage: React.FC = () => {
                 value={formData.availability_status || 'Available for technical projects'}
                 onChange={(e) => handleInputChange('availability_status', e.target.value)}
                 className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                  isDark ? 'border-white/10 focus:border-[#D4AF37] bg-[#0A0A0C]' : 'border-slate-300 focus:border-[#00C8A8] bg-white'
+                  isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)] bg-[var(--surface-glass-tier-2)]' : 'border-slate-300 focus:border-[var(--accent-border)] bg-white'
                 }`}
               >
                 <option value="Available for technical leadership & projects">Available for technical leadership &amp; projects</option>
@@ -230,7 +230,7 @@ export const AdminProfilePage: React.FC = () => {
 
           {/* Section: Biography */}
           <div className={`p-6 rounded-3xl border space-y-4 ${
-            isDark ? 'bg-[#0A0A0C] border-white/10' : 'bg-white border-slate-200'
+            isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--border-subtle)]' : 'bg-white border-slate-200'
           }`}>
             <h3 className="font-bold text-sm tracking-wide flex items-center gap-2">
               <FileText className="w-4 h-4 opacity-70" />
@@ -245,7 +245,7 @@ export const AdminProfilePage: React.FC = () => {
                 onChange={(e) => handleInputChange('bio', e.target.value)}
                 placeholder="Architecting high-performance web systems and AI applications with precision."
                 className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent resize-none ${
-                  isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                  isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                 }`}
               />
             </div>
@@ -258,7 +258,7 @@ export const AdminProfilePage: React.FC = () => {
                 onChange={(e) => handleInputChange('about', e.target.value)}
                 placeholder="Comprehensive technical background, leadership philosophy, and engineering track record..."
                 className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent resize-y ${
-                  isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                  isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                 }`}
               />
             </div>
@@ -266,7 +266,7 @@ export const AdminProfilePage: React.FC = () => {
 
           {/* Section: Media & Visual Assets */}
           <div className={`p-6 rounded-3xl border space-y-5 ${
-            isDark ? 'bg-[#0A0A0C] border-white/10' : 'bg-white border-slate-200'
+            isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--border-subtle)]' : 'bg-white border-slate-200'
           }`}>
             <h3 className="font-bold text-sm tracking-wide flex items-center gap-2">
               <Sparkles className="w-4 h-4 opacity-70" />
@@ -283,11 +283,11 @@ export const AdminProfilePage: React.FC = () => {
                   onChange={(e) => handleInputChange('profile_image', e.target.value)}
                   placeholder="/profile/moshiur.png or CDN URL"
                   className={`flex-1 px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                    isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                    isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                   }`}
                 />
                 <label className={`px-3 py-2.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
-                  isDark ? 'border-white/10 hover:border-white/30 text-zinc-300' : 'border-slate-300 hover:border-slate-500 text-slate-700'
+                  isDark ? 'border-[var(--border-subtle)] hover:border-white/30 text-zinc-300' : 'border-slate-300 hover:border-slate-500 text-slate-700'
                 }`}>
                   <Upload className="w-3.5 h-3.5" />
                   <span>{uploadingProfileImage ? '...' : 'Upload'}</span>
@@ -306,11 +306,11 @@ export const AdminProfilePage: React.FC = () => {
                   onChange={(e) => handleInputChange('cover_image', e.target.value)}
                   placeholder="https://example.com/cover.jpg"
                   className={`flex-1 px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                    isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                    isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                   }`}
                 />
                 <label className={`px-3 py-2.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
-                  isDark ? 'border-white/10 hover:border-white/30 text-zinc-300' : 'border-slate-300 hover:border-slate-500 text-slate-700'
+                  isDark ? 'border-[var(--border-subtle)] hover:border-white/30 text-zinc-300' : 'border-slate-300 hover:border-slate-500 text-slate-700'
                 }`}>
                   <Upload className="w-3.5 h-3.5" />
                   <span>{uploadingCoverImage ? '...' : 'Upload'}</span>
@@ -322,7 +322,7 @@ export const AdminProfilePage: React.FC = () => {
 
           {/* Section: Direct Contact & Social Handles */}
           <div className={`p-6 rounded-3xl border space-y-4 ${
-            isDark ? 'bg-[#0A0A0C] border-white/10' : 'bg-white border-slate-200'
+            isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--border-subtle)]' : 'bg-white border-slate-200'
           }`}>
             <h3 className="font-bold text-sm tracking-wide flex items-center gap-2">
               <Mail className="w-4 h-4 opacity-70" />
@@ -338,7 +338,7 @@ export const AdminProfilePage: React.FC = () => {
                   onChange={(e) => handleInputChange('email', e.target.value)}
                   placeholder="borshonsweb@gmail.com"
                   className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                    isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                    isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                   }`}
                 />
               </div>
@@ -351,7 +351,7 @@ export const AdminProfilePage: React.FC = () => {
                   onChange={(e) => handleInputChange('phone', e.target.value)}
                   placeholder="+880 1827..."
                   className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                    isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                    isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                   }`}
                 />
               </div>
@@ -366,7 +366,7 @@ export const AdminProfilePage: React.FC = () => {
                   onChange={(e) => handleInputChange('whatsapp', e.target.value)}
                   placeholder="+8801827000000 or https://wa.me/..."
                   className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                    isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                    isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                   }`}
                 />
               </div>
@@ -379,7 +379,7 @@ export const AdminProfilePage: React.FC = () => {
                   onChange={(e) => handleInputChange('telegram', e.target.value)}
                   placeholder="@username or https://t.me/..."
                   className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                    isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                    isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                   }`}
                 />
               </div>
@@ -393,7 +393,7 @@ export const AdminProfilePage: React.FC = () => {
                 onChange={(e) => handleInputChange('location', e.target.value)}
                 placeholder="Dhaka, Bangladesh"
                 className={`w-full px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                  isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                  isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                 }`}
               />
             </div>
@@ -401,7 +401,7 @@ export const AdminProfilePage: React.FC = () => {
 
           {/* Section: Resume Management */}
           <div className={`p-6 rounded-3xl border space-y-4 ${
-            isDark ? 'bg-[#0A0A0C] border-white/10' : 'bg-white border-slate-200'
+            isDark ? 'bg-[var(--surface-glass-tier-2)] border-[var(--border-subtle)]' : 'bg-white border-slate-200'
           }`}>
             <h3 className="font-bold text-sm tracking-wide flex items-center gap-2">
               <FileText className="w-4 h-4 opacity-70" />
@@ -417,11 +417,11 @@ export const AdminProfilePage: React.FC = () => {
                   onChange={(e) => handleInputChange('resume_url', e.target.value)}
                   placeholder="https://example.com/resume.pdf"
                   className={`flex-1 px-3.5 py-2.5 rounded-xl text-xs border bg-transparent ${
-                    isDark ? 'border-white/10 focus:border-[#D4AF37]' : 'border-slate-300 focus:border-[#00C8A8]'
+                    isDark ? 'border-[var(--border-subtle)] focus:border-[var(--accent-border)]' : 'border-slate-300 focus:border-[var(--accent-border)]'
                   }`}
                 />
                 <label className={`px-3 py-2.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
-                  isDark ? 'border-white/10 hover:border-white/30 text-zinc-300' : 'border-slate-300 hover:border-slate-500 text-slate-700'
+                  isDark ? 'border-[var(--border-subtle)] hover:border-white/30 text-zinc-300' : 'border-slate-300 hover:border-slate-500 text-slate-700'
                 }`}>
                   <Upload className="w-3.5 h-3.5" />
                   <span>{uploadingResume ? '...' : 'Upload PDF'}</span>
@@ -466,12 +466,12 @@ export const AdminProfilePage: React.FC = () => {
 
           <div className={`p-6 rounded-3xl border shadow-xl relative overflow-hidden transition-all ${
             isDark
-              ? 'bg-[#08080A] border-[rgba(212,175,55,0.25)] text-white'
+              ? 'bg-[var(--surface-glass-tier-2)] border-[var(--accent-border)] text-white'
               : 'bg-white border-slate-200 text-slate-900'
           }`}>
             {formData.cover_image && (
               <div
-                className="h-24 -mx-6 -mt-6 mb-4 bg-cover bg-center border-b border-white/10"
+                className="h-24 -mx-6 -mt-6 mb-4 bg-cover bg-center border-b border-[var(--border-subtle)]"
                 style={{ backgroundImage: `url(${formData.cover_image})` }}
               />
             )}
@@ -479,7 +479,7 @@ export const AdminProfilePage: React.FC = () => {
             <div className="flex items-center gap-4 mb-4">
               <div className="relative">
                 <div className={`w-16 h-16 rounded-2xl overflow-hidden border-2 shadow-md ${
-                  isDark ? 'border-[#D4AF37]' : 'border-[#00C8A8]'
+                  isDark ? 'border-[var(--accent-border)]' : 'border-[var(--accent-border)]'
                 }`}>
                   <img
                     src={formData.profile_image || '/profile/moshiur.png'}
@@ -495,7 +495,7 @@ export const AdminProfilePage: React.FC = () => {
 
               <div>
                 <h4 className="font-black text-base">{formData.name || 'MD. Moshiur Rahman'}</h4>
-                <div className={`text-xs font-bold ${isDark ? 'text-[#D4AF37]' : 'text-[#00C8A8]'}`}>
+                <div className={`text-xs font-bold ${isDark ? 'text-[var(--accent-primary)]' : 'text-[var(--accent-primary)]'}`}>
                   {titlesInput.split(',')[0] || 'Senior Architect'}
                 </div>
                 <div className="text-[11px] opacity-60 mt-0.5 flex items-center gap-1">
@@ -507,7 +507,7 @@ export const AdminProfilePage: React.FC = () => {
 
             <div className="mb-4">
               <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold border inline-flex items-center gap-1.5 ${
-                isDark ? 'bg-[#D4AF37]/10 text-[#F5D76E] border-[#D4AF37]/30' : 'bg-emerald-50 text-[#00A896] border-[#00E5FF]/30'
+                isDark ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] border-[var(--accent-border)]' : 'bg-emerald-50 text-[var(--accent-primary)] border-[var(--accent-border)]'
               }`}>
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
                 <span>{formData.availability_status || 'Available for technical leadership'}</span>
@@ -518,14 +518,14 @@ export const AdminProfilePage: React.FC = () => {
               {formData.bio || 'Architecting resilient software systems with clean precision.'}
             </p>
 
-            <div className="pt-3 border-t border-white/10 flex flex-wrap gap-2 text-[11px]">
+            <div className="pt-3 border-t border-[var(--border-subtle)] flex flex-wrap gap-2 text-[11px]">
               {formData.email && (
-                <span className="px-2.5 py-1 rounded-lg border border-white/10 bg-white/5 font-mono">
+                <span className="px-2.5 py-1 rounded-lg border border-[var(--border-subtle)] bg-white/5 font-mono">
                   {formData.email}
                 </span>
               )}
               {formData.phone && (
-                <span className="px-2.5 py-1 rounded-lg border border-white/10 bg-white/5 font-mono">
+                <span className="px-2.5 py-1 rounded-lg border border-[var(--border-subtle)] bg-white/5 font-mono">
                   {formData.phone}
                 </span>
               )}
