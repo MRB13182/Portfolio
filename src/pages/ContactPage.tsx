@@ -99,11 +99,11 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <div className="lg-container max-w-5xl py-10 sm:py-16 space-y-12">
-      <div className="text-center max-w-2xl mx-auto space-y-3">
+    <div className="lg-container max-w-5xl py-6 sm:py-10 space-y-8">
+      <div className="text-center max-w-lg mx-auto space-y-2">
         <div className="lg-section-pill mx-auto">
-          <span className="w-7 h-7 rounded-full bg-[var(--surface-primary)] text-[var(--accent-primary)] inline-flex items-center justify-center shadow-xs">
-            <ChatCircleDots weight="duotone" className="w-4 h-4" />
+          <span className="w-5 h-5 rounded-full bg-[var(--surface-primary)] text-[var(--accent-primary)] inline-flex items-center justify-center shadow-xs">
+            <ChatCircleDots weight="duotone" size={13} />
           </span>
           <span>Contact</span>
         </div>
@@ -117,7 +117,7 @@ export const ContactPage: React.FC = () => {
         {/* Direct Info — Icon-only social/contact platforms (no platform names shown) */}
         <div className="lg:col-span-5 space-y-4">
           <div
-            className="rounded-[1.75rem] p-6 text-white space-y-6 shadow-[var(--shadow-tier-1)]"
+            className="rounded-[18px] p-5 text-white space-y-5 shadow-[var(--shadow-tier-1)]"
             style={{ background: 'var(--navy-gradient)' }}
           >
             <div className="space-y-4">
@@ -191,7 +191,7 @@ export const ContactPage: React.FC = () => {
                 <div className="w-14 h-14 rounded-full bg-[var(--status-success-bg)] text-[var(--status-success)] flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-7 h-7" />
                 </div>
-                <h2 className="text-2xl font-bold text-[var(--navy-deep)]">Message received</h2>
+                <h2 className="lg-h3">Message received</h2>
                 <p className="text-sm text-[var(--text-secondary)] max-w-sm mx-auto">
                   Thank you for reaching out. Your inquiry has been saved and I will respond shortly.
                 </p>

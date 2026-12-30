@@ -91,7 +91,7 @@ function AppContent() {
       <ScrollToTopButton />
       <Header />
 
-      <main className="relative z-10 flex-grow pt-4 pb-8">
+      <main className="relative z-10 flex-grow pt-3 pb-6">
         <AnimatePresence mode="wait">
           <Routes location={location}>
             <Route

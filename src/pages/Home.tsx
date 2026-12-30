@@ -64,9 +64,9 @@ export const Home: React.FC = () => {
       <Hero />
 
       {/* Stats Strip */}
-      <section className="py-8 sm:py-12">
+      <section className="py-5 sm:py-8">
         <div className="lg-container">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {stats.map((stat, idx) => (
               <StatCard
                 key={stat.label}
@@ -81,18 +81,18 @@ export const Home: React.FC = () => {
       </section>
 
       {/* Capabilities */}
-      <section className="py-14 sm:py-20">
-        <div className="lg-container space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-3">
+      <section className="py-8 sm:py-12">
+        <div className="lg-container space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div className="space-y-2">
               <div className="lg-section-pill">
-                <span className="w-7 h-7 rounded-full bg-[var(--surface-primary)] text-[var(--accent-primary)] inline-flex items-center justify-center shadow-xs">
-                  <Stack weight="duotone" className="w-4 h-4" />
+                <span className="w-5 h-5 rounded-full bg-[var(--surface-primary)] text-[var(--accent-primary)] inline-flex items-center justify-center shadow-xs">
+                  <Stack weight="duotone" size={13} />
                 </span>
                 <span>Capabilities</span>
               </div>
               <h2 className="lg-h2">Focused on reliable product engineering</h2>
-              <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl">
+              <p className="text-[13px] sm:text-[13.5px] text-[var(--text-secondary)] max-w-xl leading-[1.6]">
                 Combining frontend craft, resilient backend architecture, and clean design systems.
               </p>
             </div>
@@ -107,11 +107,11 @@ export const Home: React.FC = () => {
               const Icon = cap.icon;
               return (
                 <GlassCard key={cap.title} tier={2} interactive className="flex flex-col h-full">
-                  <div className="w-11 h-11 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center mb-3.5">
                     <Icon weight="duotone" className="w-5 h-5" />
                   </div>
-                  <h3 className="text-base font-bold text-[var(--navy-deep)]">{cap.title}</h3>
-                  <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed flex-grow">
+                  <h3 className="lg-card-title text-[var(--navy-deep)]">{cap.title}</h3>
+                  <p className="mt-1.5 lg-card-desc flex-grow">
                     {cap.description}
                   </p>
                   {cap.count > 0 && (
@@ -129,18 +129,18 @@ export const Home: React.FC = () => {
       </section>
 
       {/* Featured Projects */}
-      <section className="py-14 sm:py-20">
-        <div className="lg-container space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-3">
+      <section className="py-8 sm:py-12">
+        <div className="lg-container space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div className="space-y-2">
               <div className="lg-section-pill">
-                <span className="w-7 h-7 rounded-full bg-[var(--surface-primary)] text-[var(--accent-primary)] inline-flex items-center justify-center shadow-xs">
-                  <PhosphorCode weight="bold" className="w-4 h-4" />
+                <span className="w-5 h-5 rounded-full bg-[var(--surface-primary)] text-[var(--accent-primary)] inline-flex items-center justify-center shadow-xs">
+                  <PhosphorCode weight="bold" size={13} />
                 </span>
                 <span>Projects</span>
               </div>
               <h2 className="lg-h2">Featured Projects</h2>
-              <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl">
+              <p className="text-[13px] sm:text-[13.5px] text-[var(--text-secondary)] max-w-xl leading-[1.6]">
                 A curated selection of full-stack applications, SaaS tools, and UI systems.
               </p>
             </div>
@@ -185,7 +185,7 @@ export const Home: React.FC = () => {
                       onClick={() => setSelectedProject(project)}
                       className="text-left cursor-pointer"
                     >
-                      <h3 className="text-lg font-bold text-[var(--navy-deep)] group-hover:text-[var(--accent-primary)] transition-colors">
+                      <h3 className="lg-card-title text-[var(--navy-deep)] group-hover:text-[var(--accent-primary)] transition-colors">
                         {project.title}
                       </h3>
                     </button>
@@ -199,7 +199,7 @@ export const Home: React.FC = () => {
                     </button>
                   </div>
 
-                  <p className="mt-2 text-sm text-[var(--text-secondary)] line-clamp-2 leading-relaxed">
+                  <p className="mt-1.5 lg-card-desc line-clamp-2">
                     {project.tagline || project.description}
                   </p>
 
@@ -249,38 +249,33 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* Navy-Blue Signature CTA */}
-      <section className="py-12 sm:py-16">
+      {/* Navy-Blue Signature CTA — clean & restrained */}
+      <section className="py-8 sm:py-12">
         <div className="lg-container">
           <div
-            className="rounded-[2.25rem] text-center py-12 sm:py-16 px-6 space-y-5 shadow-[var(--shadow-tier-1)] relative overflow-hidden"
+            className="rounded-[20px] text-center py-10 sm:py-12 px-5 space-y-4 shadow-[var(--shadow-tier-1)] relative overflow-hidden"
             style={{ background: 'var(--navy-gradient)' }}
           >
-            <div
-              aria-hidden="true"
-              className="absolute -bottom-20 -right-20 w-72 h-72 rounded-full opacity-30 blur-3xl pointer-events-none"
-              style={{ background: '#6875E8' }}
-            />
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#C7D4FF] relative z-10">
+            <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#C7D4FF] relative z-10">
               Let&apos;s Collaborate
             </p>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-white max-w-xl mx-auto tracking-tight relative z-10">
+            <h2 className="lg-h2 !text-white max-w-md mx-auto relative z-10">
               Ready to build something thoughtful together?
             </h2>
-            <p className="text-sm sm:text-base text-[#E2E9FF] max-w-lg mx-auto relative z-10">
+            <p className="text-[13px] sm:text-[13.5px] text-[#E2E9FF] max-w-md mx-auto leading-[1.6] relative z-10">
               Available for full-time engineering roles, product builds, and technical consulting.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-2 relative z-10">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1 relative z-10">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 min-h-[2.75rem] px-6 py-2.5 rounded-full text-sm font-semibold bg-white text-[#171B35] hover:bg-[#EEF3FF] transition-all hover:-translate-y-0.5 shadow-lg"
+                className="inline-flex items-center gap-1.5 min-h-[2.25rem] px-4.5 py-2 rounded-full text-[13px] font-medium bg-white text-[#171B35] hover:bg-[#EEF3FF] transition-colors duration-150 shadow-sm"
               >
                 <span>Start a Conversation</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link
                 to="/about"
-                className="inline-flex items-center gap-2 min-h-[2.75rem] px-6 py-2.5 rounded-full text-sm font-semibold bg-white/10 text-white border border-white/25 hover:bg-white/20 transition-colors"
+                className="inline-flex items-center gap-1.5 min-h-[2.25rem] px-4.5 py-2 rounded-full text-[13px] font-medium bg-white/10 text-white border border-white/20 hover:bg-white/18 transition-colors duration-150"
               >
                 <span>About Me</span>
               </Link>

@@ -9,11 +9,11 @@ export const ExperiencePage: React.FC = () => {
   const { experience } = usePortfolioData();
 
   return (
-    <div className="lg-container max-w-4xl py-10 sm:py-16 space-y-12">
-      <div className="text-center max-w-2xl mx-auto space-y-3">
+    <div className="lg-container max-w-4xl py-6 sm:py-10 space-y-8">
+      <div className="text-center max-w-lg mx-auto space-y-2">
         <div className="lg-section-pill mx-auto">
-          <span className="w-7 h-7 rounded-full bg-[var(--surface-primary)] text-[var(--accent-primary)] inline-flex items-center justify-center shadow-xs">
-            <PhosphorBriefcase weight="duotone" className="w-4 h-4" />
+          <span className="w-5 h-5 rounded-full bg-[var(--surface-primary)] text-[var(--accent-primary)] inline-flex items-center justify-center shadow-xs">
+            <PhosphorBriefcase weight="duotone" size={13} />
           </span>
           <span>Career</span>
         </div>
@@ -44,10 +44,10 @@ export const ExperiencePage: React.FC = () => {
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                   <div className="space-y-1">
                     <GlassBadge tone="accent">{exp.type || 'Full-time'}</GlassBadge>
-                    <h2 className="text-xl font-bold text-[var(--text-primary)] pt-1">
+                    <h2 className="lg-h3 pt-1">
                       {exp.position}
                     </h2>
-                    <p className="text-sm font-semibold text-[var(--text-secondary)]">
+                    <p className="text-[13.5px] font-medium text-[var(--text-secondary)]">
                       {exp.company}
                     </p>
                   </div>
@@ -66,7 +66,7 @@ export const ExperiencePage: React.FC = () => {
                   </div>
                 </div>
 
-                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                <p className="text-[13px] sm:text-[13.5px] text-[var(--text-secondary)] leading-[1.6]">
                   {exp.description}
                 </p>
 

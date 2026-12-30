@@ -44,29 +44,32 @@ export const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="relative z-10 mt-16 border-t border-[var(--divider-subtle)] bg-[var(--surface-primary)] transition-colors duration-300">
-      <div className="lg-container pt-12 pb-28 sm:pb-32">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[var(--divider-subtle)]">
+    <footer className="relative z-10 mt-12 border-t border-[var(--divider-subtle)] bg-[var(--surface-primary)] transition-colors duration-200">
+      <div className="lg-container pt-10 pb-24 md:pb-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-[var(--divider-subtle)]">
           {/* Brand */}
-          <div className="md:col-span-5 space-y-4">
-            <Link to="/" className="inline-flex items-center gap-2.5 group">
+          <div className="md:col-span-5 space-y-3">
+            <Link to="/" className="inline-flex items-center gap-2 group">
               <span
-                className="w-9 h-9 rounded-xl text-white font-extrabold text-sm flex items-center justify-center shadow-sm"
-                style={{ background: 'var(--navy-gradient)' }}
+                className="w-8 h-8 rounded-[10px] text-white font-semibold text-[12px] flex items-center justify-center shadow-[var(--shadow-button-primary)]"
+                style={{ background: 'var(--navy-gradient)', fontFamily: 'var(--font-display)' }}
               >
                 MR
               </span>
-              <span className="font-bold text-base tracking-tight text-[var(--text-primary)]">
+              <span
+                className="font-semibold text-[14px] tracking-tight text-[var(--text-primary)]"
+                style={{ fontFamily: 'var(--font-display)' }}
+              >
                 {fullName}
               </span>
             </Link>
-            <p className="text-sm text-[var(--text-secondary)] max-w-sm leading-relaxed">
+            <p className="text-[13px] text-[var(--text-secondary)] max-w-xs leading-[1.6]">
               Full Stack Developer &amp; UI/UX Designer building reliable web products with clear
               architecture and refined interfaces.
             </p>
             <Link
               to="/resume"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-primary)] hover:text-[var(--accent-primary-hover)] hover:underline"
+              className="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--accent-primary)] hover:text-[var(--accent-primary-hover)] hover:underline"
             >
               <span>Resume</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -75,15 +78,15 @@ export const Footer: React.FC = () => {
 
           {/* Primary Navigation */}
           <div className="md:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-4">
+            <h3 className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)] mb-3">
               Navigation
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-2">
               {primaryLinks.map((link) => (
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors"
+                    className="text-[13px] font-normal text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors duration-150"
                   >
                     {link.label}
                   </Link>
@@ -94,15 +97,15 @@ export const Footer: React.FC = () => {
 
           {/* Secondary Pages */}
           <div className="md:col-span-4">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-4">
+            <h3 className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)] mb-3">
               Explore
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-2">
               {resourceLinks.map((link) => (
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors"
+                    className="text-[13px] font-normal text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors duration-150"
                   >
                     {link.label}
                   </Link>
@@ -113,8 +116,8 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom row — icon-only social links (no visible platform names) */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-[var(--text-muted)]">
+        <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="text-[12px] text-[var(--text-muted)]">
             &copy; {year} {fullName}. All rights reserved.
           </p>
 

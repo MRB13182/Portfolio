@@ -14,9 +14,9 @@ interface GlassSurfaceProps extends React.HTMLAttributes<HTMLDivElement> {
 
 const paddingMap = {
   none: '',
-  sm: 'p-4',
-  md: 'p-5 sm:p-6',
-  lg: 'p-6 sm:p-8',
+  sm: 'p-3.5',
+  md: 'p-4 sm:p-5',
+  lg: 'p-5 sm:p-6',
 };
 
 export const GlassCard: React.FC<GlassSurfaceProps> = ({
@@ -31,7 +31,7 @@ export const GlassCard: React.FC<GlassSurfaceProps> = ({
     tier === 1 ? 'lg-glass-tier-1' : tier === 3 ? 'lg-glass-tier-3' : 'lg-glass-tier-2';
   return (
     <div
-      className={`${tierClass} ${paddingMap[padding]} rounded-[var(--radius-xl)] ${
+      className={`${tierClass} ${paddingMap[padding]} rounded-[var(--radius-lg)] ${
         interactive ? 'lg-interactive-card' : ''
       } ${className}`}
       {...props}
@@ -73,9 +73,9 @@ interface GlassButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement>
 }
 
 const btnSizeMap = {
-  sm: '!min-h-[2.25rem] !px-3.5 !py-1.5 !text-xs',
+  sm: '!min-h-[2.125rem] !px-3.5 !py-1.5 !text-[12.5px]',
   md: '',
-  lg: '!min-h-[3.125rem] !px-7 !py-3 !text-[0.9375rem]',
+  lg: '!min-h-[2.875rem] !px-6 !py-2.5 !text-[14.5px]',
 };
 
 export const GlassButton: React.FC<GlassButtonProps> = ({
@@ -304,7 +304,7 @@ export function GlassTabs<T extends string>({
             role="tab"
             aria-selected={active}
             onClick={() => onChange(item.value)}
-            className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer min-h-[2.25rem] ${
+            className={`relative px-3 py-1.5 rounded-full text-[12px] sm:text-[12.5px] font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer min-h-[2rem] ${
               active
                 ? 'bg-[var(--accent-primary)] text-[var(--text-inverse)] shadow-sm'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)]'
@@ -359,7 +359,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
       {eyebrow && <p className="lg-eyebrow mb-2.5">{eyebrow}</p>}
       <h2 className="lg-h2">{title}</h2>
       {description && (
-        <p className="mt-3 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+        <p className="mt-2.5 text-[14px] sm:text-[15px] text-[var(--text-secondary)] leading-[1.68]">
           {description}
         </p>
       )}
@@ -378,16 +378,19 @@ interface StatCardProps {
 export const StatCard: React.FC<StatCardProps> = ({ value, label, description, icon: Icon }) => (
   <GlassCard tier={2} interactive padding="md" className="flex flex-col h-full">
     {Icon && (
-      <div className="w-10 h-10 rounded-[var(--radius-md)] bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center mb-4">
-        <Icon className="w-5 h-5" />
+      <div className="w-9 h-9 rounded-[12px] bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center mb-3">
+        <Icon className="w-[18px] h-[18px]" strokeWidth={1.9} />
       </div>
     )}
-    <div className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)] lg-tabular">
+    <div
+      className="text-[20px] sm:text-[22px] font-semibold tracking-tight text-[var(--text-primary)] lg-tabular leading-tight"
+      style={{ fontFamily: 'var(--font-display)' }}
+    >
       {value}
     </div>
-    <div className="mt-1.5 text-sm font-semibold text-[var(--text-primary)]">{label}</div>
+    <div className="mt-1 text-[12.5px] font-medium text-[var(--text-primary)]">{label}</div>
     {description && (
-      <p className="mt-1 text-xs text-[var(--text-secondary)] leading-relaxed">{description}</p>
+      <p className="mt-0.5 text-[11.5px] text-[var(--text-muted)] leading-[1.5]">{description}</p>
     )}
   </GlassCard>
 );

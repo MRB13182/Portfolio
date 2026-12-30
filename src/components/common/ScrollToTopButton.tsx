@@ -28,7 +28,7 @@ export const ScrollToTopButton: React.FC = () => {
           transition={{ duration: 0.2 }}
           aria-label="Scroll to top"
           title="Back to top"
-          className="fixed bottom-24 right-4 sm:right-6 z-40 w-11 h-11 rounded-full lg-glass-tier-1 flex items-center justify-center text-[var(--text-primary)] hover:border-[var(--accent-border)] hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
+          className="fixed bottom-24 md:bottom-6 right-4 sm:right-6 z-40 w-10 h-10 rounded-full lg-floating-nav flex items-center justify-center text-[var(--text-primary)] hover:text-[var(--accent-primary)] transition-colors duration-150 cursor-pointer"
         >
           <ArrowUp className="w-4 h-4" />
         </motion.button>

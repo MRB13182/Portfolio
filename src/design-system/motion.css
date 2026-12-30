@@ -4,39 +4,39 @@
    ========================================================================== */
 
 :root {
-  --ease-glass: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
-  --duration-fast: 160ms;
-  --duration-base: 260ms;
-  --duration-slow: 420ms;
+  --ease-glass: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 220ms;
 }
 
 .lg-interactive-card {
   transition:
     transform var(--duration-base) var(--ease-glass),
     box-shadow var(--duration-base) var(--ease-glass),
-    border-color var(--duration-fast) ease,
-    background-color var(--duration-fast) ease;
-  will-change: transform;
+    border-color var(--duration-fast) ease-out,
+    background-color var(--duration-fast) ease-out;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .lg-interactive-card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-tier-1);
     border-color: var(--accent-border);
   }
 
   .lg-image-zoom {
-    transition: transform var(--duration-slow) var(--ease-glass);
+    transition: transform var(--duration-slow) ease-out;
   }
 
   .group:hover .lg-image-zoom {
-    transform: scale(1.035);
+    transform: scale(1.025);
   }
 }
 
 .lg-interactive-card:active {
-  transform: translateY(-1px) scale(0.995);
+  transform: translateY(0) scale(0.992);
 }
 
 /* Marquee animation for skill ticker if needed */

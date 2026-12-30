@@ -61,13 +61,13 @@ export const AboutPage: React.FC = () => {
   ];
 
   return (
-    <div className="lg-container py-10 sm:py-16 space-y-16 sm:space-y-20">
+    <div className="lg-container py-6 sm:py-10 space-y-10 sm:space-y-12">
       {/* Editorial Profile Header */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
         <div className="lg:col-span-5">
-          <div className="max-w-sm mx-auto rounded-[2rem] bg-[var(--surface-primary)] p-3.5 border border-[var(--border-subtle)] shadow-[var(--shadow-tier-1)] relative overflow-hidden">
+          <div className="max-w-[320px] mx-auto rounded-[20px] bg-[var(--surface-primary)] p-2.5 border border-[var(--border-subtle)] shadow-[var(--shadow-tier-1)] relative overflow-hidden">
             <div
-              className="aspect-[4/5] rounded-[1.5rem] overflow-hidden border border-[var(--border-subtle)]"
+              className="aspect-[4/5] rounded-[14px] overflow-hidden border border-[var(--border-subtle)]"
               style={{
                 background: 'var(--portrait-backdrop)',
               }}
@@ -84,16 +84,16 @@ export const AboutPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="lg:col-span-7 space-y-5">
+        <div className="lg:col-span-7 space-y-4">
           <div className="lg-section-pill">
-            <span className="w-7 h-7 rounded-full bg-[var(--surface-primary)] text-[var(--accent-primary)] inline-flex items-center justify-center shadow-xs">
-              <UserCircle weight="duotone" className="w-4 h-4" />
+            <span className="w-5 h-5 rounded-full bg-[var(--surface-primary)] text-[var(--accent-primary)] inline-flex items-center justify-center shadow-xs">
+              <UserCircle weight="duotone" size={13} />
             </span>
             <span>About Me</span>
           </div>
 
           <h1 className="lg-h1 text-[var(--navy-deep)]">{fullName}</h1>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5">
             {titles.slice(0, 3).map((title) => (
               <GlassBadge key={title} tone="accent">
                 {title}
@@ -101,9 +101,9 @@ export const AboutPage: React.FC = () => {
             ))}
           </div>
 
-          <p className="lg-body-lg border-l-2 border-[var(--accent-border)] pl-4">{bio}</p>
+          <p className="lg-body-lg border-l-2 border-[var(--accent-border)] pl-3.5">{bio}</p>
           {extendedBio && (
-            <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed whitespace-pre-line">
+            <p className="text-[13px] sm:text-[13.5px] text-[var(--text-secondary)] leading-[1.65] whitespace-pre-line">
               {extendedBio}
             </p>
           )}
@@ -177,12 +177,12 @@ export const AboutPage: React.FC = () => {
                   <GlassBadge>{item.duration}</GlassBadge>
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-[var(--navy-deep)]">
+                  <h3 className="lg-card-title text-[var(--navy-deep)]">
                     {item.position}
                   </h3>
-                  <p className="text-sm font-medium text-[var(--accent-primary)]">{item.company}</p>
+                  <p className="text-[13.5px] font-medium text-[var(--accent-primary)]">{item.company}</p>
                 </div>
-                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                <p className="lg-card-desc">
                   {item.description}
                 </p>
               </GlassCard>
@@ -239,8 +239,8 @@ export const AboutPage: React.FC = () => {
               <div className="w-9 h-9 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-primary)] flex items-center justify-center mb-1">
                 <Sparkle weight="duotone" className="w-4 h-4" />
               </div>
-              <h3 className="text-base font-bold text-[var(--navy-deep)]">{item.title}</h3>
-              <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+              <h3 className="lg-card-title text-[var(--navy-deep)]">{item.title}</h3>
+              <p className="lg-card-desc">
                 {item.description}
               </p>
             </GlassCard>

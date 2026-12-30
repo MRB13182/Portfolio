@@ -38,11 +38,11 @@ export const ProjectsPage: React.FC = () => {
   }, [projects, selectedCategory, searchQuery]);
 
   return (
-    <div className="lg-container py-10 sm:py-16 space-y-10">
-      <div className="text-center max-w-2xl mx-auto space-y-3">
+    <div className="lg-container py-6 sm:py-10 space-y-7">
+      <div className="text-center max-w-lg mx-auto space-y-2">
         <div className="lg-section-pill mx-auto">
-          <span className="w-7 h-7 rounded-full bg-[var(--surface-primary)] text-[var(--accent-primary)] inline-flex items-center justify-center shadow-xs">
-            <PhosphorCode weight="bold" className="w-4 h-4" />
+          <span className="w-5 h-5 rounded-full bg-[var(--surface-primary)] text-[var(--accent-primary)] inline-flex items-center justify-center shadow-xs">
+            <PhosphorCode weight="bold" size={13} />
           </span>
           <span>Portfolio</span>
         </div>
@@ -133,13 +133,13 @@ export const ProjectsPage: React.FC = () => {
                   onClick={() => setActiveProject(project)}
                   className="flex items-start justify-between gap-2 text-left cursor-pointer"
                 >
-                  <h2 className="text-base font-bold text-[var(--navy-deep)] group-hover:text-[var(--accent-primary)] transition-colors">
+                  <h2 className="lg-card-title text-[var(--navy-deep)] group-hover:text-[var(--accent-primary)] transition-colors">
                     {project.title}
                   </h2>
                   <ArrowUpRight className="w-4 h-4 shrink-0 text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] mt-0.5" />
                 </button>
 
-                <p className="mt-2 text-sm text-[var(--text-secondary)] line-clamp-2 leading-relaxed">
+                <p className="mt-1.5 lg-card-desc line-clamp-2">
                   {project.tagline || project.description}
                 </p>
 

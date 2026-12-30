@@ -146,7 +146,7 @@ export const SafeImage: React.FC<SafeImageProps> = ({
       <div
         className={`relative overflow-hidden flex items-center justify-center bg-[var(--accent-soft)] text-[var(--accent-primary)] ${className}`}
       >
-        <span className="font-extrabold text-sm tracking-tight">MR</span>
+        <span className="font-bold text-sm tracking-tight">MR</span>
       </div>
     );
   }

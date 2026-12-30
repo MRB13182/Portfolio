@@ -72,10 +72,10 @@ export const SkillsPage: React.FC = () => {
       }}
       className="flex flex-col items-center text-center cursor-pointer group"
     >
-      <div className="w-12 h-12 rounded-2xl bg-[var(--surface-subtle)] border border-[var(--border-subtle)] flex items-center justify-center mb-3 group-hover:border-[var(--accent-border)] transition-colors">
-        <TechLogo logo={skill.logo || skill.id} size={26} className="w-6 h-6" />
+      <div className="w-10 h-10 rounded-[12px] bg-[var(--surface-subtle)] border border-[var(--border-subtle)] flex items-center justify-center mb-2.5 group-hover:border-[var(--accent-border)] transition-colors duration-150">
+        <TechLogo logo={skill.logo || skill.id} size={22} className="w-5 h-5" />
       </div>
-      <h3 className="text-sm font-bold text-[var(--text-primary)] truncate w-full">
+      <h3 className="text-[12.5px] sm:text-[13px] font-medium text-[var(--text-primary)] truncate w-full leading-[1.4]">
         {skill.name}
       </h3>
       <div className="w-full mt-3 space-y-1">
@@ -94,12 +94,12 @@ export const SkillsPage: React.FC = () => {
   );
 
   return (
-    <div className="lg-container py-10 sm:py-16 space-y-10">
+    <div className="lg-container py-6 sm:py-10 space-y-7">
       {/* Header */}
-      <div className="text-center max-w-2xl mx-auto space-y-3">
+      <div className="text-center max-w-lg mx-auto space-y-2">
         <div className="lg-section-pill mx-auto">
-          <span className="w-7 h-7 rounded-full bg-[var(--surface-primary)] text-[var(--accent-primary)] inline-flex items-center justify-center shadow-xs">
-            <Stack weight="duotone" className="w-4 h-4" />
+          <span className="w-5 h-5 rounded-full bg-[var(--surface-primary)] text-[var(--accent-primary)] inline-flex items-center justify-center shadow-xs">
+            <Stack weight="duotone" size={13} />
           </span>
           <span>Technical Stack</span>
         </div>
