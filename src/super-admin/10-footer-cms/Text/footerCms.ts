@@ -22,7 +22,7 @@ export interface FooterCmsConfig {
 }
 
 export const footerCms: FooterCmsConfig = {
-  copyrightText: '© 2026 MD. Moshiur Rahman',
+  copyrightText: '© 2027 MD. Moshiur Rahman',
   centerText: 'All Rights Reserved.',
   description: 'Building thoughtful digital experiences with modern web development and user-centered design.',
   email: 'borshonsweb@gmail.com',
